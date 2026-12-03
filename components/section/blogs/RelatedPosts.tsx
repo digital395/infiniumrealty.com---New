@@ -15,8 +15,8 @@ export default function RelatedPosts({ label, heading, posts }: Props) {
         <h2 className="font-serif text-3xl text-[#1b2150] sm:text-4xl">{heading}</h2>
 
         <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {posts.map((post, i) => (
-            <BlogCard key={post.slug} post={post} index={i} />
+          {posts.map((post) => (
+            <BlogCard key={post.slug} post={post}/>
           ))}
         </div>
       </div>
