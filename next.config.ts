@@ -7,6 +7,15 @@ const nextConfig: NextConfig = {
   },
   cacheComponents: true,
   partialPrefetching: true,
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "img.youtube.com",
+        pathname: "/vi/**",
+      },
+    ],
+  },
   turbopack: {
     rules: {
       "*.css": {
@@ -15,6 +24,7 @@ const nextConfig: NextConfig = {
       },
     },
   },
+  output: "standalone", 
 };
 
 export default nextConfig;

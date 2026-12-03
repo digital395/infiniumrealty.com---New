@@ -1,0 +1,56 @@
+import type { Metadata } from "next";
+import PageBanner from "@/components/common/PageBanner";
+import EnquirySection from "@/components/common/EnquirySection";
+import LeadForm from "@/components/common/LeadForm";
+import ContactIntro from "@/components/section/contact/ContactIntro";
+import ContactMethods from "@/components/section/contact/ContactMethod";
+import OfficeMap from "@/components/section/contact/OfficeMap";
+import ContactFaq from "@/components/section/contact/ContactFaq";
+import { contactContent } from "@/data/contact";
+import { enquiryContent, footerContent } from "@/data/site";
+
+export const metadata: Metadata = {
+  title: contactContent.seo.title,
+  description: contactContent.seo.description,
+};
+
+// Helps Google show your address and phone in search results
+const businessJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "RealEstateAgent",
+  name: "Infinium Realty",
+  url: "https://infiniumrealty.com",
+  telephone: footerContent.getInTouch.phones[0],
+  email: enquiryContent.email,
+  address: {
+    "@type": "PostalAddress",
+    streetAddress: "No. 1733/1, 2nd Floor, Trichy Rd, Olympus, Ramanathapuram",
+    addressLocality: "Coimbatore",
+    addressRegion: "Tamil Nadu",
+    postalCode: "641045",
+    addressCountry: "IN",
+  },
+};
+
+export default function ContactUsPage() {
+  const { title, hero, breadcrumbs, enquiry } = contactContent;
+
+  return (
+    <main>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd).replace(/</g, "\\u003c") }}
+      />
+      <PageBanner title={title} image={hero} breadcrumbs={breadcrumbs} />
+      <ContactIntro />
+      <ContactMethods />
+      <EnquirySection
+        heading={enquiry.heading}
+        description={enquiry.description}
+        form={<LeadForm source={enquiry.source} />}
+      />
+      <OfficeMap />
+      <ContactFaq />
+    </main>
+  );
+}
