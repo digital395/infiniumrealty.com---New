@@ -1,6 +1,7 @@
 @import 'tailwindcss';
 @import '../styles/typography.css';
 
+@custom-variant dark (&:is(.dark *));
 :root {
   /* Brand */
   --brand-navy: #171d4b;
@@ -30,6 +31,8 @@
 
   --font-primary: var(--font-primary-family);
   --font-secondary: var(--font-secondary-family);
+  --animate-marquee: marquee var(--duration) infinite linear;
+  --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
 }
 
 html {
@@ -48,7 +51,23 @@ body {
 *::after {
   box-sizing: border-box;
 }
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-100% - var(--gap)));
+  }
+}
 
+@keyframes marquee-vertical {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(calc(-100% - var(--gap)));
+  }
+}
 body {
   margin: 0;
   background: var(--background);
