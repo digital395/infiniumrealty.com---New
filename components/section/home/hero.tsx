@@ -25,7 +25,7 @@ const d = (px: number, min = 0) =>
 const m = (px: number, min = 0, max = Math.round(px * 1.6)) =>
   `clamp(${min}px, ${(px / 4).toFixed(2)}cqw, ${max}px)`;
 
-type VideoSlide = { type: 'video'; desktop: string; mobile: string };
+type VideoSlide = { type: 'video'; desktop: string };
 type ImageSlide = { type: 'image'; desktop: string; mobile: string; alt?: string };
 
 type AnimationSlide = {
@@ -47,7 +47,7 @@ type AnimationSlide = {
 type HeroSlide = VideoSlide | ImageSlide | AnimationSlide;
 
 type HeroSource =
-  | { type: 'video'; desktop: string; mobile: string }
+  | { type: 'video'; desktop: string }
   | { type: 'image'; desktop: string; mobile: string; alt?: string }
   | {
       type: 'animation';
@@ -93,16 +93,18 @@ const slides: HeroSlide[] = heroSource.map((s): HeroSlide => {
 
 function useIsDesktop() {
   const [value, setValue] = useState<boolean | null>(null);
+
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 768px)');
     const update = () => setValue(mq.matches);
+
     update();
     mq.addEventListener('change', update);
     return () => mq.removeEventListener('change', update);
   }, []);
+
   return value;
 }
-
 function useCopyVariants(reduce: boolean) {
   return useMemo(() => {
     const t = (duration: number) => ({ duration, ease });
@@ -151,21 +153,34 @@ export default function Hero() {
   const [active, setActive] = useState(0);
   const [hovered, setHovered] = useState(false);
 
-  const count = slides.length;
-  const slide = slides[active];
+  // Video slides are completely removed on mobile
+  const mobileSlides = useMemo(() => slides.filter((s) => s.type !== 'video'), []);
+
+const activeSlides = isDesktop ? slides : mobileSlides;
+  useEffect(() => {
+    setActive(0);
+  }, [isDesktop]);
+
+  const count = activeSlides.length;
+  const slide = activeSlides[active] ?? activeSlides[0];
   const paused = hovered || !inView;
+  const isVideoActive = slide?.type === 'video' && isDesktop === true;
 
   const next = useCallback(() => {
-    setActive((current) => (current + 1) % count);
-  }, [count]);
+    setActive((current) => (current + 1) % activeSlides.length);
+  }, [activeSlides.length]);
 
   const prev = useCallback(() => {
-    setActive((current) => (current - 1 + count) % count);
-  }, [count]);
+    setActive((current) => (current - 1 + activeSlides.length) % activeSlides.length);
+  }, [activeSlides.length]);
 
   const onPanEnd = (_: unknown, info: PanInfo) => {
     const { x, y } = info.offset;
-    if (Math.abs(x) < 56 || Math.abs(x) < Math.abs(y) * 1.5) return;
+
+    if (Math.abs(x) < 56 || Math.abs(x) < Math.abs(y) * 1.5) {
+      return;
+    }
+
     if (x < 0) {
       next();
     } else {
@@ -173,9 +188,16 @@ export default function Hero() {
     }
   };
 
-  if (!count) return null;
-
-  const media = slide.type === 'image' || slide.type === 'video' ? slide : null;
+  if (!count) {
+    return (
+      <section
+        id="hero"
+        className="h-[min(100svh,860px)] min-h-[600px] w-full bg-white md:aspect-[1520/750] md:h-auto md:min-h-0"
+      />
+    );
+  }
+  const media =
+    slide.type === 'image' || (slide.type === 'video' && isDesktop === true) ? slide : null;
 
   return (
     <section
@@ -193,14 +215,9 @@ export default function Hero() {
       <motion.div
         onPanEnd={onPanEnd}
         style={{ touchAction: 'pan-y' }}
-        className="
-          relative w-full [container-type:inline-size]
-          h-[min(100svh,860px)] min-h-[600px]
-          md:aspect-[1520/750] md:h-auto md:min-h-0
-        "
+        className="[container-type:inline-size] relative h-[min(100svh,860px)] min-h-[600px] w-full md:aspect-[1520/750] md:h-auto md:min-h-0"
       >
-        <AnimationSlides slides={slides} active={active} />
-
+        <AnimationSlides slides={activeSlides} active={active} />
         <AnimatePresence initial={false} mode="sync">
           {media && (
             <motion.div
@@ -220,18 +237,16 @@ export default function Hero() {
                   className="object-cover"
                 />
               ) : (
-                isDesktop !== null && (
-                  <video
-                    key={`video-${active}-${isDesktop ? 'desktop' : 'mobile'}`}
-                    src={isDesktop ? media.desktop : media.mobile}
-                    autoPlay
-                    muted
-                    playsInline
-                    preload="auto"
-                    onEnded={next}
-                    className="absolute inset-0 h-full w-full object-cover"
-                  />
-                )
+                <video
+                  key={`video-${active}`}
+                  src={media.desktop}
+                  autoPlay
+                  muted
+                  playsInline
+                  preload="metadata"
+                  onEnded={next}
+                  className="absolute inset-0 h-full w-full object-fill"
+                />
               )}
             </motion.div>
           )}
@@ -245,7 +260,7 @@ export default function Hero() {
             count={count}
             active={active}
             paused={paused}
-            isVideo={slide.type === 'video'}
+            isVideo={isVideoActive}
             onSelect={setActive}
             onDone={next}
           />
@@ -351,14 +366,9 @@ function ArrowButton({ dir, onClick }: { dir: 1 | -1; onClick: () => void }) {
   return (
     <button
       type="button"
-      onClick={() => { console.log('arrow clicked'); onClick(); }}
+      onClick={onClick}
       aria-label={dir === 1 ? 'Next slide' : 'Previous slide'}
-      className="
-        pointer-events-auto grid h-[max(34px,2.5cqw)] w-[max(34px,2.5cqw)] place-items-center rounded-full
-        bg-white/70 text-[#172238] shadow-md backdrop-blur-md transition
-        hover:bg-white active:scale-95
-        focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white
-      "
+      className="pointer-events-auto grid h-[max(34px,2.5cqw)] w-[max(34px,2.5cqw)] place-items-center rounded-full bg-white/70 text-[#172238] shadow-md backdrop-blur-md transition hover:bg-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-95"
     >
       <svg
         viewBox="0 0 24 24"
