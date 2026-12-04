@@ -113,7 +113,7 @@ export const navbarData = {
     },
     {
       label: 'Contact',
-      href: '/contact',
+      href: '/contact-us',
     },
   ] satisfies readonly NavItem[],
 
@@ -127,7 +127,7 @@ export const navbarData = {
     },
     {
       label: 'Blog',
-      href: '/blog',
+      href: '/blogs',
     },
     {
       label: 'Awards',

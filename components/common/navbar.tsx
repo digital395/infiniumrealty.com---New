@@ -257,7 +257,7 @@ function DesktopDropdown({
             animate="visible"
             exit="exit"
             transition={duration === 0 ? { duration: 0 } : undefined}
-            className="absolute top-full left-0 z-[120] w-[230px] overflow-hidden rounded-b-lg border border-white/10 bg-[#142f59]/98 p-2 shadow-xl backdrop-blur-xl"
+            className="absolute top-full left-0 z-[120] w-[230px] overflow-hidden border border-white/10 bg-[#142f59]/98 p-2 shadow-xl backdrop-blur-xl"
           >
             {item.children?.map((child) => (
               <SmartLink
