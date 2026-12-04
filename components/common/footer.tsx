@@ -144,7 +144,7 @@ function SocialIcon({ name }: { name: string }) {
 
     case 'instagram':
       return (
-        <svg viewBox="0 0 24 24" className="h-4.75 w-4.75" fill="none">
+        <svg viewBox="0 0 24 24" className="h-[19px] w-[19px]" fill="none">
           <rect
             x="3.2"
             y="3.2"
@@ -154,7 +154,13 @@ function SocialIcon({ name }: { name: string }) {
             stroke="currentColor"
             strokeWidth="1.8"
           />
-          <circle cx="12" cy="12" r="4.1" stroke="currentColor" strokeWidth="1.8" />
+          <circle
+            cx="12"
+            cy="12"
+            r="4.1"
+            stroke="currentColor"
+            strokeWidth="1.8"
+          />
           <circle cx="17.5" cy="6.7" r="1.1" fill="currentColor" />
         </svg>
       );
@@ -170,6 +176,19 @@ function SocialIcon({ name }: { name: string }) {
       return (
         <svg viewBox="0 0 24 24" {...common}>
           <path d="M21.58 7.19a2.98 2.98 0 0 0-2.1-2.1C17.63 4.6 12 4.6 12 4.6s-5.63 0-7.48.49a2.98 2.98 0 0 0-2.1 2.1c-.5 1.85-.5 5.71-.5 5.71s0 3.86.5 5.71a2.98 2.98 0 0 0 2.1 2.1c1.85.49 7.48.49 7.48.49s5.63 0 7.48-.49a2.98 2.98 0 0 0 2.1-2.1c.5-1.85.5-5.71.5-5.71s0-3.86-.5-5.71ZM10.1 16.3V9.5l5.9 3.4-5.9 3.4Z" />
+        </svg>
+      );
+
+    case 'x':
+    case 'twitter':
+      return (
+        <svg
+          viewBox="0 0 24 24"
+          className="h-[19px] w-[19px]"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M18.244 2H21.5l-7.11 8.13L22.75 22h-6.605l-5.17-6.76L5.06 22H1.8l7.604-8.69L1.25 2H8.02l4.673 6.18L18.244 2Zm-1.15 17.85h1.805L6.98 4.03H5.043L17.094 19.85Z" />
         </svg>
       );
 
