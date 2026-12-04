@@ -13,7 +13,7 @@ import { HomeData } from '@/data/home';
 import HeroCoreTransition from '@/components/section/home/coretransition';
 import ProjectsReveal from '@/components/section/home/projectreveal';
 import FaqSection from '@/components/section/home/faq';
-import PromoOverlay from '@/components/common/promooverlay';
+import PromoOverlay from '@/components/common/promo/promoOverlay';
 
 export default function Home() {
   const { contact, testimonial } = HomeData;
