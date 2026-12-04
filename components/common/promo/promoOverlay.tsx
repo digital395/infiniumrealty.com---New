@@ -110,10 +110,10 @@ export default function PromoOverlay({
             className="group relative block overflow-hidden rounded-lg border border-white/40 bg-background/75 text-center shadow-lg shadow-brand-navy/10 backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-gold/50 hover:bg-background/85 hover:shadow-xl hover:shadow-brand-navy/15"
           >
             {/* Glass highlight */}
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-white/30 via-transparent to-brand-gold/5" />
+            <div className="pointer-events-none absolute inset-0 bg-linear-to-br from-white/30 via-transparent to-brand-gold/5" />
 
             {/* Inner border */}
-            <div className="pointer-events-none absolute inset-[3px] rounded-[5px] border border-white/25" />
+            <div className="pointer-events-none absolute inset-0.75 rounded-[5px] border border-white/25" />
 
             {/* Top accent */}
             <div className="absolute inset-x-0 top-0 h-px bg-brand-gold/60" />
