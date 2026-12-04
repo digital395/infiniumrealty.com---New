@@ -186,8 +186,9 @@ export const footerData = {
   policies: [
     { label: 'Privacy Policy', href: '/privacy-policy' },
     { label: 'Terms & Conditions', href: '/terms-and-conditions' },
+    { label: 'Disclaimer', href: '/disclaimer' },
   ],
 
-  copyright: '©2026 INFINIUM REALTY. ALL RIGHTS RESERVED.',
+  copyright: `©${new Date().getFullYear()} INFINIUM REALTY. ALL RIGHTS RESERVED.`,
   credit: 'Site by DCI',
 };
