@@ -42,7 +42,7 @@ export const projectOverviewData = {
         location: 'Ganapathy',
         title: 'Infinium Altitude',
         specification: '2, 3, 3.5 & 4 BHK apartments',
-        image: '/images/projects/infinium-altitude.webp',
+        image: '/images/project/altitude.webp',
         href: '/projects/infinium-altitude-apartments',
       },
       {
@@ -52,7 +52,7 @@ export const projectOverviewData = {
         location: 'Ramanathapuram',
         title: 'Infinium Central 16',
         specification: '4 BHK Mediterranean-inspired villas',
-        image: '/images/projects/infinium-central-16.webp',
+        image: '/images/project/central16.webp',
         href: '/projects/4bhk-villas-for-sale-coimbatore-central-16',
       },
       {
@@ -62,7 +62,7 @@ export const projectOverviewData = {
         location: 'Saravanampatti',
         title: 'Infinium Lotus Meadows',
         specification: '2 & 3 BHK apartments',
-        image: '/images/projects/infinium-lotus-meadows-apartments.webp',
+        image: '/images/project/lotusmeadows-apartment.webp',
         href: '/projects/infinium-lotus-meadows',
       },
       {
@@ -72,7 +72,7 @@ export const projectOverviewData = {
         location: 'Saravanampatti',
         title: 'Infinium Lotus Meadows',
         specification: '3 & 4 BHK lifestyle villas',
-        image: '/images/projects/infinium-lotus-meadows-villas.webp',
+        image: '/images/project/lotusmeadows-villa.webp',
         href: '/projects/infinium-lotus-meadows',
       },
 
@@ -84,7 +84,7 @@ export const projectOverviewData = {
         location: 'Off Avinashi Road',
         title: 'Infinium Harmony Villas',
         specification: '3 & 4 BHK villas',
-        image: '/images/projects/infinium-harmony-villas.webp',
+        image: '/images/project/harmony.webp',
         href: '/projects/infinium-harmony',
       },
       {
@@ -94,7 +94,7 @@ export const projectOverviewData = {
         location: 'Off Avinashi Road',
         title: 'Infinium Harmony Apartments',
         specification: '3 BHK apartments',
-        image: '/images/projects/infinium-harmony-apartments.webp',
+        image: '/images/project/humming.webp',
         href: '/projects/infinium-harmony',
       },
 
@@ -106,7 +106,7 @@ export const projectOverviewData = {
         location: 'Peelamedu',
         title: 'Crimson Crest',
         specification: '2 & 3 BHK apartments',
-        image: '/images/projects/crimson-crest.webp',
+        image: '/images/project/crimson-crest.webp',
         href: '/projects/crimson-crest-2-3bhk-apartments-peelamedu-coimbatore',
       },
       {
@@ -116,7 +116,7 @@ export const projectOverviewData = {
         location: 'Goldwins',
         title: 'Infinium Sky 9',
         specification: '2 & 3 BHK apartments',
-        image: '/images/projects/infinium-sky-9.webp',
+        image: '/images/project/sky-9.webp',
         href: '/projects/infinium-sky-9-luxury-2-3bhk-apartments-coimbatore',
       },
     ],
