@@ -32,12 +32,9 @@ export default function HeroCoreTransition({ children }: { children: ReactNode }
       const cy = () => heroBox.offsetHeight / 2;
       const overflow = () => Math.max(0, inner.offsetHeight - layer.offsetHeight);
 
-      // ---------- SOFT FEATHERED REVEAL FOR CORE (no visible shape) ----------
-      const SOFT_END = 2.3; // grows until the whole screen is fully solid
+      // ---------- SOFT FEATHERED REVEAL FOR CORE ----------
+      const SOFT_END = 2.3;
       const soft = { s: 0 };
-
-      // [x offset, y offset (fractions of screen), size multiplier]
-      // single glow at the center
       const GLOWS = [[0, 0, 1]];
 
       const setMask = (value: string) => {
@@ -74,9 +71,8 @@ export default function HeroCoreTransition({ children }: { children: ReactNode }
       };
       applySoft();
 
-      // ---------- SQUARE REVEAL FOR PROJECTS ----------
       // ---------- CENTER LINE REVEAL FOR PROJECTS ----------
-      const LINE_H = 2; // thickness of the line in px
+      const LINE_H = 2;
       const box = { w: 0, h: LINE_H, r: LINE_H / 2 };
       const applyBox = () => {
         const vw = layer.offsetWidth;
@@ -86,26 +82,25 @@ export default function HeroCoreTransition({ children }: { children: ReactNode }
         layer.style.clipPath = `inset(${y}px ${x}px ${y}px ${x}px round ${box.r}px)`;
       };
       applyBox();
-      //   const box = { w: 0, h: 0, r: 20 };
-      //   const applyBox = () => {
-      //     const vw = layer.offsetWidth;
-      //     const vh = layer.offsetHeight;
-      //     const x = (vw - box.w) / 2;
-      //     const y = (vh - box.h) / 2;
-      //     layer.style.clipPath = `inset(${y}px ${x}px ${y}px ${x}px round ${box.r}px)`;
-      //   };
-      //   applyBox();
-      const squareSize = () => Math.min(layer.offsetWidth, layer.offsetHeight) * 0.34;
 
+      // ---------- INITIAL STATES ----------
       gsap.set(clouds, {
         xPercent: -50,
         yPercent: -50,
+        x: 0,
+        y: 0,
         scale: 1,
         opacity: (i) => CLOUD_LAYERS[i]?.opacity ?? 1,
         force3D: true,
       });
-      gsap.set(content, { opacity: 0, scale: 0.75, y: 40, filter: 'blur(15px)' });
-      gsap.set(lines, { opacity: 0, y: 35 });
+      gsap.set(content, {
+        opacity: 0,
+        scale: 0.35,
+        y: 0,
+        filter: 'blur(18px)',
+        transformOrigin: '50% 50%',
+      });
+      gsap.set(lines, { opacity: 0, y: 0 });
       gsap.set(zoom, { scale: 1.7, transformOrigin: '50% 50%', force3D: true });
       gsap.set(inner, {
         scale: 1.7,
@@ -126,44 +121,98 @@ export default function HeroCoreTransition({ children }: { children: ReactNode }
         },
       });
 
-      // PHASE 1: Core fades in from the hero center with a soft, shapeless edge, zooming out
+      // PHASE 1: Core fades in from the hero center, zooming out
       tl.to(soft, { s: SOFT_END, duration: 2.6, ease: 'power1.inOut', onUpdate: applySoft }, 0);
       tl.to(zoom, { scale: 1, duration: 2.6, ease: 'power2.out' }, 0);
       tl.to(heroBox, { scale: 1.15, duration: 2.6, ease: 'power1.in' }, 0);
 
-      // PHASE 2: the clouds inside Core shrink away
-      tl.to(
-        clouds,
-        {
-          scale: (i) => (i === 0 ? 0.15 : i < 5 ? 0.2 : 0.1),
-          opacity: 0,
-          duration: 2.5,
-          ease: 'power2.inOut',
-          stagger: { amount: 0.2, from: 'center' },
-        },
-        2.4,
-      );
+ 
+const CLOUD_VISIBLE = 2.3;
+const WORD_START = 2.7;
+const WORD_DURATION = 1.3;
 
-      // PHASE 3: heading emerges, lines rise in
-      tl.to(
-        content,
-        { opacity: 1, scale: 1, y: 0, filter: 'blur(0px)', duration: 1.4, ease: 'power3.out' },
-        3.5,
-      );
-      tl.to(lines, { opacity: 1, y: 0, duration: 0.9, ease: 'power3.out', stagger: 0.2 }, 3.6);
-      tl.to(content, { y: -10, duration: 0.5, ease: 'power1.out' }, 5.0);
+const CLOUD_FADE_START = 4.5;
+const CLOUD_FADE_DURATION = 1.5;
 
-      // PHASE 4: words slide out
-      tl.to(lines, { y: -160, opacity: 0, duration: 0.9, ease: 'power2.in', stagger: 0.15 }, 6.0);
+const WORD_EXIT_START = 6.2;
+const WORD_EXIT_DURATION = 0.8;
 
-      // PHASE 5a: a thin line draws out from the center, left and right
+
+// ------------------------------------------------------------
+// WORDS APPEAR ABOVE THE CLOUDS
+// ------------------------------------------------------------
+//
+// Clouds remain completely untouched here.
+// Text is already z-[50], so it renders above the clouds.
+//
+
+tl.to(
+  content,
+  {
+    opacity: 1,
+    scale: 1,
+    filter: 'blur(0px)',
+    duration: WORD_DURATION,
+    ease: 'power3.out',
+  },
+  WORD_START,
+);
+
+
+// Individual lines appear together.
+// Don't animate them separately with opacity if the parent
+// already controls opacity.
+
+tl.set(
+  lines,
+  {
+    opacity: 1,
+    y: 0,
+  },
+  WORD_START,
+);
+
+
+// ------------------------------------------------------------
+// HOLD
+// ------------------------------------------------------------
+//
+// Words remain clearly visible.
+// Clouds remain clearly visible BEHIND the words.
+//
+const FADE_START = 5.2;
+const FADE_DURATION = 1.0;
+
+// Clouds fade out
+tl.to(clouds, {
+  opacity: 0,
+  scale: 0.7,
+  duration: FADE_DURATION,
+  ease: "power2.inOut",
+  stagger: {
+    amount: 0.1,
+    from: "center",
+  },
+}, FADE_START);
+
+// Words fade out at EXACTLY the same time
+tl.to(content, {
+  opacity: 0,
+  scale: 0.8,
+  filter: "blur(10px)",
+  duration: FADE_DURATION,
+  ease: "power2.inOut",
+}, FADE_START);
+      
+
+      // PHASE 5a: thin line draws out from the center
       tl.to(
         box,
         { w: () => layer.offsetWidth, duration: 1.0, ease: 'power2.out', onUpdate: applyBox },
         7.0,
       );
 
-      // PHASE 5b: the line opens up vertically (top and bottom) to reveal the full screen
+      // PHASE 5b: line opens vertically to reveal the full screen
       tl.to(
         box,
         {
@@ -176,7 +225,8 @@ export default function HeroCoreTransition({ children }: { children: ReactNode }
         8.0,
       );
       tl.to(inner, { scale: 1, duration: 1.8, ease: 'power2.out' }, 8.0);
-      // PHASE 6: read through the full Projects section
+
+      // PHASE 6: scroll through the Projects section
       tl.to(inner, { y: () => -overflow(), duration: 1.6, ease: 'none' }, 10.0);
 
       requestAnimationFrame(() => ScrollTrigger.refresh());
