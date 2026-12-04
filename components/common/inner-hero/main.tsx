@@ -4,12 +4,14 @@ import Link from 'next/link';
 import { motion, type Variants } from 'framer-motion';
 import VantaClouds from './VantaClouds';
 
+type BreadcrumbItem = {
+  label: string;
+  href: string;
+};
+
 type PageHeroData = {
   title: string;
-  breadcrumb: readonly {
-    label: string;
-    href: string;
-  }[];
+  breadcrumb: readonly BreadcrumbItem[];
 };
 
 type PageHeroProps = {
@@ -76,32 +78,33 @@ export default function PageHero({ data }: PageHeroProps) {
           </motion.h1>
 
           {/* Breadcrumb */}
-          {data.breadcrumb && data.breadcrumb.length > 0 && (
+          {data.breadcrumb.length > 0 && (
             <motion.nav
               variants={breadcrumbVariants}
               aria-label="Breadcrumb"
               className="mt-4 sm:mt-6"
             >
-              <ol className="flex items-center gap-2 text-base font-medium text-brand-navy sm:text-lg md:text-xl">
+              <ol className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-base font-medium text-brand-navy sm:text-lg md:text-xl">
                 {data.breadcrumb.map((item, index) => (
                   <motion.li
                     key={`${item.href}-${item.label}`}
                     variants={breadcrumbVariants}
                     className="flex items-center gap-2"
                   >
-                  {index > 0 && (
-  <span
-    aria-hidden="true"
-    className="text-2xl font-black text-brand-navy sm:text-3xl"
-  >
-    ›
-  </span>
-)}
+                    {/* Separator */}
+                    {index > 0 && (
+                      <span
+                        aria-hidden="true"
+                        className="text-2xl font-black leading-none text-brand-navy sm:text-3xl"
+                      >
+                        ›
+                      </span>
+                    )}
 
                     <Link
                       href={item.href}
                       aria-current={
-                        index === data.breadcrumb!.length - 1
+                        index === data.breadcrumb.length - 1
                           ? 'page'
                           : undefined
                       }

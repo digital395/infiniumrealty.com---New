@@ -12,6 +12,7 @@ import {
   getPostBySlug,
   getRelatedPosts,
 } from "@/data/blogs";
+import PageHero from "@/components/common/inner-hero/main";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -21,51 +22,51 @@ export function generateStaticParams() {
   return getAllPosts().map((p) => ({ slug: p.slug }));
 }
 
-export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const { slug } = await params;
-  const post = getPostBySlug(slug);
-  if (!post) return {};
+// export async function generateMetadata({ params }: Props): Promise<Metadata> {
+//   const { slug } = await params;
+//   const post = getPostBySlug(slug);
+//   if (!post) return {};
 
-  const url = `${SITE_URL}/blogs/${post.slug}`;
-  return {
-    title: post.seo.title,
-    description: post.seo.description,
-    alternates: { canonical: url },
-    openGraph: {
-      type: "article",
-      url,
-      title: post.seo.title,
-      description: post.seo.description,
-      publishedTime: post.isoDate,
-      authors: [post.author],
-      images: post.heroImage.src ? [post.heroImage.src] : [],
-    },
-  };
-}
+//   const url = `${SITE_URL}/blogs/${post.slug}`;
+//   return {
+//     title: post.seo.title,
+//     description: post.seo.description,
+//     alternates: { canonical: url },
+//     openGraph: {
+//       type: "article",
+//       url,
+//       title: post.seo.title,
+//       description: post.seo.description,
+//       publishedTime: post.isoDate,
+//       authors: [post.author],
+//       images: post.heroImage.src ? [post.heroImage.src] : [],
+//     },
+//   };
+// }
 
 export default async function BlogArticlePage({ params }: Props) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) notFound();
 
-  const jsonLd = {
-    "@context": "https://schema.org",
-    "@type": "BlogPosting",
-    headline: post.title,
-    description: post.seo.description,
-    author: { "@type": "Organization", name: post.author },
-    datePublished: post.isoDate,
-    mainEntityOfPage: `${SITE_URL}/blogs/${post.slug}`,
-    ...(post.heroImage.src ? { image: `${SITE_URL}${post.heroImage.src}` } : {}),
-  };
+  // const jsonLd = {
+  //   "@context": "https://schema.org",
+  //   "@type": "BlogPosting",
+  //   headline: post.title,
+  //   description: post.seo.description,
+  //   author: { "@type": "Organization", name: post.author },
+  //   datePublished: post.isoDate,
+  //   mainEntityOfPage: `${SITE_URL}/blogs/${post.slug}`,
+  //   ...(post.heroImage.src ? { image: `${SITE_URL}${post.heroImage.src}` } : {}),
+  // };
 
   return (
     <main className="overflow-x-hidden">
-      <script
+      {/* <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
-      />
-      <PageBanner
+      /> */}
+      {/* <PageBanner
         title={blogsPageContent.title}
         image={blogsPageContent.hero}
         breadcrumbs={[
@@ -73,7 +74,17 @@ export default async function BlogArticlePage({ params }: Props) {
           { label: "Blogs", href: "/blogs" },
           { label: post.title },
         ]}
-      />
+      /> */}
+<PageHero
+  data={{
+    title: "Blogs",
+    breadcrumb: [
+      { label: "Home", href: "/" },
+      { label: "Blogs", href: "/blogs" },
+      { label: post.title, href: `/blogs/${post.slug}` },
+    ],
+  }}
+/>      
       <ArticleBody post={post} />
       <RelatedPosts label="Keep reading" heading="More from our blog" posts={getRelatedPosts(post.slug)} />
       <EnquirySection form={<LeadForm source="blog-article" />} />
