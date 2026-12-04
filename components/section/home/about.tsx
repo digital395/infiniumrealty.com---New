@@ -85,7 +85,7 @@ export default function AboutInfinium() {
             className="relative overflow-hidden will-change-transform"
           >
             <Image
-              src="/images/home/about/core.webp"
+              src="/images/home/about/core.gif"
               alt="INFINIUM architectural vision"
               width={700}
               height={430}
