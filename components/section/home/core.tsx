@@ -278,7 +278,7 @@ export default function Core() {
         </div>
 
         <div className="core-content relative z-30 mx-auto w-full max-w-[1050px] px-5 text-center">
-          <h2 className="text-brand-navy font-secondary text-[29px] leading-[1.2] font-normal tracking-[-0.8px] sm:text-[39px] sm:leading-[1.15] md:text-[45px] lg:text-[52px]">
+          <h2 className="text-brand-navy font-primary text-[29px] leading-[1.2] font-normal tracking-[-0.8px] sm:text-[39px] sm:leading-[1.15] md:text-[45px] lg:text-[52px]">
             <span className="block overflow-hidden pb-[0.12em]">
               <span className="core-line block">The Possibilities Are Infinite.</span>
             </span>
