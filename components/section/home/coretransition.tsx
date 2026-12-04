@@ -5,7 +5,6 @@ import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import Hero from './hero';
 import Core, { CLOUD_LAYERS } from './core';
-import { HomeData } from '@/data/home';
 
 gsap.registerPlugin(ScrollTrigger);
 

@@ -79,7 +79,7 @@ export default function FaqSection() {
 
             <h2
               className="
-                font-serif
+                font-primary
                 text-[40px]
                 font-normal
                 leading-[1.05]
@@ -214,7 +214,7 @@ export default function FaqSection() {
                   >
                     <span
                       className="
-                        font-serif
+                        font-primary
                         text-[17px]
                         font-normal
                         leading-[1.4]

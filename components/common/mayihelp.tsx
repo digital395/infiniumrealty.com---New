@@ -30,9 +30,6 @@ export default function ChatbotWidget({
   endpoint,
 }: Props) {
   const [open, setOpen] = useState(false);
-  const [showTeaser, setShowTeaser] = useState(true);
-  const [isLarge, setIsLarge] = useState(true);
-
   const [input, setInput] = useState('');
   const [typing, setTyping] = useState(false);
 
@@ -46,19 +43,23 @@ export default function ChatbotWidget({
 
   const endRef = useRef<HTMLDivElement>(null);
   const idRef = useRef(1);
+  const widgetRef = useRef<HTMLDivElement>(null);
 
-  // Keep mascot large for 1 minute.
+  const [showTeaser, setShowTeaser] = useState(true);
+  const [isLarge, setIsLarge] = useState(true);
+
+  // After 15 seconds:
+  // mascot becomes small + teaser disappears permanently.
   useEffect(() => {
     const timer = window.setTimeout(() => {
       setIsLarge(false);
-    }, 60_000);
+      setShowTeaser(false);
+    }, 15_000);
 
-    return () => {
-      window.clearTimeout(timer);
-    };
+    return () => window.clearTimeout(timer);
   }, []);
 
-  // Close chat with Escape.
+  // Close with Escape.
   useEffect(() => {
     if (!open) return;
 
@@ -72,6 +73,25 @@ export default function ChatbotWidget({
 
     return () => {
       window.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [open]);
+
+  // Close when clicking outside widget.
+  useEffect(() => {
+    if (!open) return;
+
+    const handleOutsideClick = (event: MouseEvent) => {
+      const target = event.target as Node;
+
+      if (widgetRef.current && !widgetRef.current.contains(target)) {
+        setOpen(false);
+      }
+    };
+
+    document.addEventListener('mousedown', handleOutsideClick);
+
+    return () => {
+      document.removeEventListener('mousedown', handleOutsideClick);
     };
   }, [open]);
 
@@ -121,7 +141,7 @@ export default function ChatbotWidget({
 
         if (!response.ok) {
           throw new Error(
-            `Chat request failed with status ${response.status}`
+            `Chat request failed with status ${response.status}`,
           );
         }
 
@@ -133,7 +153,6 @@ export default function ChatbotWidget({
       }
     } catch (error) {
       console.error('Chatbot error:', error);
-
       reply = 'Sorry, something went wrong. Please try again.';
     } finally {
       setMessages((current) => [
@@ -156,7 +175,26 @@ export default function ChatbotWidget({
   };
 
   return (
-    <div className="pointer-events-none fixed bottom-0 left-0 z-[60] flex flex-col items-start">
+    <div
+      ref={widgetRef}
+      className="
+        pointer-events-none
+        fixed
+        inset-x-0
+        bottom-0
+        z-[9999]
+        flex
+        flex-col
+        items-start
+        px-2
+        pb-[max(0.5rem,env(safe-area-inset-bottom))]
+        sm:left-0
+        sm:right-auto
+        sm:inset-x-auto
+        sm:px-0
+        sm:pb-2
+      "
+    >
       {/* Chat window */}
       <AnimatePresence>
         {open && (
@@ -186,10 +224,9 @@ export default function ChatbotWidget({
             className="
               pointer-events-auto
               mb-2
-              ml-2
+              ml-0
               flex
-              h-[min(560px,calc(100svh-7rem))]
-              w-[min(380px,calc(100vw-1.5rem))]
+              w-full
               flex-col
               overflow-hidden
               rounded-2xl
@@ -197,12 +234,18 @@ export default function ChatbotWidget({
               shadow-2xl
               ring-1
               ring-black/5
+
+              h-[min(620px,calc(100svh-5.5rem))]
+
+              sm:ml-2
+              sm:h-[min(560px,calc(100svh-7rem))]
+              sm:w-[min(380px,calc(100vw-1.5rem))]
             "
           >
             {/* Header */}
-            <div className="relative shrink-0 overflow-hidden bg-[#182238] px-4 py-4">
-              <div className="flex items-center gap-3">
-                <div className="relative h-12 w-12 shrink-0">
+            <div className="relative shrink-0 overflow-hidden bg-[#182238] px-3.5 py-3.5 sm:px-4 sm:py-4">
+              <div className="flex items-center gap-2.5 sm:gap-3">
+                <div className="relative h-10 w-10 shrink-0 sm:h-12 sm:w-12">
                   <Image
                     src={mascot}
                     alt="Chat assistant mascot"
@@ -212,11 +255,13 @@ export default function ChatbotWidget({
                   />
                 </div>
 
-                <div className="leading-tight text-white">
-                  <p className="text-sm font-semibold">{title}</p>
+                <div className="min-w-0 leading-tight text-white">
+                  <p className="truncate text-sm font-semibold">
+                    {title}
+                  </p>
 
                   <p className="mt-1 flex items-center gap-1.5 text-[11px] text-white/75">
-                    <span className="h-1.5 w-1.5 rounded-full bg-emerald-400" />
+                    <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
                     Online
                   </p>
                 </div>
@@ -228,11 +273,11 @@ export default function ChatbotWidget({
                 aria-label="Close chat"
                 className="
                   absolute
-                  right-3
-                  top-3
+                  top-2.5
+                  right-2.5
                   grid
-                  h-8
-                  w-8
+                  h-9
+                  w-9
                   place-items-center
                   rounded-full
                   bg-white/10
@@ -243,6 +288,7 @@ export default function ChatbotWidget({
                   focus-visible:outline-2
                   focus-visible:outline-offset-2
                   focus-visible:outline-white
+                  active:scale-95
                 "
               >
                 <svg
@@ -262,11 +308,15 @@ export default function ChatbotWidget({
             <div
               className="
                 flex-1
+                min-h-0
                 space-y-3
                 overflow-y-auto
+                overscroll-contain
                 bg-[#f5f8fc]
-                px-4
-                py-4
+                px-3
+                py-3.5
+                sm:px-4
+                sm:py-4
               "
               aria-live="polite"
             >
@@ -281,13 +331,14 @@ export default function ChatbotWidget({
                 >
                   <p
                     className={`
-                      max-w-[82%]
-                      whitespace-pre-wrap
+                      max-w-[88%]
                       rounded-2xl
                       px-3.5
-                      py-2
+                      py-2.5
                       text-[13px]
                       leading-relaxed
+                      whitespace-pre-wrap
+                      sm:max-w-[82%]
                       ${
                         message.role === 'user'
                           ? 'rounded-br-sm bg-[#182238] text-white'
@@ -324,12 +375,15 @@ export default function ChatbotWidget({
               onSubmit={submit}
               className="
                 flex
+                shrink-0
                 items-center
                 gap-2
                 border-t
                 border-black/5
                 bg-white
-                p-3
+                p-2.5
+                pb-[max(0.625rem,env(safe-area-inset-bottom))]
+                sm:p-3
               "
             >
               <input
@@ -338,20 +392,24 @@ export default function ChatbotWidget({
                 placeholder="Type your message..."
                 aria-label="Type your message"
                 disabled={typing}
+                enterKeyHint="send"
+                autoComplete="off"
                 className="
-                  h-10
+                  h-11
                   min-w-0
                   flex-1
                   rounded-full
                   bg-[#f5f8fc]
                   px-4
-                  text-[13px]
+                  text-[14px]
                   text-[#182238]
                   outline-none
                   placeholder:text-[#182238]/45
                   focus:ring-2
                   focus:ring-[#182238]/20
                   disabled:opacity-60
+                  sm:h-10
+                  sm:text-[13px]
                 "
               />
 
@@ -361,8 +419,8 @@ export default function ChatbotWidget({
                 aria-label="Send message"
                 className="
                   grid
-                  h-10
-                  w-10
+                  h-11
+                  w-11
                   shrink-0
                   place-items-center
                   rounded-full
@@ -372,6 +430,8 @@ export default function ChatbotWidget({
                   hover:bg-[#22304d]
                   active:scale-95
                   disabled:opacity-40
+                  sm:h-10
+                  sm:w-10
                 "
               >
                 <svg
@@ -392,7 +452,7 @@ export default function ChatbotWidget({
       </AnimatePresence>
 
       {/* Launcher */}
-      <div className="pointer-events-auto flex items-end gap-3">
+      <div className="pointer-events-auto flex w-full items-end justify-end gap-2 sm:w-auto sm:gap-3">
         {/* Teaser */}
         <AnimatePresence>
           {showTeaser && !open && (
@@ -416,7 +476,14 @@ export default function ChatbotWidget({
                 duration: 0.35,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="order-2 relative mb-10"
+              className="
+                relative
+                order-2
+                mb-6
+                max-w-[calc(100vw-110px)]
+                sm:mb-10
+                sm:max-w-none
+              "
             >
               <button
                 type="button"
@@ -424,9 +491,9 @@ export default function ChatbotWidget({
                 className="
                   rounded-full
                   bg-white
-                  px-4
+                  px-3.5
                   py-2
-                  text-[13px]
+                  text-[12px]
                   font-medium
                   whitespace-nowrap
                   text-[#182238]
@@ -435,6 +502,10 @@ export default function ChatbotWidget({
                   ring-black/5
                   transition
                   hover:-translate-y-0.5
+                  active:scale-95
+                  sm:px-4
+                  sm:py-2
+                  sm:text-[13px]
                 "
               >
                 {teaser}
@@ -442,35 +513,30 @@ export default function ChatbotWidget({
 
               <span
                 aria-hidden
-                className="
-                  absolute
-                  left-[-5px]
-                  top-1/2
-                  h-2.5
-                  w-2.5
-                  -translate-y-1/2
-                  rotate-45
-                  bg-white
-                "
+                className="absolute top-1/2 left-[-5px] h-2.5 w-2.5 -translate-y-1/2 rotate-45 bg-white"
               />
 
               <button
                 type="button"
-                onClick={() => setShowTeaser(false)}
+                onClick={() => {
+                  setShowTeaser(false);
+                  setIsLarge(false);
+                }}
                 aria-label="Dismiss"
                 className="
                   absolute
-                  -right-1
                   -top-2
+                  -right-1
                   grid
-                  h-5
-                  w-5
+                  h-6
+                  w-6
                   place-items-center
                   rounded-full
                   bg-[#182238]
-                  text-[10px]
+                  text-[11px]
                   text-white
                   shadow
+                  active:scale-90
                 "
               >
                 ×
@@ -486,8 +552,8 @@ export default function ChatbotWidget({
           aria-label={open ? 'Close chat' : 'Open chat'}
           aria-expanded={open}
           animate={{
-            width: isLarge ? 150 : 72,
-            height: isLarge ? 170 : 72,
+            width: isLarge ? 150 : 100,
+            height: isLarge ? 170 : 100,
           }}
           transition={{
             duration: 0.8,
@@ -500,9 +566,10 @@ export default function ChatbotWidget({
             scale: 0.95,
           }}
           className="
-            order-1
             relative
+            order-1
             m-0
+            shrink-0
             border-0
             bg-transparent
             p-0
@@ -536,7 +603,9 @@ export default function ChatbotWidget({
             fill
             sizes="170px"
             priority
-            className="object-contain object-bottom"
+            className={`object-contain object-bottom ${
+              isLarge ? '' : 'scale-[1.18]'
+            }`}
           />
 
           <span
@@ -552,8 +621,8 @@ export default function ChatbotWidget({
               duration-500
               ${
                 isLarge
-                  ? 'right-3 top-4 h-4 w-4'
-                  : 'right-1 top-1 h-3 w-3'
+                  ? 'top-4 right-3 h-4 w-4'
+                  : 'top-1.5 right-1.5 h-3.5 w-3.5'
               }
             `}
           />

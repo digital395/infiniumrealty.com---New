@@ -47,7 +47,7 @@ const socialVariants = {
 
 function SectionTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h3 className="mb-4 font-serif text-[14px] font-medium tracking-[0.07em] text-[#e2c98e] uppercase sm:text-[15px] lg:text-[16px]">
+    <h3 className="mb-4 font-primary text-[14px] font-medium tracking-[0.07em] text-[#e2c98e] uppercase sm:text-[15px] lg:text-[16px]">
       {children}
       <span className="mt-2.5 block h-0.5 w-9 rounded-full bg-[#c9a96e]" />
     </h3>
@@ -247,7 +247,7 @@ export default function Footer() {
               <motion.div key={item.label} variants={itemVariants}>
                 <FooterAnchor
                   href={item.href}
-                  className="inline-block font-serif text-[13px] tracking-[0.08em] text-[#d0d0d5] transition-all duration-300 hover:-translate-y-0.5 hover:text-[#e2c98e] xl:text-[14px]"
+                  className="inline-block font-primary text-[13px] tracking-[0.08em] text-[#d0d0d5] transition-all duration-300 hover:-translate-y-0.5 hover:text-[#e2c98e] xl:text-[14px]"
                 >
                   {item.label}
                 </FooterAnchor>
@@ -306,7 +306,7 @@ export default function Footer() {
         >
           {/* Contact */}
           <motion.div variants={itemVariants}>
-            <h3 className="mb-4 font-serif text-[16px] font-medium tracking-[0.06em] text-[#e2c98e] sm:text-[17px]">
+            <h3 className="mb-4 font-primary text-[16px] font-medium tracking-[0.06em] text-[#e2c98e] sm:text-[17px]">
               {footerData.contact.title}
             </h3>
 
@@ -334,7 +334,7 @@ export default function Footer() {
           <motion.div variants={itemVariants} className="flex flex-col sm:items-start lg:items-end">
             <FooterAnchor
               href={footerData.ongoingLink.href}
-              className="inline-block font-serif text-[14px] tracking-[0.07em] text-[#e2c98e] uppercase underline decoration-[#c9a96e]/70 underline-offset-4 transition-colors duration-300 hover:text-white sm:text-[15px]"
+              className="inline-block font-primary text-[14px] tracking-[0.07em] text-[#e2c98e] uppercase underline decoration-[#c9a96e]/70 underline-offset-4 transition-colors duration-300 hover:text-white sm:text-[15px]"
             >
               {footerData.ongoingLink.label}
             </FooterAnchor>

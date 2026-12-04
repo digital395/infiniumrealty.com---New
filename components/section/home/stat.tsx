@@ -247,7 +247,7 @@ export default function StatsSection() {
                   ease,
                 }}
                 className="
-                  relative font-serif
+                  relative font-primary
                   text-[34px] leading-none
                   tracking-[-1px] text-white
                   transition-colors duration-500
@@ -329,7 +329,7 @@ export default function StatsSection() {
                   ease,
                 }}
                 className="
-                  mt-2.5 font-serif
+                  mt-2.5 font-primary
                   text-[10px] leading-snug
                   tracking-[0.04em]
                   text-white/85

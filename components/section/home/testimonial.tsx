@@ -2,17 +2,16 @@
 
 import { motion, useReducedMotion, type Variants } from 'framer-motion';
 import Image from 'next/image';
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 
 export type Testimonial = {
   id: string;
   youtubeId: string;
   project: string;
-  /** Your own thumbnail, e.g. '/images/testimonial/sky9.jpg' (9:16 recommended) */
   poster?: string;
-  name?: string; // e.g. "Rajesh K."
-  meta?: string; // e.g. "Owner, 3 BHK"
-  quote?: string; // short pull-quote, 3 lines shown
+  name?: string;
+  meta?: string;
+  quote?: string;
 };
 
 export type OriginCollectiveData = {
@@ -24,137 +23,500 @@ export type OriginCollectiveData = {
 const ease = [0.22, 1, 0.36, 1] as const;
 
 /* ------------------------------------------------------------------ */
-/*  Section                                                            */
+/* Section                                                            */
 /* ------------------------------------------------------------------ */
 
-export default function OriginCollective({ data }: { data: OriginCollectiveData }) {
+export default function OriginCollective({
+  data,
+}: {
+  data: OriginCollectiveData;
+}) {
   const { eyebrow, title, items } = data;
+
   const reduce = useReducedMotion();
-  const railRef = useRef<HTMLDivElement>(null);
-  const raf = useRef(0);
 
+  const [activeIndex, setActiveIndex] = useState(0);
   const [playingId, setPlayingId] = useState<string | null>(null);
-  const [progress, setProgress] = useState(0);
-  const [edge, setEdge] = useState({ start: true, end: false });
 
-  const measure = useCallback(() => {
-    const el = railRef.current;
-    if (!el) return;
-    const max = el.scrollWidth - el.clientWidth;
-    setProgress(max > 0 ? el.scrollLeft / max : 1);
-    setEdge({ start: el.scrollLeft <= 4, end: el.scrollLeft >= max - 4 });
-  }, []);
+  const active = items[activeIndex];
 
-  const onScroll = useCallback(() => {
-    cancelAnimationFrame(raf.current);
-    raf.current = requestAnimationFrame(measure);
-  }, [measure]);
+  const previousIndex =
+    (activeIndex - 1 + items.length) % items.length;
 
-  useEffect(() => {
-    measure();
-    window.addEventListener('resize', measure);
-    return () => {
-      window.removeEventListener('resize', measure);
-      cancelAnimationFrame(raf.current);
-    };
-  }, [measure, items?.length]);
+  const nextIndex = (activeIndex + 1) % items.length;
 
-  const scrollByCard = (dir: 1 | -1) => {
-    const el = railRef.current;
-    const card = el?.querySelector<HTMLElement>('[data-card]');
-    if (!el || !card) return;
-    el.scrollBy({
-      left: dir * (card.offsetWidth + 20) * 2,
-      behavior: reduce ? 'auto' : 'smooth',
-    });
+  const previous = items[previousIndex];
+  const next = items[nextIndex];
+
+  const goTo = (index: number) => {
+    if (index === activeIndex) return;
+
+    setPlayingId(null);
+    setActiveIndex(index);
+  };
+
+  const goNext = () => {
+    goTo(nextIndex);
+  };
+
+  const goPrevious = () => {
+    goTo(previousIndex);
   };
 
   if (!items?.length) return null;
 
-  const list: Variants = {
-    hidden: {},
-    show: { transition: { staggerChildren: reduce ? 0 : 0.1 } },
-  };
-  const item: Variants = {
-    hidden: reduce ? {} : { opacity: 0, y: 20 },
-    show: { opacity: 1, y: 0, transition: { duration: 0.9, ease } },
+  const contentVariants: Variants = {
+    hidden: reduce
+      ? {}
+      : {
+          opacity: 0,
+          y: 25,
+        },
+
+    show: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 0.8,
+        ease,
+      },
+    },
   };
 
   return (
     <section
       aria-labelledby="origin-collective-title"
-      className="w-full overflow-hidden py-14 sm:py-20 lg:py-24"
+      className="
+        relative w-full overflow-hidden
+        bg-[#f5f1eb]
+        py-16 sm:py-20 lg:py-28
+      "
     >
-      {/* Heading */}
-      <header className="px-5 text-center sm:px-8">
-        <p className="font-secondary text-[10px] font-medium tracking-[0.24em] text-[#8a777d] uppercase sm:text-[11px]">
-          {eyebrow}
-        </p>
-        <h2
-          id="origin-collective-title"
-          className="font-primary mx-auto mt-3 max-w-[22ch] text-[21px] leading-[1.2] tracking-[0.3px] text-[#51434a] sm:max-w-none sm:text-[26px] lg:text-[30px]"
-        >
-          {title}
-        </h2>
-        <span aria-hidden className="mx-auto mt-5 block h-px w-10 bg-[#b79d78]" />
+      {/* Decorative background */}
+      <div
+        aria-hidden
+        className="
+          pointer-events-none absolute
+          -top-40 -right-40
+          h-[500px] w-[500px]
+          rounded-full
+          bg-[#d8c8b8]/20
+          blur-3xl
+        "
+      />
+
+      <div
+        aria-hidden
+        className="
+          pointer-events-none absolute
+          bottom-0 left-[-180px]
+          h-[400px] w-[400px]
+          rounded-full
+          bg-[#d7d0d4]/25
+          blur-3xl
+        "
+      />
+
+      {/* ---------------------------------------------------------------- */}
+      {/* Header                                                           */}
+      {/* ---------------------------------------------------------------- */}
+
+      <header className="relative z-10 mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
+        <div className="flex items-end justify-between gap-8">
+          <div>
+            <motion.p
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true }}
+              variants={contentVariants}
+              className="
+                font-secondary
+                text-[10px] font-medium
+                tracking-[0.28em]
+                text-[#8a777d]
+                uppercase
+                sm:text-[11px]
+              "
+            >
+              {eyebrow}
+            </motion.p>
+
+            <motion.h2
+              id="origin-collective-title"
+              initial="hidden"
+              whileInView="show"
+              viewport={{ once: true }}
+              variants={contentVariants}
+              className="
+                font-primary
+                mt-3
+                max-w-[760px]
+                text-[30px]
+                leading-[1.08]
+                tracking-[-0.4px]
+                text-[#51434a]
+                sm:text-[42px]
+                lg:text-[54px]
+              "
+            >
+              {title}
+            </motion.h2>
+          </div>
+
+          {/* Desktop counter */}
+          <div className="hidden shrink-0 items-center gap-4 sm:flex">
+            <span className="h-px w-10 bg-[#b79d78]" />
+
+            <span className="font-secondary text-[11px] tracking-[0.2em] text-[#8a777d]">
+              {String(activeIndex + 1).padStart(2, '0')}
+              <span className="mx-1 text-[#b79d78]">/</span>
+              {String(items.length).padStart(2, '0')}
+            </span>
+          </div>
+        </div>
       </header>
 
-      {/* Rail */}
-      <div
-        ref={railRef}
-        onScroll={onScroll}
-        tabIndex={0}
-        aria-label="Customer video stories, scroll horizontally"
-        className="
-          mt-10 snap-x snap-mandatory overflow-x-auto overscroll-x-contain scroll-smooth
-          scroll-px-5 px-5 sm:mt-12 sm:scroll-px-8 sm:px-8 lg:scroll-px-10 lg:px-10
-          [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden
-          focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#282262]
-        "
-      >
-        <motion.ul
-          variants={list}
-          initial="hidden"
-          whileInView="show"
-          viewport={{ once: true, amount: 0.15 }}
-          className="
-            flex w-max min-w-full items-start gap-5 sm:gap-6
-            [&>:first-child]:ml-auto [&>:last-child]:mr-auto
-          "
-        >
-          {items.map((t) => (
-            <motion.li
-              key={t.id}
-              variants={item}
-              data-card
-              className="w-[68vw] max-w-[290px] shrink-0 snap-start sm:w-[240px] lg:w-[265px] xl:w-[285px]"
-            >
-              <StoryCard
-                t={t}
-                playing={playingId === t.id}
-                onPlay={() => setPlayingId(t.id)}
-                onClose={() => setPlayingId(null)}
+      {/* ---------------------------------------------------------------- */}
+      {/* Main editorial layout                                           */}
+      {/* ---------------------------------------------------------------- */}
+
+      <div className="relative z-10 mx-auto mt-12 max-w-[1400px] px-5 sm:mt-16 sm:px-8 lg:mt-20 lg:px-12">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_280px] xl:grid-cols-[minmax(0,1fr)_330px]">
+          {/* ============================================================ */}
+          {/* Featured story                                                */}
+          {/* ============================================================ */}
+
+          <motion.div
+            key={active.id}
+            initial={reduce ? false : { opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{
+              duration: reduce ? 0 : 0.75,
+              ease,
+            }}
+            className="relative"
+          >
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-[minmax(0,1fr)_240px] lg:grid-cols-[minmax(0,1fr)_260px] xl:grid-cols-[minmax(0,1fr)_300px]">
+              {/* -------------------------------------------------------- */}
+              {/* Video                                                     */}
+              {/* -------------------------------------------------------- */}
+
+              <div className="relative">
+                {/* Huge number */}
+                <div
+                  aria-hidden
+                  className="
+                    pointer-events-none absolute
+                    -top-8 -left-2
+                    z-0
+                    select-none
+                    font-primary
+                    text-[100px]
+                    leading-none
+                    tracking-[-0.08em]
+                    text-[#51434a]/[0.055]
+                    sm:-top-12
+                    sm:text-[150px]
+                    lg:text-[190px]
+                  "
+                >
+                  {String(activeIndex + 1).padStart(2, '0')}
+                </div>
+
+                <div
+                  className="
+                    relative z-10
+                    aspect-[16/10]
+                    w-full
+                    overflow-hidden
+                    rounded-[2px]
+                    bg-[#211d22]
+                    shadow-[0_25px_70px_rgba(50,40,40,0.12)]
+                    md:aspect-[16/11]
+                  "
+                >
+                  {playingId === active.id ? (
+                    <VideoPlayer
+                      t={active}
+                      onClose={() => setPlayingId(null)}
+                    />
+                  ) : (
+                    <VideoPoster
+                      t={active}
+                      onPlay={() => setPlayingId(active.id)}
+                    />
+                  )}
+
+                  {/* Bottom project label */}
+                  <div
+                    className="
+                      pointer-events-none absolute
+                      bottom-0 left-0 right-0
+                      z-20
+                      flex items-end justify-between
+                      gap-6
+                      bg-gradient-to-t
+                      from-black/60
+                      via-black/10
+                      to-transparent
+                      px-5 pb-5 pt-16
+                      sm:px-7 sm:pb-7
+                    "
+                  >
+                    <div>
+                      <p className="font-secondary text-[9px] tracking-[0.25em] text-white/60 uppercase">
+                        Featured story
+                      </p>
+
+                      <p className="font-primary mt-1 text-lg text-white sm:text-xl">
+                        {active.project}
+                      </p>
+                    </div>
+
+                    <span className="hidden font-secondary text-[10px] tracking-[0.2em] text-white/60 sm:block">
+                      {String(activeIndex + 1).padStart(2, '0')}
+                    </span>
+                  </div>
+                </div>
+
+                {/* ------------------------------------------------------ */}
+                {/* Floating quote                                           */}
+                {/* ------------------------------------------------------ */}
+
+                {active.quote && (
+                  <motion.div
+                    initial={reduce ? false : { opacity: 0, y: 15 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{
+                      delay: reduce ? 0 : 0.25,
+                      duration: reduce ? 0 : 0.7,
+                      ease,
+                    }}
+                    className="
+                      relative z-30
+                      mx-4
+                      -mt-8
+                      max-w-[560px]
+                      border
+                      border-[#e4ddd5]
+                      bg-[#faf8f4]
+                      px-6 py-5
+                      shadow-[0_18px_50px_rgba(50,40,40,0.08)]
+                      sm:ml-8
+                      sm:-mt-12
+                      sm:px-8
+                      sm:py-7
+                    "
+                  >
+                    <span
+                      aria-hidden
+                      className="
+                        absolute
+                        -top-5
+                        left-7
+                        font-primary
+                        text-[55px]
+                        leading-none
+                        text-[#b79d78]
+                      "
+                    >
+                      “
+                    </span>
+
+                    <p
+                      className="
+                        font-primary
+                        text-[15px]
+                        leading-[1.6]
+                        text-[#51434a]
+                        italic
+                        sm:text-[17px]
+                      "
+                    >
+                      {active.quote}
+                    </p>
+
+                    <div className="mt-5 flex items-center gap-3">
+                      <span className="h-px w-6 bg-[#b79d78]" />
+
+                      <div>
+                        <p className="font-primary text-[13px] text-[#51434a]">
+                          {active.name ?? active.project}
+                        </p>
+
+                        {active.meta && (
+                          <p className="font-secondary mt-0.5 text-[10px] tracking-wide text-[#8a777d]">
+                            {active.meta}
+                          </p>
+                        )}
+                      </div>
+                    </div>
+                  </motion.div>
+                )}
+              </div>
+
+              {/* -------------------------------------------------------- */}
+              {/* Story information                                         */}
+              {/* -------------------------------------------------------- */}
+
+              <div className="flex flex-col justify-end pb-1">
+                <div className="hidden md:block">
+                  <p className="font-secondary text-[9px] tracking-[0.25em] text-[#8a777d] uppercase">
+                    A story from
+                  </p>
+
+                  <h3 className="font-primary mt-3 text-[25px] leading-[1.12] text-[#51434a] lg:text-[30px]">
+                    {active.project}
+                  </h3>
+
+                  <div className="mt-5 h-px w-12 bg-[#b79d78]" />
+
+                  {active.name && (
+                    <p className="font-primary mt-6 text-[14px] text-[#51434a]">
+                      {active.name}
+                    </p>
+                  )}
+
+                  {active.meta && (
+                    <p className="font-secondary mt-1 text-[11px] leading-relaxed text-[#8a777d]">
+                      {active.meta}
+                    </p>
+                  )}
+                </div>
+
+                {/* Navigation */}
+                <div className="mt-8 md:mt-auto">
+                  <div className="mb-3 flex items-center justify-between">
+                    <span className="font-secondary text-[9px] tracking-[0.2em] text-[#8a777d] uppercase">
+                      Explore stories
+                    </span>
+
+                    <span className="font-secondary text-[10px] text-[#8a777d]">
+                      Drag / swipe
+                    </span>
+                  </div>
+
+                  <div className="flex gap-2">
+                    <button
+                      type="button"
+                      onClick={goPrevious}
+                      aria-label="Previous story"
+                      className="
+                        grid h-11 w-11
+                        place-items-center
+                        border border-[#51434a]/20
+                        bg-transparent
+                        text-[#51434a]
+                        transition-all duration-300
+                        hover:border-[#51434a]
+                        hover:bg-[#51434a]
+                        hover:text-white
+                        focus-visible:outline-2
+                        focus-visible:outline-offset-2
+                        focus-visible:outline-[#51434a]
+                      "
+                    >
+                      <Arrow direction="left" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={goNext}
+                      aria-label="Next story"
+                      className="
+                        grid h-11 w-11
+                        place-items-center
+                        bg-[#51434a]
+                        text-white
+                        transition-all duration-300
+                        hover:bg-[#282262]
+                        focus-visible:outline-2
+                        focus-visible:outline-offset-2
+                        focus-visible:outline-[#282262]
+                      "
+                    >
+                      <Arrow direction="right" />
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </motion.div>
+
+          {/* ============================================================ */}
+          {/* Story previews                                                */}
+          {/* ============================================================ */}
+
+          <div className="hidden flex-col gap-5 lg:flex">
+            <StoryPreview
+              item={next}
+              number={nextIndex}
+              active={false}
+              onClick={() => goTo(nextIndex)}
+            />
+
+            {items.length > 2 && (
+              <StoryPreview
+                item={items[(nextIndex + 1) % items.length]}
+                number={(nextIndex + 1) % items.length}
+                active={false}
+                onClick={() =>
+                  goTo((nextIndex + 1) % items.length)
+                }
               />
-            </motion.li>
-          ))}
-        </motion.ul>
+            )}
+
+            {/* Small editorial note */}
+            <div className="mt-auto border-t border-[#51434a]/10 pt-5">
+              <p className="max-w-[220px] font-primary text-[13px] leading-relaxed text-[#8a777d]">
+                Real homes. Real people. Stories that stay long after
+                the project is complete.
+              </p>
+            </div>
+          </div>
+        </div>
       </div>
 
-      {/* Controls */}
-      <div className="mx-auto mt-8 flex max-w-[1200px] items-center gap-6 px-5 sm:px-8 lg:px-10">
-        <div className="h-px flex-1 overflow-hidden bg-[#51434a]/15" role="presentation">
-          <div
-            className="h-full w-full origin-left bg-[#51434a] will-change-transform"
-            style={{
-              transform: `scaleX(${Math.min(1, Math.max(0.14, progress))})`,
-              transition: reduce ? 'none' : 'transform 140ms linear',
-            }}
-          />
-        </div>
+      {/* ---------------------------------------------------------------- */}
+      {/* Mobile story selector                                            */}
+      {/* ---------------------------------------------------------------- */}
 
-        <div className="hidden gap-2 sm:flex">
-          <ArrowButton dir={-1} disabled={edge.start} onClick={() => scrollByCard(-1)} />
-          <ArrowButton dir={1} disabled={edge.end} onClick={() => scrollByCard(1)} />
+      <div className="relative z-10 mt-8 px-5 lg:hidden">
+        <div className="flex gap-3 overflow-x-auto pb-2 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+          {items.map((item, index) => (
+            <button
+              key={item.id}
+              type="button"
+              onClick={() => goTo(index)}
+              className={`
+                group
+                relative
+                h-[90px]
+                w-[125px]
+                shrink-0
+                overflow-hidden
+                text-left
+                transition-all duration-500
+                ${
+                  index === activeIndex
+                    ? 'ring-1 ring-[#51434a]'
+                    : 'opacity-55'
+                }
+              `}
+              aria-label={`View ${item.project}`}
+              aria-current={
+                index === activeIndex ? 'true' : undefined
+              }
+            >
+              <PreviewImage item={item} />
+
+              <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/70 to-transparent px-3 pb-2 pt-8">
+                <span className="font-secondary text-[9px] tracking-[0.12em] text-white/90">
+                  {String(index + 1).padStart(2, '0')}
+                </span>
+              </span>
+            </button>
+          ))}
         </div>
       </div>
     </section>
@@ -162,162 +524,370 @@ export default function OriginCollective({ data }: { data: OriginCollectiveData 
 }
 
 /* ------------------------------------------------------------------ */
-/*  Card                                                               */
+/* Featured poster                                                     */
 /* ------------------------------------------------------------------ */
 
-function StoryCard({
+function VideoPoster({
   t,
-  playing,
   onPlay,
-  onClose,
 }: {
   t: Testimonial;
-  playing: boolean;
   onPlay: () => void;
-  onClose: () => void;
 }) {
   const [fallback, setFallback] = useState(false);
-  const poster = !fallback && t.poster ? t.poster : null;
-  const ytPoster = `https://i.ytimg.com/vi/${t.youtubeId}/hqdefault.jpg`;
+
+  const poster =
+    !fallback && t.poster
+      ? t.poster
+      : `https://i.ytimg.com/vi/${t.youtubeId}/maxresdefault.jpg`;
 
   return (
-    <article className="group">
-      {/* Frame */}
-      <div className="relative aspect-[9/16] w-full overflow-hidden rounded-[3px] bg-[#1d1a24] ring-1 ring-black/5">
-        {playing ? (
-          <>
-            <iframe
-              src={`https://www.youtube-nocookie.com/embed/${t.youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
-              title={t.project}
-              className="absolute inset-0 h-full w-full border-0"
-              allow="autoplay; encrypted-media; picture-in-picture; web-share"
-              allowFullScreen
-            />
-            <button
-              type="button"
-              onClick={onClose}
-              aria-label={`Close video: ${t.project}`}
-              className="absolute top-3 right-3 z-20 grid h-9 w-9 place-items-center rounded-full bg-black/55 text-white backdrop-blur-sm transition-colors hover:bg-black/80 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              <svg viewBox="0 0 24 24" className="h-4 w-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round">
-                <path d="M6 6l12 12M18 6L6 18" />
-              </svg>
-            </button>
-          </>
-        ) : (
-          <button
-            type="button"
-            onClick={onPlay}
-            aria-label={`Play video: ${t.project}`}
-            className="absolute inset-0 block h-full w-full focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
-          >
-            {poster ? (
-              <Image
-                src={poster}
-                alt=""
-                fill
-                sizes="(max-width: 640px) 68vw, 290px"
-                onError={() => setFallback(true)}
-                className="object-cover transition-transform duration-[1400ms] ease-out motion-safe:group-hover:scale-[1.035]"
-              />
-            ) : (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={ytPoster}
-                alt=""
-                loading="lazy"
-                decoding="async"
-                draggable={false}
-                className="absolute inset-0 h-full w-full object-cover transition-transform duration-[1400ms] ease-out motion-safe:group-hover:scale-[1.035]"
-              />
-            )}
+    <button
+      type="button"
+      onClick={onPlay}
+      aria-label={`Play video: ${t.project}`}
+      className="
+        group
+        absolute inset-0
+        h-full w-full
+        cursor-pointer
+        focus-visible:outline-2
+        focus-visible:-outline-offset-4
+        focus-visible:outline-white
+      "
+    >
+      {t.poster && !fallback ? (
+        <Image
+          src={poster}
+          alt=""
+          fill
+          priority
+          sizes="
+            (max-width: 768px) 100vw,
+            (max-width: 1280px) 70vw,
+            900px
+          "
+          onError={() => setFallback(true)}
+          className="
+            object-cover
+            transition-transform
+            duration-[1800ms]
+            ease-out
+            group-hover:scale-[1.025]
+          "
+        />
+      ) : (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img
+          src={poster}
+          alt=""
+          loading="eager"
+          decoding="async"
+          draggable={false}
+          className="
+            absolute inset-0
+            h-full w-full
+            object-cover
+            transition-transform
+            duration-[1800ms]
+            ease-out
+            group-hover:scale-[1.025]
+          "
+        />
+      )}
 
-            {/* Quiet tonal wash: keeps photography rich, lifts the play mark */}
-            <div className="absolute inset-0 bg-gradient-to-t from-[#14102b]/55 via-transparent to-transparent" />
-            <div className="absolute inset-0 ring-1 ring-inset ring-white/10" />
+      {/* Cinematic overlay */}
+      <div
+        aria-hidden
+        className="
+          absolute inset-0
+          bg-gradient-to-t
+          from-[#17131a]/75
+          via-[#17131a]/5
+          to-[#17131a]/10
+        "
+      />
 
-            {/* Play mark: thin ring, glass fill, no solid white disc */}
-            <span
-              className="
-                absolute top-1/2 left-1/2 grid h-14 w-14 -translate-x-1/2 -translate-y-1/2
-                place-items-center rounded-full border border-white/70
-                bg-white/10 text-white backdrop-blur-md
-                transition-colors duration-500
-                group-hover:border-white group-hover:bg-white group-hover:text-[#282262]
-                group-active:scale-95 sm:h-[60px] sm:w-[60px]
-              "
-            >
-              <svg viewBox="0 0 24 24" className="ml-[3px] h-[18px] w-[18px]" fill="currentColor">
-                <path d="M7 4.5v15l12-7.5z" />
-              </svg>
-            </span>
-          </button>
-        )}
-      </div>
+      {/* Subtle border */}
+      <div
+        aria-hidden
+        className="absolute inset-0 ring-1 ring-inset ring-white/15"
+      />
 
-      {/* Caption sits below the frame: calm, editorial */}
-      <div className="mt-4">
-        {t.quote && (
-          <p className="font-primary mb-3 line-clamp-3 text-[13.5px] leading-relaxed text-[#51434a]/85 italic">
-            “{t.quote}”
-          </p>
-        )}
-        <div className="flex items-start gap-3">
-          <span aria-hidden className="mt-[9px] h-px w-5 shrink-0 bg-[#b79d78]" />
-          <div className="min-w-0">
-            <h3 className="font-primary text-[15px] leading-snug text-[#51434a] sm:text-base">
-              {t.name ?? t.project}
-            </h3>
-            {(t.name || t.meta) && (
-              <p className="font-secondary mt-0.5 text-[12px] leading-snug text-[#8a777d]">
-                {t.name ? [t.project, t.meta].filter(Boolean).join(' · ') : t.meta}
-              </p>
-            )}
-          </div>
-        </div>
-      </div>
-    </article>
+      {/* Play button */}
+      <span
+        className="
+          absolute
+          top-1/2 left-1/2
+          grid
+          h-[68px] w-[68px]
+          -translate-x-1/2
+          -translate-y-1/2
+          place-items-center
+          rounded-full
+          border
+          border-white/70
+          bg-white/10
+          text-white
+          backdrop-blur-md
+          transition-all
+          duration-500
+          group-hover:scale-110
+          group-hover:border-white
+          group-hover:bg-white
+          group-hover:text-[#282262]
+          sm:h-[76px]
+          sm:w-[76px]
+        "
+      >
+        <svg
+          viewBox="0 0 24 24"
+          className="ml-[3px] h-5 w-5"
+          fill="currentColor"
+          aria-hidden
+        >
+          <path d="M7 4.5v15l12-7.5z" />
+        </svg>
+      </span>
+
+      {/* Mobile title */}
+      {/* <span className="absolute bottom-5 left-5 right-5 text-left md:hidden">
+        <span className="font-secondary text-[9px] tracking-[0.22em] text-white/60 uppercase">
+          Watch story
+        </span>
+
+        <span className="font-primary mt-1 block text-xl text-white">
+          {t.project}
+        </span>
+      </span> */}
+    </button>
   );
 }
 
 /* ------------------------------------------------------------------ */
-/*  Arrow                                                              */
+/* YouTube player                                                      */
 /* ------------------------------------------------------------------ */
 
-function ArrowButton({
-  dir,
-  disabled,
+function VideoPlayer({
+  t,
+  onClose,
+}: {
+  t: Testimonial;
+  onClose: () => void;
+}) {
+  return (
+    <>
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${t.youtubeId}?autoplay=1&rel=0&modestbranding=1&playsinline=1`}
+        title={t.project}
+        className="absolute inset-0 h-full w-full border-0"
+        allow="autoplay; encrypted-media; picture-in-picture; web-share"
+        allowFullScreen
+      />
+
+      <button
+        type="button"
+        onClick={onClose}
+        aria-label={`Close video: ${t.project}`}
+        className="
+          absolute
+          top-4 right-4
+          z-30
+          grid
+          h-10 w-10
+          place-items-center
+          rounded-full
+          bg-black/60
+          text-white
+          backdrop-blur-md
+          transition-colors
+          hover:bg-black/90
+          focus-visible:outline-2
+          focus-visible:outline-offset-2
+          focus-visible:outline-white
+        "
+      >
+        <svg
+          viewBox="0 0 24 24"
+          className="h-4 w-4"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          aria-hidden
+        >
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Preview                                                             */
+/* ------------------------------------------------------------------ */
+
+function StoryPreview({
+  item,
+  number,
+  active,
   onClick,
 }: {
-  dir: 1 | -1;
-  disabled: boolean;
+  item: Testimonial;
+  number: number;
+  active: boolean;
   onClick: () => void;
 }) {
   return (
     <button
       type="button"
       onClick={onClick}
-      disabled={disabled}
-      aria-label={dir === 1 ? 'Next stories' : 'Previous stories'}
-      className="
-        grid h-10 w-10 place-items-center rounded-full border border-[#51434a]/25
-        text-[#51434a] transition-colors duration-300
-        hover:border-[#51434a] hover:bg-[#51434a] hover:text-white
-        disabled:pointer-events-none disabled:opacity-30
-        focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#282262]
-      "
+      className={`
+        group
+        flex
+        w-full
+        gap-4
+        text-left
+        transition-opacity
+        duration-500
+        ${active ? 'opacity-100' : 'opacity-80 hover:opacity-100'}
+      `}
     >
-      <svg
-        viewBox="0 0 24 24"
-        className={`h-4 w-4 ${dir === -1 ? 'rotate-180' : ''}`}
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        <path d="M9 5l7 7-7 7" />
-      </svg>
+      <div className="relative h-[150px] w-[105px] shrink-0 overflow-hidden bg-[#211d22]">
+        <PreviewImage item={item} />
+
+        <div className="absolute inset-0 bg-gradient-to-t from-black/55 to-transparent" />
+
+        <span className="absolute top-3 left-3 font-secondary text-[9px] tracking-[0.15em] text-white/80">
+          {String(number + 1).padStart(2, '0')}
+        </span>
+
+        <span
+          className="
+            absolute
+            right-3 bottom-3
+            grid h-7 w-7
+            place-items-center
+            rounded-full
+            border border-white/50
+            bg-white/10
+            text-white
+            backdrop-blur-sm
+          "
+        >
+          <svg
+            viewBox="0 0 24 24"
+            className="ml-[1px] h-3 w-3"
+            fill="currentColor"
+            aria-hidden
+          >
+            <path d="M8 5v14l11-7z" />
+          </svg>
+        </span>
+      </div>
+
+      <div className="min-w-0 pt-1">
+        <p className="font-secondary text-[9px] tracking-[0.2em] text-[#8a777d] uppercase">
+          Next story
+        </p>
+
+        <h3 className="font-primary mt-2 text-[18px] leading-[1.15] text-[#51434a]">
+          {item.project}
+        </h3>
+
+        {item.name && (
+          <p className="font-secondary mt-2 text-[10px] leading-relaxed text-[#8a777d]">
+            {item.name}
+          </p>
+        )}
+
+        <span
+          aria-hidden
+          className="
+            mt-5
+            block
+            h-px
+            w-6
+            bg-[#b79d78]
+            transition-all
+            duration-500
+            group-hover:w-10
+          "
+        />
+      </div>
     </button>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Preview image                                                       */
+/* ------------------------------------------------------------------ */
+
+function PreviewImage({ item }: { item: Testimonial }) {
+  const [fallback, setFallback] = useState(false);
+
+  const poster =
+    !fallback && item.poster
+      ? item.poster
+      : `https://i.ytimg.com/vi/${item.youtubeId}/hqdefault.jpg`;
+
+  if (item.poster && !fallback) {
+    return (
+      <Image
+        src={poster}
+        alt=""
+        fill
+        sizes="120px"
+        onError={() => setFallback(true)}
+        className="
+          object-cover
+          transition-transform
+          duration-700
+          group-hover:scale-105
+        "
+      />
+    );
+  }
+
+  // eslint-disable-next-line @next/next/no-img-element
+  return (
+    <img
+      src={poster}
+      alt=""
+      loading="lazy"
+      decoding="async"
+      draggable={false}
+      className="
+        absolute inset-0
+        h-full w-full
+        object-cover
+        transition-transform
+        duration-700
+        group-hover:scale-105
+      "
+    />
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Arrow                                                               */
+/* ------------------------------------------------------------------ */
+
+function Arrow({ direction }: { direction: 'left' | 'right' }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      className={`h-4 w-4 ${
+        direction === 'left' ? 'rotate-180' : ''
+      }`}
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden
+    >
+      <path d="M9 5l7 7-7 7" />
+    </svg>
   );
 }

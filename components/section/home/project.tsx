@@ -191,7 +191,7 @@ export default function ProjectsSection() {
                   <span className="absolute left-0 h-[5px] w-[5px] rounded-full bg-[#bb8753]" />
                 </span>
 
-                <p className="font-sans text-[10px] font-medium tracking-[0.2em] text-[#27344b] uppercase sm:text-xs">
+                <p className="font-primary text-[10px] font-medium tracking-[0.2em] text-[#27344b] uppercase sm:text-xs">
                   Our Projects
                 </p>
 
@@ -203,7 +203,7 @@ export default function ProjectsSection() {
 
               <h2
                 className="
-                  font-serif
+                  font-primary
                   text-[28px]
                   leading-[1.12]
                   tracking-[-0.8px]
@@ -233,7 +233,7 @@ export default function ProjectsSection() {
 
               <span className="absolute top-0 bottom-0 left-0 w-px bg-[#bb8753]/50" />
 
-              <p className="font-sans text-[10px] leading-[1.9] tracking-[0.09em] text-[#27344b]/70 sm:text-xs">
+              <p className="font-primary text-[10px] leading-[1.9] tracking-[0.09em] text-[#27344b]/70 sm:text-xs">
                 EXPLORE A DISTINCT COLLECTION OF PREMIUM APARTMENTS
                 AND VILLAS, CRAFTED FOR ELEVATED LIVING ACROSS
                 COIMBATORE.
@@ -485,7 +485,7 @@ export default function ProjectsSection() {
 
               {/* Project Name */}
 
-              <h3 className="font-serif text-[22px] leading-[1.05] tracking-[-0.3px] text-white sm:text-[26px] md:text-[29px] lg:text-[31px]">
+              <h3 className="font-primary text-[22px] leading-[1.05] tracking-[-0.3px] text-white sm:text-[26px] md:text-[29px] lg:text-[31px]">
                 {currentProject.name}
               </h3>
 
@@ -501,13 +501,13 @@ export default function ProjectsSection() {
 
               {/* Tagline */}
 
-              <p className="mt-3 font-serif text-[13px] leading-relaxed text-white/90 sm:text-sm md:text-base">
+              <p className="mt-3 font-primary text-[13px] leading-relaxed text-white/90 sm:text-sm md:text-base">
                 {currentProject.tagline}
               </p>
 
               {/* Description */}
 
-              <p className="mt-1 font-sans text-[10px] leading-relaxed tracking-wide text-white/60 sm:text-[11px] md:text-xs">
+              <p className="mt-1 font-primary text-[10px] leading-relaxed tracking-wide text-white/60 sm:text-[11px] md:text-xs">
                 {currentProject.description}
               </p>
 
@@ -640,7 +640,7 @@ export default function ProjectsSection() {
 
             <div className="order-2 flex w-full items-center gap-3 sm:order-1 sm:max-w-[65%] sm:flex-1">
 
-              <span className="font-sans text-[9px] font-medium tracking-[0.1em] text-[#27344b]">
+              <span className="font-primary text-[9px] font-medium tracking-[0.1em] text-[#27344b]">
                 {String(activeIndex + 1).padStart(2, '0')}
               </span>
 
@@ -660,7 +660,7 @@ export default function ProjectsSection() {
 
               </div>
 
-              <span className="font-sans text-[9px] tracking-[0.1em] text-[#27344b]/45">
+              <span className="font-primary text-[9px] tracking-[0.1em] text-[#27344b]/45">
                 {String(filteredProjects.length).padStart(2, '0')}
               </span>
 
@@ -710,7 +710,7 @@ export default function ProjectsSection() {
                     border border-[#27344b]/15
                     bg-white
                     px-2
-                    font-sans
+                    font-primary
                     text-sm
                     font-medium
                     tracking-wide
@@ -767,7 +767,7 @@ export default function ProjectsSection() {
                   px-4
                   text-[9px]
                   font-medium
-                  tracking-[0.08em]
+                  tracking-[0.08em] 
                   text-white
                   uppercase
                   shadow-[0_10px_25px_-15px_rgba(187,135,83,0.8)]
