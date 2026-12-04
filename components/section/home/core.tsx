@@ -159,7 +159,7 @@ export default function Core() {
           {CLOUD_LAYERS.map((cloud, index) => (
             <img
               key={index}
-              src="/cloud.png"
+              src="/images/home/core/cloud.png"
               alt=""
               draggable={false}
               className="white-cloud absolute max-w-none object-contain select-none"

@@ -180,8 +180,7 @@ export default function BlogSection() {
                     {post.title}
                   </h3>
 
-                 
-
+                
                   {/* Date + Read More */}
                   <div className="mt-6 flex items-center justify-between border-t border-[#eee5dc] pt-5">
                     <div className="flex flex-col">
