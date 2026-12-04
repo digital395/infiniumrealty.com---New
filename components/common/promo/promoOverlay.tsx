@@ -4,7 +4,7 @@ import { useCallback, useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { PromoOffer } from '@/types/promo';
-import { promoOffers } from '@/data/promoOffers';
+import { promoOffers } from '@/data/promo';
 
 type PromoOverlayProps = {
   offers?: PromoOffer[];

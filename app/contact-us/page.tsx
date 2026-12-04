@@ -7,7 +7,7 @@ import ContactMethods from "@/components/section/contact/ContactMethod";
 import OfficeMap from "@/components/section/contact/OfficeMap";
 import ContactFaq from "@/components/section/contact/ContactFaq";
 import { contactContent } from "@/data/contact";
-import { enquiryContent, footerContent } from "@/data/site";
+import { enquiryContent, footerContent } from "@/unused/site";
 
 export const metadata: Metadata = {
   title: contactContent.seo.title,

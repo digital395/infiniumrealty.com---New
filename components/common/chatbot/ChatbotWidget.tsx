@@ -97,7 +97,7 @@ export default function ChatbotWidget({
         fixed
         inset-x-0
         bottom-0
-        z-[9999]
+        z-9999
         flex
         w-full
         flex-col
