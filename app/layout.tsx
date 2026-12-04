@@ -6,6 +6,7 @@ import ChatbotWidget from '@/components/common/mayihelp';
 import { siteMetadata } from '@/data/meta';
 
 import './globals.css';
+import DebugDOM from '@/components/dom';
 
 export const metadata: Metadata = siteMetadata;
 
@@ -20,6 +21,8 @@ export default function RootLayout({ children }: RootLayoutProps) {
         suppressHydrationWarning
         className="flex min-h-full flex-col"
       >
+          <DebugDOM />
+
         <Navbar />
 
         <main className="flex-1">

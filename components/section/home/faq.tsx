@@ -159,20 +159,13 @@ export default function FaqSection() {
               "
             >
               <Image
-                src="/images/home/faq/mascot.webp"
-                alt="Infinium Realty representative"
-                fill
-                priority
-                className="
-                  object-contain
-                  object-bottom
-                "
-                sizes="
-                  (max-width: 640px) 350px,
-                  (max-width: 1024px) 410px,
-                  455px
-                "
-              />
+  src="/images/home/faq/mascot.webp"
+  alt="Infinium Realty representative"
+  fill
+  priority
+  className="object-contain object-bottom"
+  sizes="(max-width: 640px) 350px, (max-width: 1024px) 410px, 455px"
+/>
             </div>
           </div>
 
