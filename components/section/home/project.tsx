@@ -9,11 +9,7 @@ import {
   MapPin,
 } from 'lucide-react';
 
-const categories = [
-  'ALL PROJECTS',
-  'ONGOING PROJECTS',
-  'UPCOMING',
-];
+
 
 const projects = [
   // ───────── ONGOING (6) ─────────
@@ -123,6 +119,13 @@ const projects = [
     brochure: '/brochure/sky-9.pdf',
     link: '/projects/infinium-sky-9-luxury-2-3bhk-apartments-coimbatore',
   },
+];
+
+const categories = [
+  'ALL PROJECTS',
+  ...Array.from(
+    new Set(projects.map((project) => project.category)),
+  ).filter((category) => category !== 'COMPLETED PROJECTS'),
 ];
 
 export default function ProjectsSection() {
