@@ -8,21 +8,25 @@ const tabs = [
   {
     id: 'aspirational',
     label: 'ASPIRATIONAL LIVING',
+    image: '/images/about/philosophy/aspirational.webp',
     text: `As a forward-thinking company, we embrace the concept of aspirational living. We understand that a home is not merely a structure; it is a sanctuary where dreams are nurtured and passions thrive. With a keen eye for design and an understanding of modern lifestyles, we curate a diverse portfolio of properties that embody the essence of aspiration. From contemporary urban lofts to serene suburban retreats, our offerings cater to the varied desires and preferences of our discerning clientele.`,
   },
   {
     id: 'sustainable',
     label: 'SUSTAINABLE LIVING',
+    image: '/images/about/philosophy/sustainable.webp',
     text: `We believe sustainable living is an essential part of creating meaningful homes. Thoughtful planning, responsible materials, natural light, ventilation and greener spaces come together to create environments that are comfortable today and considerate of tomorrow.`,
   },
   {
     id: 'vibrant',
     label: 'VIBRANT SPACES',
+    image: '/images/about/philosophy/vibrant.webp',
     text: `Our spaces are designed around the way people actually live. From thoughtful layouts to inviting interiors, every detail is considered to create vibrant homes that encourage connection, comfort and everyday experiences.`,
   },
   {
     id: 'innovation',
     label: 'INNOVATION',
+    image: '/images/about/philosophy/innovation.webp',
     text: `Innovation guides the way we imagine and create living spaces. We continuously explore better ideas, smarter solutions and contemporary design approaches to deliver homes that evolve with modern lifestyles.`,
   },
 ];
@@ -31,10 +35,10 @@ const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function LivingApproach() {
   const shouldReduceMotion = useReducedMotion();
-
   const [activeTab, setActiveTab] = useState('aspirational');
 
-  const activeContent = tabs.find((tab) => tab.id === activeTab) ?? tabs[0];
+  const activeContent =
+    tabs.find((tab) => tab.id === activeTab) ?? tabs[0];
 
   return (
     <section className="w-full bg-white px-3 py-5 sm:px-5 sm:py-8 lg:px-[0.55vw] lg:py-[0.55vw]">
@@ -65,14 +69,35 @@ export default function LivingApproach() {
             BACKGROUND IMAGE
         ========================================== */}
         <div className="relative h-[520px] w-full sm:h-[560px] md:h-[600px] lg:h-[520px] xl:h-[580px]">
-          <Image
-            src="/images/about/story.jpg"
-            alt="Family enjoying life together"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
+          <motion.div
+            key={activeContent.image}
+            initial={
+              shouldReduceMotion
+                ? false
+                : {
+                    opacity: 0,
+                    scale: 1.03,
+                  }
+            }
+            animate={{
+              opacity: 1,
+              scale: 1,
+            }}
+            transition={{
+              duration: 0.7,
+              ease,
+            }}
+            className="absolute inset-0"
+          >
+            <Image
+              src={activeContent.image}
+              alt={activeContent.label}
+              fill
+              priority
+              sizes="100vw"
+              className="object-cover object-center"
+            />
+          </motion.div>
 
           {/* Overall dark tint */}
           <div className="absolute inset-0 bg-black/10" />
@@ -88,9 +113,7 @@ export default function LivingApproach() {
             BOTTOM CONTENT
         ========================================== */}
         <div className="absolute right-0 bottom-0 left-0 px-4 pb-5 sm:px-8 sm:pb-7 lg:px-[4.2%] lg:pb-[2.2vw]">
-          {/* =====================================
-              TABS
-          ====================================== */}
+          {/* TABS */}
           <div className="scrollbar-hide flex w-full overflow-x-auto border-b border-white/10">
             <div className="flex min-w-max">
               {tabs.map((tab) => {
@@ -104,8 +127,8 @@ export default function LivingApproach() {
                     className={`relative px-5 py-3 text-[9px] font-medium tracking-[0.04em] whitespace-nowrap uppercase transition-all duration-300 sm:px-7 sm:py-3.5 sm:text-[10px] lg:px-[2.1vw] lg:text-[10px] ${
                       isActive
                         ? 'bg-[#172344] text-white'
-                        : 'bg-white/10 text-black/80 backdrop-blur-[2px] hover:bg-white/20'
-                    } `}
+                        : 'bg-white/10 text-white/80 backdrop-blur-[2px] hover:bg-white/20'
+                    }`}
                   >
                     {tab.label}
                   </button>
@@ -114,9 +137,7 @@ export default function LivingApproach() {
             </div>
           </div>
 
-          {/* =====================================
-              DESCRIPTION
-          ====================================== */}
+          {/* DESCRIPTION */}
           <motion.div
             key={activeContent.id}
             initial={
