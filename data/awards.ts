@@ -14,7 +14,13 @@ export type Award = {
 
 export const awardsContent = {
   title: "Awards",
-  hero: { src: "/images/page-banner.jpg" as string | undefined, alt: "Awards banner" },
+  hero: {
+  title: 'Awards',
+  breadcrumb: [
+    { label: 'Home', href: '/' },
+    { label: 'Awards', href: '/awards' },
+  ],
+},
   story: {
     label: "Our Story",
     heading: ["A considered approach.", "A richer way to live."],

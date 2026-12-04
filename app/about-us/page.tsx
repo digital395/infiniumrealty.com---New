@@ -4,15 +4,14 @@ import ContactSection from '@/components/common/cta';
 import OurStory from '@/components/section/about/about/story';
 import LivingApproach from '@/components/section/about/about/about';
 import { AboutData } from '@/data/about';
-import VantaHero from '@/components/common/cloud/hero';
+import PageHero from '@/components/common/inner-hero/main';
 
 export default function AboutUs() {
-      const { hero,contact } = AboutData;
-  
+  const { contact } = AboutData;
+
   return (
     <>
-    <VantaHero />
-      <Hero {...hero} />
+      <PageHero data={AboutData.hero} />
       <OurStory />
       <LivingApproach />
       <OurVision />

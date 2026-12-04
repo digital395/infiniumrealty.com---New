@@ -8,26 +8,23 @@ import FeaturedOpportunities from "@/components/section/careers/FeaturedOpportun
 import GrowWithUs from "@/components/section/careers/GrowWithUs";
 import { careersContent as c } from "@/data/careers";
 import { getJobs } from "@/lib/jobs";
+import PageHero from "@/components/common/inner-hero/main";
 
 // Re-fetch jobs at most every 30 minutes, so visitors never trigger a lookup
 // export const revalidate = 1800;
 
-export const metadata: Metadata = {
-  title: "Careers | Infinium Developers, Coimbatore",
-  description: "Explore current openings and grow your career with Infinium, a real estate company in Coimbatore.",
-  openGraph: { images: c.hero.src ? [c.hero.src] : [] },
-};
+// export const metadata: Metadata = {
+//   title: "Careers | Infinium Developers, Coimbatore",
+//   description: "Explore current openings and grow your career with Infinium, a real estate company in Coimbatore.",
+//   openGraph: { images: c.hero.src ? [c.hero.src] : [] },
+// };
 
 export default async function CareersPage() {
   const jobs = await getJobs();
 
   return (
     <main className="overflow-x-hidden">
-      <PageBanner
-        title={c.title}
-        image={c.hero}
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Careers" }]}
-      />
+      <PageHero data={c.hero} />
       <PageIntro {...c.intro} />
       <JobsSection {...c.jobs} jobs={jobs} />
       <FeaturedOpportunities {...c.featured} />

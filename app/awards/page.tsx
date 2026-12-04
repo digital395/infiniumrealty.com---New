@@ -5,22 +5,19 @@ import EnquirySection from "@/components/common/EnquirySection";
 import LeadForm from "@/components/common/LeadForm";
 import AwardsList from "@/components/section/awards/AwardsList";
 import { awardsContent as c } from "@/data/awards";
+import PageHero from "@/components/common/inner-hero/main";
 
-export const metadata: Metadata = {
-  title: "Awards | Infinium Realty",
-  description:
-    "Milestones and awards that highlight Infinium's pursuit of innovation in design and timely project delivery.",
-  openGraph: { images: c.hero.src ? [c.hero.src] : [] },
-};
+// export const metadata: Metadata = {
+//   title: "Awards | Infinium Realty",
+//   description:
+//     "Milestones and awards that highlight Infinium's pursuit of innovation in design and timely project delivery.",
+//   openGraph: { images: c.hero.src ? [c.hero.src] : [] },
+// };
 
 export default function AwardsPage() {
   return (
     <main className="overflow-x-hidden">
-      <PageBanner
-        title={c.title}
-        image={c.hero}
-        breadcrumbs={[{ label: "Home", href: "/" }, { label: "Awards" }]}
-      />
+      <PageHero data={c.hero} />
       <StorySection {...c.story} />
       <AwardsList awards={c.awards} />
       <EnquirySection form={<LeadForm source="awards-page" />} />

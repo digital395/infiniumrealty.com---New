@@ -22,7 +22,13 @@ const img = (src?: string) => (USE_PLACEHOLDER_IMAGES ? undefined : src);
 
 export const blogsPageContent = {
   title: "Blogs",
-  hero: { src: "/images/page-banner.jpg" as string | undefined, alt: "Blogs banner" },
+ hero: {
+  title: 'Blogs',
+  breadcrumb: [
+    { label: 'Home', href: '/' },
+    { label: 'Blogs', href: '/blogs' },
+  ],
+},
   intro: {
     label: "Our Story",
     heading: ["A considered approach.", "A richer way to live."],

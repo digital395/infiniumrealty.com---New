@@ -15,8 +15,13 @@ const INDEED_COMPANY_URL = "https://in.indeed.com/cmp/Infinium-Developers/jobs";
 
 export const careersContent = {
   title: "Careers",
-  hero: { src: "/images/page-banner.jpg" as string | undefined, alt: "Careers banner" },
-  indeedCompanyUrl: INDEED_COMPANY_URL,
+hero: {
+  title: 'Careers',
+  breadcrumb: [
+    { label: 'Home', href: '/' },
+    { label: 'Careers', href: '/careers' },
+  ],
+},  indeedCompanyUrl: INDEED_COMPANY_URL,
   defaultCategory: "Real Estate",
 
   intro: {

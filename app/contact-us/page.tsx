@@ -8,40 +8,41 @@ import OfficeMap from "@/components/section/contact/OfficeMap";
 import ContactFaq from "@/components/section/contact/ContactFaq";
 import { contactContent } from "@/data/contact";
 import { enquiryContent, footerContent } from "@/unused/site";
+import PageHero from "@/components/common/inner-hero/main";
 
-export const metadata: Metadata = {
-  title: contactContent.seo.title,
-  description: contactContent.seo.description,
-};
+// export const metadata: Metadata = {
+//   title: contactContent.seo.title,
+//   description: contactContent.seo.description,
+// };
 
 // Helps Google show your address and phone in search results
-const businessJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "RealEstateAgent",
-  name: "Infinium Realty",
-  url: "https://infiniumrealty.com",
-  telephone: footerContent.getInTouch.phones[0],
-  email: enquiryContent.email,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "No. 1733/1, 2nd Floor, Trichy Rd, Olympus, Ramanathapuram",
-    addressLocality: "Coimbatore",
-    addressRegion: "Tamil Nadu",
-    postalCode: "641045",
-    addressCountry: "IN",
-  },
-};
+// const businessJsonLd = {
+//   "@context": "https://schema.org",
+//   "@type": "RealEstateAgent",
+//   name: "Infinium Realty",
+//   url: "https://infiniumrealty.com",
+//   telephone: footerContent.getInTouch.phones[0],
+//   email: enquiryContent.email,
+//   address: {
+//     "@type": "PostalAddress",
+//     streetAddress: "No. 1733/1, 2nd Floor, Trichy Rd, Olympus, Ramanathapuram",
+//     addressLocality: "Coimbatore",
+//     addressRegion: "Tamil Nadu",
+//     postalCode: "641045",
+//     addressCountry: "IN",
+//   },
+// };
 
 export default function ContactUsPage() {
   const { title, hero, breadcrumbs, enquiry } = contactContent;
 
   return (
     <main>
-      <script
+      {/* <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd).replace(/</g, "\\u003c") }}
-      />
-      <PageBanner title={title} image={hero} breadcrumbs={breadcrumbs} />
+      /> */}
+      <PageHero data={contactContent.hero} />
       <ContactIntro />
       <ContactMethods />
       <EnquirySection

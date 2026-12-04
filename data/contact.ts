@@ -27,7 +27,13 @@ const mapQuery = encodeURIComponent(enquiryContent.address);
 
 export const contactContent = {
   title: "Contact US",
-  hero: { src: "/images/page-banner.jpg" as string | undefined, alt: "Contact banner" },
+  hero: {
+  title: 'Contact US',
+  breadcrumb: [
+    { label: 'Home', href: '/' },
+    { label: 'Contact US', href: '/contact-us' },
+  ],
+},
   breadcrumbs: [
     { label: "Home", href: "/" },
     { label: "Contact" },

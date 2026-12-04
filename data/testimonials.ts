@@ -1,7 +1,12 @@
 export const pageContent = {
   title: "Testimonials",
-  hero: { src: "/images/page-banner.jpg" as string | undefined, alt: "Testimonials banner" },
-  story: {
+hero: {
+  title: 'Testimonials',
+  breadcrumb: [
+    { label: 'Home', href: '/' },
+    { label: 'Testimonials', href: '/testimonials' },
+  ],
+},  story: {
     label: "Our Story",
     heading: ["Every Home Has a Story. Every Story Begins with Trust."],
     subheading: "Aspirational living. Sustainable thinking. Vibrant spaces.",
