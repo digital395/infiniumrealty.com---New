@@ -22,15 +22,18 @@ type PromoOverlayProps = {
 
 const defaultOffers: PromoOffer[] = [
   {
-    tagline: "Spacious villas and apartments designed around light, greenery and open space.",
+    tagline:
+      "Spacious villas and apartments designed around light, greenery and open space.",
     brand: "Infinium Harmony",
     subtitle: "3 & 4 BHK villas and 3 BHK apartments.",
-    location: "Off Avinashi Road, opp. Reeds World School, Coimbatore",
+    location:
+      "Off Avinashi Road, opp. Reeds World School, Coimbatore",
     imageSrc: "/images/home/overview/harmony.webp",
     href: "/projects/infinium-harmony",
   },
   {
-    tagline: "Mediterranean-style luxury villas in the heart of the city.",
+    tagline:
+      "Mediterranean-style luxury villas in the heart of the city.",
     brand: "Infinium Central 16",
     subtitle: "Premium 4 BHK villas.",
     location: "Ramanathapuram, Coimbatore",
@@ -67,11 +70,9 @@ export default function PromoOverlay({
     const timer = setInterval(() => {
       setAnimating(true);
 
-      // Wait for exit animation
       setTimeout(() => {
         setCurrentIndex((prev) => (prev + 1) % offers.length);
 
-        // Allow new offer to animate in
         setTimeout(() => {
           setAnimating(false);
         }, 80);
@@ -90,9 +91,21 @@ export default function PromoOverlay({
   if (!currentOffer) return null;
 
   return (
-    <div className="fixed bottom-3 right-3 z-50 flex flex-col items-end sm:bottom-5 sm:right-5">
+    <div
+      className="
+        fixed
+        bottom-3
+        left-3
+        z-50
+        flex
+        flex-col
+        items-start
+        sm:bottom-5
+        sm:left-5
+      "
+    >
       <div
-        className={`relative w-[190px] origin-bottom-right transition-all duration-300 ease-out sm:w-[210px] ${
+        className={`relative w-[190px] origin-bottom-left transition-all duration-300 ease-out sm:w-[210px] ${
           open
             ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
             : "pointer-events-none translate-y-3 scale-95 opacity-0"
@@ -108,7 +121,25 @@ export default function PromoOverlay({
           type="button"
           onClick={() => setOpen(false)}
           aria-label="Close promotion"
-          className="absolute -right-2 -top-2 z-20 flex h-6 w-6 items-center justify-center rounded-full bg-white text-red-600 shadow-md ring-1 ring-black/10 transition hover:scale-110"
+          className="
+            absolute
+            -right-2
+            -top-2
+            z-20
+            flex
+            h-6
+            w-6
+            items-center
+            justify-center
+            rounded-full
+            bg-white
+            text-red-600
+            shadow-md
+            ring-1
+            ring-black/10
+            transition
+            hover:scale-110
+          "
         >
           <svg
             viewBox="0 0 24 24"
@@ -132,7 +163,17 @@ export default function PromoOverlay({
         >
           <Link
             href={currentOffer.href}
-            className="block overflow-hidden rounded-lg bg-[#fbf8f2] text-center shadow-xl transition-transform duration-200 hover:scale-[1.02]"
+            className="
+              block
+              overflow-hidden
+              rounded-lg
+              bg-[#fbf8f2]
+              text-center
+              shadow-xl
+              transition-transform
+              duration-200
+              hover:scale-[1.02]
+            "
           >
             <div className="px-3 pb-3 pt-3">
               {/* Offer text */}
@@ -179,7 +220,7 @@ export default function PromoOverlay({
 
         {/* Rotation dots */}
         {offers.length > 1 && (
-          <div className="mt-2 flex justify-center gap-1.5">
+          <div className="mt-2 flex justify-start gap-1.5 pl-1">
             {offers.map((_, index) => (
               <button
                 key={index}

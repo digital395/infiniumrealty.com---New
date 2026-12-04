@@ -205,30 +205,54 @@ tl.to(content, {
 }, FADE_START);
       
 
-      // PHASE 5a: thin line draws out from the center
-      tl.to(
-        box,
-        { w: () => layer.offsetWidth, duration: 1.0, ease: 'power2.out', onUpdate: applyBox },
-        7.0,
-      );
+    // PHASE 5: immediately after words + clouds finish fading
+const LINE_START = FADE_START + FADE_DURATION;
 
-      // PHASE 5b: line opens vertically to reveal the full screen
-      tl.to(
-        box,
-        {
-          h: () => layer.offsetHeight,
-          r: 0,
-          duration: 1.8,
-          ease: 'power3.inOut',
-          onUpdate: applyBox,
-        },
-        8.0,
-      );
-      tl.to(inner, { scale: 1, duration: 1.8, ease: 'power2.out' }, 8.0);
+// 5a: thin line draws out from the center
+tl.to(
+  box,
+  {
+    w: () => layer.offsetWidth,
+    duration: 1.0,
+    ease: 'power2.out',
+    onUpdate: applyBox,
+  },
+  LINE_START,
+);
 
-      // PHASE 6: scroll through the Projects section
-      tl.to(inner, { y: () => -overflow(), duration: 1.6, ease: 'none' }, 10.0);
+// 5b: line opens vertically to reveal the full screen
+tl.to(
+  box,
+  {
+    h: () => layer.offsetHeight,
+    r: 0,
+    duration: 1.8,
+    ease: 'power3.inOut',
+    onUpdate: applyBox,
+  },
+  LINE_START + 1.0,
+);
 
+tl.to(
+  inner,
+  {
+    scale: 1,
+    duration: 1.8,
+    ease: 'power2.out',
+  },
+  LINE_START + 1.0,
+);
+
+// PHASE 6: scroll through the Projects section
+tl.to(
+  inner,
+  {
+    y: () => -overflow(),
+    duration: 1.6,
+    ease: 'none',
+  },
+  LINE_START + 2.8,
+);
       requestAnimationFrame(() => ScrollTrigger.refresh());
     }, wrap);
 
