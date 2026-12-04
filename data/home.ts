@@ -1,10 +1,10 @@
 export const HomeData = {
   hero: [
-    {
-      type: 'video',
-      desktop: '/videos/hero.mp4',
-      // mobile: '/images/home/hero/video.mp4',
-    },
+    // {
+    //   type: 'video',
+    //   desktop: '/videos/hero.mp4',
+    // mobile: '/images/home/hero/video.mp4',
+    // },
     {
       type: 'animation',
       backgroundDesktop: '/images/home/hero/bg.webp',
@@ -16,9 +16,12 @@ export const HomeData = {
       bhk: '2, 3, 3.5 & 4 BHK',
       apartmentType: 'APARTMENTS',
       location: 'GANAPATHY | COIMBATORE',
-      rera: 'TNRERA/11/BLG/0060/2026',
-      reraUrl: 'https://www.rera.tn.gov.in/',
-      reraQr: '/images/home/hero/rera/altitude.webp',
+      // rera: 'TNRERA/11/BLG/0060/2026',
+      // reraUrl: 'https://www.rera.tn.gov.in/',
+      // reraQr: '/images/home/hero/rera/altitude.webp',
+      rera: '',
+      reraUrl: '',
+      reraQr: '',
     },
 
     {
@@ -32,9 +35,12 @@ export const HomeData = {
       bhk: '4 BHK',
       apartmentType: 'MEDITERRANEAN-INSPIRED VILLAS',
       location: 'RAMANATHAPURAM | COIMBATORE',
-      rera: 'TN/11/building/00261/2023',
-      reraUrl: 'https://www.rera.tn.gov.in/',
-      reraQr: '/images/home/hero/rera/central16.webp',
+      // rera: 'TN/11/building/00261/2023',
+      // reraUrl: 'https://www.rera.tn.gov.in/',
+      // reraQr: '/images/home/hero/rera/central16.webp',
+      rera: '',
+      reraUrl: '',
+      reraQr: '',
     },
 
     {
@@ -48,9 +54,12 @@ export const HomeData = {
       bhk: '3 & 4 BHK',
       apartmentType: 'LIFESTYLE VILLAS',
       location: 'SARAVANAMPATTI | COIMBATORE',
-      rera: 'TN/11/Building/0241/2025',
-      reraUrl: 'https://www.rera.tn.gov.in/',
-      reraQr: '/images/home/hero/rera/lotusmeadows.png',
+      // rera: 'TN/11/Building/0241/2025',
+      // reraUrl: 'https://www.rera.tn.gov.in/',
+      // reraQr: '/images/home/hero/rera/lotusmeadows.png',
+      rera: '',
+      reraUrl: '',
+      reraQr: '',
     },
 
     {
@@ -64,9 +73,12 @@ export const HomeData = {
       bhk: '3 BHK APARTMENTS',
       apartmentType: '3 & 4 BHK VILLAS',
       location: 'OFF AVINASHI ROAD | COIMBATORE',
-      rera: 'TNRERA/11/BLG/0373/2026',
-      reraUrl: 'https://www.rera.tn.gov.in/',
-      reraQr: '/images/home/hero/rera/harmony.png',
+      // rera: 'TNRERA/11/BLG/0373/2026',
+      // reraUrl: 'https://www.rera.tn.gov.in/',
+      // reraQr: '/images/home/hero/rera/harmony.png',
+      rera: '',
+      reraUrl: '',
+      reraQr: '',
     },
 
     /*

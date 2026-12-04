@@ -171,11 +171,7 @@ export default function AnimationSlides({
                       : { duration: 0.01, delay: 0.7 }
                   }
                   style={{ transformOrigin: '50% 100%' }}
-                  className={`
-                    absolute inset-x-0 bottom-0 flex h-[46%] justify-center
-                    md:inset-x-auto md:right-[3.5%] md:flex md:h-[94%] md:justify-end
-                    ${showBuildingOnMobile ? '' : 'max-md:hidden'}
-                  `}
+                  className={`absolute inset-x-0 bottom-0 flex h-[65%] justify-center md:inset-x-auto md:right-[3.5%] md:flex md:h-[94%] md:justify-end ${showBuildingOnMobile ? '' : 'max-md:hidden'} `}
                 >
                   <Image
                     src={s.buildingImage}
@@ -321,10 +317,7 @@ export default function AnimationSlides({
             </div>
 
             {/* ---------------- Mobile copy (400px artboard, fluid) ---------------- */}
-            <div
-              className="absolute md:hidden"
-              style={{ left: '7%', right: '7%', top: '10%' }}
-            >
+            <div className="absolute md:hidden" style={{ left: '7%', right: '7%', top: '15%' }}>
               <div className="flex items-start" style={{ gap: m(8) }}>
                 <motion.span
                   variants={v.rise}
@@ -406,11 +399,7 @@ export default function AnimationSlides({
             {slide.rera && (
               <motion.div
                 variants={v.rise}
-                className="
-                  pointer-events-auto absolute right-[5%] bottom-[9%] flex items-center gap-2.5
-                  rounded-md bg-white/70 px-2.5 py-1.5 text-[#182238] backdrop-blur-md
-                  md:right-auto md:bottom-[3.6cqw] md:left-[25%] md:rounded-none md:bg-transparent md:p-0 md:backdrop-blur-none
-                "
+                className="pointer-events-auto absolute right-[5%] bottom-[9%] flex items-center gap-2.5 rounded-md bg-white/70 px-2.5 py-1.5 text-[#182238] backdrop-blur-md md:right-auto md:bottom-[3.6cqw] md:left-[25%] md:rounded-none md:bg-transparent md:p-0 md:backdrop-blur-none"
               >
                 {slide.reraQr && (
                   <>
