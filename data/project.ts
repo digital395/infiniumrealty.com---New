@@ -96,13 +96,13 @@ export type ContactData = {
 };
 
 export const projects: Project[] = [
-  /* ------------------------------ UPCOMING ------------------------------ */
+  /* ------------------------------ ONGOING ------------------------------ */
   {
     slug: 'infinium-harmony',
 
     hero: {
-      bannerImage: '/images/projects/infinium-harmony.webp',
-      eyebrow: 'INFINIUM HARMONY / UPCOMING',
+      bannerImage: '/images/project/harmony/hero/hero.webp',
+      eyebrow: 'INFINIUM HARMONY / ONGOING',
       title: 'Where life finds\nits own rhythm.',
       location: 'OFF AVINASHI ROAD · COIMBATORE',
       visualLabel: 'OFFICIAL PROJECT VISUAL',
@@ -169,7 +169,7 @@ export const projects: Project[] = [
     slug: 'infinium-altitude-apartments',
 
     hero: {
-      bannerImage: '/images/projects/infinium-altitude.webp',
+      bannerImage: '/images/project/altitude/hero/hero.webp',
       eyebrow: 'INFINIUM ALTITUDE / ONGOING',
       title: 'Rise above.\nLive elevated.',
       location: 'GANAPATHY · SATHY ROAD',
@@ -236,7 +236,7 @@ export const projects: Project[] = [
     slug: 'infinium-lotus-meadows',
 
     hero: {
-      bannerImage: '/images/projects/infinium-lotus-meadows.webp',
+      bannerImage: '/images/project/lotusmeadows/hero/hero.webp',
       eyebrow: 'INFINIUM LOTUS MEADOWS / ONGOING',
       title: 'Life & serenity\nin full bloom.',
       location: 'SARAVANAMPATTI · COIMBATORE',
@@ -303,7 +303,7 @@ export const projects: Project[] = [
     slug: '4bhk-villas-for-sale-coimbatore-central-16',
 
     hero: {
-      bannerImage: '/images/projects/infinium-central-16.webp',
+      bannerImage: '/images/project/central16/hero/hero.webp',
       eyebrow: 'INFINIUM CENTRAL 16 / ONGOING',
       title: 'Live where\nlegends were made.',
       location: 'RAMANATHAPURAM · TRICHY ROAD',
@@ -368,7 +368,7 @@ export const projects: Project[] = [
     slug: 'crimson-crest-2-3bhk-apartments-peelamedu-coimbatore',
 
     hero: {
-      bannerImage: '/images/projects/infinium-crimson-crest.webp',
+      bannerImage: '/images/project/crimson/hero/hero.webp',
       eyebrow: 'INFINIUM CRIMSON CREST / COMPLETED',
       title: 'Elevate to an\nastounding lifestyle.',
       location: 'PEELAMEDU · COIMBATORE',
@@ -433,7 +433,7 @@ export const projects: Project[] = [
     slug: 'infinium-sky-9-luxury-2-3bhk-apartments-coimbatore',
 
     hero: {
-      bannerImage: '/images/projects/infinium-sky-9.webp',
+      bannerImage: '/images/project/sky9/hero/hero.webp',
       eyebrow: 'INFINIUM SKY 9 / COMPLETED',
       title: 'Your every\nwish, granted.',
       location: 'GOLDWINS · AVINASHI ROAD',
