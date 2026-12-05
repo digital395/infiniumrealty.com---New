@@ -54,13 +54,7 @@ function Intro() {
           </p>
 
           <div className="mt-8 flex flex-wrap items-center gap-4">
-            <a
-              href="#nri-enquiry"
-              className="inline-flex items-center gap-2 border border-white bg-white px-6 py-3 text-[12px] font-medium uppercase tracking-[0.12em] text-[#292566] transition-opacity hover:opacity-85"
-            >
-              Talk to Our Team
-              <ArrowUpRight size={15} strokeWidth={1.5} />
-            </a>
+           
             <a
               href={WHATSAPP_LINK}
               target="_blank"
