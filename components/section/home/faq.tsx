@@ -8,32 +8,32 @@ const faqs = [
   {
     question: "Why should I choose Infinium Realty?",
     answer:
-      "Infinium Realty focuses on thoughtfully designed living spaces, quality construction, transparent engagement, customer-centric service, and lifestyle-oriented amenities.",
+      "Infinium is a new-age Coimbatore developer known for its customer-centric approach, uncompromised quality from foundation to finishing, transparent engagement with customers and partners, exquisite design with natural light, ventilation and greenery, timely project delivery, and lifestyle-rich homes that offer real value for money.",
   },
   {
     question: "What types of properties does Infinium offer?",
     answer:
-      "Infinium offers a range of thoughtfully designed residential properties created around modern lifestyles and comfortable living.",
+      "Infinium specialises in residential living, with a strong focus on villas. Our portfolio includes 2, 3 & 4 BHK apartments and 3 & 4 BHK villas across Coimbatore.",
   },
   {
     question: "Where are Infinium's residential projects located?",
     answer:
-      "Infinium's residential projects are strategically located in carefully selected neighborhoods with convenient access to everyday essentials.",
+      "All our projects are in Coimbatore: Infinium Altitude (2, 3 & 4 BHK apartments, Ganapathy), Infinium Central 16 (4 BHK villas, Ramanathapuram), Infinium Lotus Meadows (2 & 3 BHK apartments and 3 & 4 BHK villas, Saravanampatti), and the upcoming Infinium Harmony (3 BHK apartments and 3 & 4 BHK villas, off Avinashi Road, opposite Reeds World School).",
   },
   {
     question: "What amenities are available in Infinium projects?",
     answer:
-      "Projects include lifestyle-focused amenities designed to provide residents with comfort, convenience, recreation, and community spaces.",
+      "Our homes combine thoughtful space planning and smart, efficient layouts with carefully planned social spaces, green environments and recreational facilities, creating vibrant communities where you can connect, relax and live a balanced life. Amenities vary by project, so please check the project page or ask our team.",
   },
   {
     question: "Can I visit the project site before booking?",
     answer:
-      "Yes. You can contact the Infinium Realty team to arrange a project visit before making your booking decision.",
+      "Absolutely. Call us on +91-97870-10000 or 0422-3524400, message us on WhatsApp, or fill in the quick contact form, and our team will arrange a site visit. You can also visit our office at Olympus, Trichy Road, Ramanathapuram, Coimbatore - 641 045.",
   },
   {
     question: "How can I know the price and booking process?",
     answer:
-      "Our team can provide the latest pricing, availability, payment details, and booking process based on the project you are interested in.",
+      "Pricing and availability differ by project and configuration. Reach out at sales@infiniumrealty.com or +91-97870-10000 and our team will share current prices, availability, payment details and the booking process for the project you are interested in.",
   },
 ];
 
