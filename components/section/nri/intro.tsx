@@ -37,7 +37,7 @@ function Eyebrow({
 function Intro() {
   return (
     <section className="bg-[#292566] text-white">
-      <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-6 pb-16 sm:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:px-[58px] lg:pb-24">
+      <div className="mx-auto grid max-w-[1440px] grid-cols-1 gap-10 px-6 pb-16 sm:px-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:px-[58px] lg:py-24">
         <div>
           <Eyebrow>NRI Corner</Eyebrow>
           <h2 className="font-primary text-[40px] font-normal leading-[1.05] tracking-[-0.025em] sm:text-[46px] lg:text-[50px] xl:text-[54px]">
