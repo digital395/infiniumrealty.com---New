@@ -65,7 +65,7 @@ hero: {
         bio: "With over 8 years experience at Wipro Infotech in global sales and operations, Mr. P. K. Karthikeyan entered real estate 15 years ago. Since then, he has led 20+ projects right from acquisition, legal, liaison, operations until delivery and managing a team of over 200 people across departments. A passionate traveller, cinephile and foodie, he brings people and process together with ease.",
         fullBio:
           "With over 8 years experience at Wipro Infotech in global sales and operations, Mr. P. K. Karthikeyan entered real estate 15 years ago. Since then, he has led 20+ projects right from acquisition, legal, liaison, operations until delivery and managing a team of over 200 people across departments. A passionate traveller, cinephile and foodie, he brings people and process together with ease.",
-        image: { src: "/images/leadership/karthikeyan.jpg", alt: "Karthikeyan P K" },
+        image: { src: "/images/leadership/karthikeyan-p-k.jpg", alt: "Karthikeyan P K" },
         highlights: [
           { value: "15 yrs", label: "In real estate" },
           { value: "20+", label: "Projects led" },
