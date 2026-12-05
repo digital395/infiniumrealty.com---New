@@ -266,81 +266,76 @@ export default function ProjectsSection() {
               CATEGORY TABS
           ====================================================== */}
 
-          <div className="scrollbar-hide mt-6 flex w-full gap-2 overflow-x-auto pb-2 sm:mt-7">
+<div className="scrollbar-hide mt-6 flex w-full justify-start gap-2 overflow-x-auto pb-2 sm:mt-7">
+  {categories.map((category) => {
+    const isActive = activeCategory === category;
 
-            {categories.map((category) => {
-              const isActive = activeCategory === category;
+    return (
+      <button
+        key={category}
+        onClick={() => handleCategoryChange(category)}
+        aria-pressed={isActive}
+        className={`
+          group relative
+          flex-none
+          min-h-[34px]
+          overflow-hidden
+          border
+          px-5
+          py-1.5
+          text-[9px]
+          font-medium
+          tracking-[0.06em]
+          whitespace-nowrap
+          transition-all
+          duration-300
 
-              return (
-                <button
-                  key={category}
-                  onClick={() => handleCategoryChange(category)}
-                  aria-pressed={isActive}
-                  className={`
-                    group relative min-h-[44px] shrink-0
-                    overflow-hidden
-                    px-5
-                    text-[9px]
-                    font-medium
-                    tracking-[0.08em]
-                    whitespace-nowrap
-                    transition-all
-                    duration-300
-                    sm:min-h-[48px]
-                    sm:flex-1
-                    sm:px-3
-                    sm:text-[10px]
-                    lg:text-[11px]
+          sm:min-h-[40px]
+          sm:px-5
 
-                    ${
-                      isActive
-                        ? `
-                          border border-[#27344b]
-                          bg-[#27344b]
-                          text-white
-                          shadow-[0_8px_24px_-12px_rgba(39,52,75,0.7)]
-                        `
-                        : `
-                          border border-[#27344b]/15
-                          bg-white
-                          text-[#27344b]
-                          hover:border-[#bb8753]/60
-                          hover:text-[#bb8753]
-                          hover:shadow-[0_8px_20px_-15px_rgba(39,52,75,0.5)]
-                        `
-                    }
-                  `}
-                >
+          lg:text-[16px]
 
-                  {/* Gold top accent */}
+          ${
+            isActive
+              ? `
+                border-[#27344b]
+                bg-[#27344b]
+                text-white
+                shadow-[0_6px_18px_-12px_rgba(39,52,75,0.7)]
+              `
+              : `
+                border-[#27344b]/15
+                bg-white
+                text-[#27344b]
+                hover:border-[#bb8753]/60
+                hover:text-[#bb8753]
+                hover:shadow-[0_6px_18px_-12px_rgba(39,52,75,0.5)]
+              `
+          }
+        `}
+      >
+        <span
+          className={`
+            absolute top-0 right-0 left-0 h-[2px]
+            origin-left
+            transition-transform duration-300
+            ${
+              isActive
+                ? 'scale-x-100 bg-[#bb8753]'
+                : 'scale-x-0 bg-[#bb8753] group-hover:scale-x-100'
+            }
+          `}
+        />
 
-                  <span
-                    className={`
-                      absolute top-0 right-0 left-0 h-[2px]
-                      origin-left
-                      transition-transform duration-300
-                      ${
-                        isActive
-                          ? 'scale-x-100 bg-[#bb8753]'
-                          : 'scale-x-0 bg-[#bb8753] group-hover:scale-x-100'
-                      }
-                    `}
-                  />
+        {category}
 
-                  {category}
-
-                  {/* Active bottom indicator */}
-
-                  {isActive && (
-                    <span className="absolute right-3 bottom-0 left-3 h-[2px] bg-[#bb8753]" />
-                  )}
-
-                </button>
-              );
-            })}
-
-          </div>
-
+        {isActive && (
+          <span className="absolute right-2 bottom-0 left-2 h-[2px] bg-[#bb8753]" />
+        )}
+      </button>
+    );
+  })}
+</div>
           {/* =====================================================
               PROJECT SHOWCASE
           ====================================================== */}
@@ -463,7 +458,7 @@ export default function ProjectsSection() {
                 z-20
                 rounded-[10px]
                 border border-white/20
-                bg-[#27344b]/92
+                bg-transparent
                 p-4
                 text-white
                 shadow-[0_25px_70px_-20px_rgba(0,0,0,0.65)]

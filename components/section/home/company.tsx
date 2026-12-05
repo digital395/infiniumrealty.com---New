@@ -48,7 +48,7 @@ export default function GroupOfCompanies() {
             Our Brands
           </span>
 
-          <h2 className="text-center font-serif text-[25px] leading-[1.2] font-normal tracking-[-0.4px] text-[#302d32] sm:text-[29px] md:text-[31px] lg:text-[32px]">
+          <h2 className="text-center font-primary text-[25px] leading-[1.2] font-normal tracking-[-0.4px] text-[#302d32] sm:text-[29px] md:text-[31px] lg:text-[32px]">
             Group of Companies
           </h2>
 

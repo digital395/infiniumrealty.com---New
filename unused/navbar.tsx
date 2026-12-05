@@ -6,7 +6,7 @@ import { usePathname, useRouter } from 'next/navigation';
 import { useCallback, useEffect, useState, type FormEvent, type ReactNode } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 
-import EnquiryModal from './popup';
+import EnquiryModal from '../components/common/popup';
 import { navbarData, type NavItem } from '@/data/navbar';
 
 const ease = [0.22, 1, 0.36, 1] as const;

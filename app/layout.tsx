@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 
 import Footer from '@/components/common/footer';
-import Navbar from '@/components/common/navbar';
+import Navbar from '@/components/common/navbar/Navbar';
 import ChatbotWidget from '@/components/common/chatbot/ChatbotWidget';
 import { siteMetadata } from '@/data/meta';
 
