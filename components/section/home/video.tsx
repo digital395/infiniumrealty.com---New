@@ -58,11 +58,7 @@ export default function VideoSection() {
   </h2>
 
 </div>
-<motion.img
-  src="/images/video-thumbnail.jpg"
-  alt="Infinium Realty video thumbnail"
-  className="absolute inset-0 h-full w-full object-cover"
-/>
+
         {/* Video */}
         <motion.div
           initial={
@@ -108,11 +104,11 @@ export default function VideoSection() {
                 aria-label="Play video"
                 className="group absolute inset-0 h-full w-full"
               >
-                <motion.img
-                  src={`https://img.youtube.com/vi/${VIDEO_ID}/maxresdefault.jpg`}
-                  alt="Infinium Realty video thumbnail"
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
+             <motion.img
+  src="/images/home/video/thumbnail.jpg"
+  alt="Infinium Realty video thumbnail"
+  className="absolute inset-0 h-full w-full object-cover"
+/>
 
                 <div className="absolute inset-0 bg-black/40 transition-colors duration-300 group-hover:bg-black/30" />
 

@@ -351,12 +351,12 @@ export default function Footer() {
 
           {/* Social */}
           <motion.div variants={itemVariants} className="flex flex-col sm:items-start lg:items-end">
-            <FooterAnchor
+            {/* <FooterAnchor
               href={footerData.ongoingLink.href}
               className="inline-block font-primary text-[14px] tracking-[0.07em] text-[#e2c98e] uppercase underline decoration-[#c9a96e]/70 underline-offset-4 transition-colors duration-300 hover:text-white sm:text-[15px]"
             >
               {footerData.ongoingLink.label}
-            </FooterAnchor>
+            </FooterAnchor> */}
 
             <motion.div variants={staggerVariants} className="mt-4 flex items-center gap-3">
               {footerData.socialLinks.map((social) => (
