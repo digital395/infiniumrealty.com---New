@@ -1,10 +1,20 @@
 export const pageContent = {
   title: 'Testimonials',
+
   hero: {
     title: 'Testimonials',
-    breadcrumb: [
-      { label: 'Home', href: '/' },
-      { label: 'Testimonials', href: '/testimonials' },
+
+    backgroundImage: '/images/common/hero.jpg',
+    mobileBackgroundImage: '/images/common/hero.jpg',
+
+    homeLabel: 'Home',
+    homeHref: '/',
+
+    breadcrumbs: [
+      {
+        label: 'Testimonials',
+        href: '/testimonials',
+      },
     ],
   },
   story: {

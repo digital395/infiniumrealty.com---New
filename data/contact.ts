@@ -27,11 +27,18 @@ const mapQuery = encodeURIComponent(enquiryContent.address);
 
 export const contactContent = {
   title: 'Contact US',
+
   hero: {
     title: 'Contact US',
-    breadcrumb: [
-      { label: 'Home', href: '/' },
-      { label: 'Contact US', href: '/contact-us' },
+    backgroundImage: '/images/common/hero.jpg',
+    mobileBackgroundImage: '/images/common/hero.jpg',
+    homeLabel: 'Home',
+    homeHref: '/',
+    breadcrumbs: [
+      {
+        label: 'Contact US',
+        href: '/contact-us',
+      },
     ],
   },
   breadcrumbs: [{ label: 'Home', href: '/' }, { label: 'Contact' }] as BreadcrumbItem[],

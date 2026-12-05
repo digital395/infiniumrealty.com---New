@@ -20,11 +20,21 @@ export type Value = {
 export const leadershipContent = {
   title: 'Leadership',
   // hero: { src: "/images/page-banner.jpg" as string | undefined, alt: "Leadership banner" },
+
   hero: {
     title: 'Leadership',
-    breadcrumb: [
-      { label: 'Home', href: '/' },
-      { label: 'Leadership', href: '/leadership' },
+
+    backgroundImage: '/images/common/hero.jpg',
+    mobileBackgroundImage: '/images/common/hero.jpg',
+
+    homeLabel: 'Home',
+    homeHref: '/',
+
+    breadcrumbs: [
+      {
+        label: 'Leadership',
+        href: '/leadership',
+      },
     ],
   },
   team: {

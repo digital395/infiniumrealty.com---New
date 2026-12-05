@@ -8,7 +8,8 @@ import OfficeMap from '@/components/section/contact/OfficeMap';
 import ContactFaq from '@/components/section/contact/ContactFaq';
 import { contactContent } from '@/data/contact';
 import { enquiryContent, footerContent } from '@/unused/site';
-import PageHero from '@/components/common/inner-hero/main';
+// import PageHero from '@/components/common/inner-hero/main';
+import Hero from '@/components/common/hero';
 
 // export const metadata: Metadata = {
 //   title: contactContent.seo.title,
@@ -42,7 +43,8 @@ export default function ContactUsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(businessJsonLd).replace(/</g, "\\u003c") }}
       /> */}
-      <PageHero data={contactContent.hero} />
+      <Hero {...hero} />
+      {/* <PageHero data={contactContent.hero} /> */}
       <ContactIntro />
       <ContactMethods />
       <EnquirySection

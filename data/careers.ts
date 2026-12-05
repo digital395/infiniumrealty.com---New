@@ -17,11 +17,21 @@ export const careersContent = {
   title: 'Careers',
   hero: {
     title: 'Careers',
-    breadcrumb: [
-      { label: 'Home', href: '/' },
-      { label: 'Careers', href: '/careers' },
+
+    backgroundImage: '/images/common/hero.jpg',
+    mobileBackgroundImage: '/images/common/hero.jpg',
+
+    homeLabel: 'Home',
+    homeHref: '/',
+
+    breadcrumbs: [
+      {
+        label: 'Careers',
+        href: '/careers',
+      },
     ],
   },
+
   indeedCompanyUrl: INDEED_COMPANY_URL,
   defaultCategory: 'Real Estate',
 

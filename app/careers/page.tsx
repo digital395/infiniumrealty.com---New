@@ -8,7 +8,8 @@ import FeaturedOpportunities from '@/components/section/careers/FeaturedOpportun
 import GrowWithUs from '@/components/section/careers/GrowWithUs';
 import { careersContent as c } from '@/data/careers';
 import { getJobs } from '@/lib/jobs';
-import PageHero from '@/components/common/inner-hero/main';
+// import PageHero from '@/components/common/inner-hero/main';
+import Hero from '@/components/common/hero';
 
 // Re-fetch jobs at most every 30 minutes, so visitors never trigger a lookup
 // export const revalidate = 1800;
@@ -24,7 +25,7 @@ export default async function CareersPage() {
 
   return (
     <main className="overflow-x-hidden">
-      <PageHero data={c.hero} />
+      <Hero {...c.hero} />
       <PageIntro {...c.intro} />
       <JobsSection {...c.jobs} jobs={jobs} />
       <FeaturedOpportunities {...c.featured} />

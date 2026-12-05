@@ -57,7 +57,7 @@ export default function FaqSection() {
               </span>
             </div>
 
-            <h2 className="font-primary text-[40px] leading-[1.05] font-normal tracking-[-0.025em] text-white sm:text-[46px] lg:text-[50px] xl:text-[54px]">
+            <h2 className="text-[40px] leading-[1.05] font-normal tracking-[-0.025em] text-white sm:text-[46px] lg:text-[50px] xl:text-[54px]">
               Frequently Asked Questions
             </h2>
           </div>
@@ -110,7 +110,7 @@ export default function FaqSection() {
                     aria-expanded={isOpen}
                     className="flex w-full items-center justify-between gap-6 py-[19px] text-left transition-opacity duration-200 hover:opacity-80 sm:py-[21px] lg:py-[20px]"
                   >
-                    <span className="font-primary text-[17px] leading-[1.4] font-normal tracking-[0.005em] text-white sm:text-[18px] lg:text-[19px]">
+                    <span className="text-[17px] leading-[1.4] font-normal tracking-[0.005em] text-white sm:text-[18px] lg:text-[19px]">
                       {faq.question}
                     </span>
 

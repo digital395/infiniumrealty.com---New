@@ -144,7 +144,7 @@ function SocialIcon({ name }: { name: string }) {
 
     case 'instagram':
       return (
-        <svg viewBox="0 0 24 24" className="h-[19px] w-[19px]" fill="none">
+        <svg viewBox="0 0 24 24" className="h-4.75 w-4.75" fill="none">
           <rect
             x="3.2"
             y="3.2"
@@ -176,12 +176,7 @@ function SocialIcon({ name }: { name: string }) {
     case 'x':
     case 'twitter':
       return (
-        <svg
-          viewBox="0 0 24 24"
-          className="h-[19px] w-[19px]"
-          fill="currentColor"
-          aria-hidden="true"
-        >
+        <svg viewBox="0 0 24 24" className="h-4.75 w-4.75" fill="currentColor" aria-hidden="true">
           <path d="M18.244 2H21.5l-7.11 8.13L22.75 22h-6.605l-5.17-6.76L5.06 22H1.8l7.604-8.69L1.25 2H8.02l4.673 6.18L18.244 2Zm-1.15 17.85h1.805L6.98 4.03H5.043L17.094 19.85Z" />
         </svg>
       );

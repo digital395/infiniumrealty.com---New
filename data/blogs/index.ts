@@ -17,11 +17,27 @@ const img = (src?: string) => (USE_PLACEHOLDER_IMAGES ? undefined : src);
 
 export const blogsPageContent = {
   title: 'Blogs',
+  // hero: {
+  //   title: 'Blogs',
+  //   breadcrumb: [
+  //     { label: 'Home', href: '/' },
+  //     { label: 'Blogs', href: '/blogs' },
+  //   ],
+  // },
   hero: {
     title: 'Blogs',
-    breadcrumb: [
-      { label: 'Home', href: '/' },
-      { label: 'Blogs', href: '/blogs' },
+
+    backgroundImage: '/images/common/hero.jpg',
+    mobileBackgroundImage: '/images/common/hero.jpg',
+
+    homeLabel: 'Home',
+    homeHref: '/',
+
+    breadcrumbs: [
+      {
+        label: 'Blogs',
+        href: '/blogs',
+      },
     ],
   },
   intro: {

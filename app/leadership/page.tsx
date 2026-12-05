@@ -5,7 +5,8 @@ import TeamSection from '@/components/section/leadership/TeamSection';
 import CareersBar from '@/components/section/leadership/CareersBar';
 import VisionSection from '@/components/section/leadership/VisionSection';
 import { leadershipContent as c } from '@/data/leadership';
-import PageHero from '@/components/common/inner-hero/main';
+// import PageHero from '@/components/common/inner-hero/main';
+import Hero from '@/components/common/hero';
 
 // export const metadata: Metadata = {
 //   title: "Leadership | Top Real Estate Company in Coimbatore",
@@ -17,7 +18,7 @@ import PageHero from '@/components/common/inner-hero/main';
 export default function LeadershipPage() {
   return (
     <main className="overflow-x-hidden">
-      <PageHero data={c.hero} />
+      <Hero {...c.hero} />
       <TeamSection {...c.team} />
       <CareersBar {...c.careers} />
       <VisionSection {...c.vision} />

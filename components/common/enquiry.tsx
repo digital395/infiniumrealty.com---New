@@ -185,13 +185,13 @@ export default function ContactForm() {
       <motion.div variants={fieldVariants} className="relative">
         <label
           htmlFor="phone"
-          className="pointer-events-none absolute top-[5px] left-0 text-[14px] font-medium tracking-[0.01em] text-[#9f9690] sm:text-[15px]"
+          className="pointer-events-none absolute top-1.25 left-0 text-[14px] font-medium tracking-[0.01em] text-[#9f9690] sm:text-[15px]"
         >
           Phone *
         </label>
 
-        <div className="flex h-[58px] items-end border-b border-[#d9d2cc] transition-colors duration-300 focus-within:border-[#b9854d] sm:h-[62px]">
-          <span className="mb-0 flex h-[37px] items-center border-r border-[#ddd6d0] pr-3 text-[16px] font-normal text-[#7f756e]">
+        <div className="flex h-14.5 items-end border-b border-[#d9d2cc] transition-colors duration-300 focus-within:border-[#b9854d] sm:h-15.5">
+          <span className="mb-0 flex h-9.25 items-center border-r border-[#ddd6d0] pr-3 text-[16px] font-normal text-[#7f756e]">
             +91
           </span>
 
@@ -209,7 +209,7 @@ export default function ContactForm() {
               const value = e.target.value.replace(/\D/g, '').slice(0, 10);
               setPhone(value);
             }}
-            className="h-[37px] min-w-0 flex-1 border-0 bg-transparent px-3 text-[17px] font-normal text-[#49382d] outline-none placeholder:text-[14px] placeholder:text-[#aaa19b] sm:text-[18px] sm:placeholder:text-[15px]"
+            className="h-9.25 min-w-0 flex-1 border-0 bg-transparent px-3 text-[17px] font-normal text-[#49382d] outline-none placeholder:text-[14px] placeholder:text-[#aaa19b] sm:text-[18px] sm:placeholder:text-[15px]"
           />
 
           {phone.length === 10 && (
@@ -229,7 +229,7 @@ export default function ContactForm() {
         <div className="relative z-30" ref={projectRef}>
           <label
             htmlFor="project"
-            className="pointer-events-none absolute top-[5px] left-0 z-10 text-[14px] font-medium tracking-[0.01em] text-[#9f9690] sm:text-[15px]"
+            className="pointer-events-none absolute top-1.25 left-0 z-10 text-[14px] font-medium tracking-[0.01em] text-[#9f9690] sm:text-[15px]"
           >
             Interested Project *
           </label>
@@ -240,7 +240,7 @@ export default function ContactForm() {
             aria-haspopup="listbox"
             aria-expanded={projectOpen}
             onClick={() => setProjectOpen((prev) => !prev)}
-            className={`group flex h-[58px] w-full items-end justify-between border-0 border-b bg-transparent px-0 pt-5 pb-2 text-left text-[17px] font-normal transition-colors duration-300 outline-none sm:h-[62px] sm:text-[15px] ${
+            className={`group flex h-14.5 w-full items-end justify-between border-0 border-b bg-transparent px-0 pt-5 pb-2 text-left text-[17px] font-normal transition-colors duration-300 outline-none sm:h-15.5 sm:text-[15px] ${
               projectOpen ? 'border-[#b9854d]' : 'border-[#d9d2cc] hover:border-[#b9854d]'
             }`}
           >
@@ -325,7 +325,7 @@ export default function ContactForm() {
           placeholder="Type your message"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className="min-h-[105px] w-full resize-none border-0 border-b border-[#d9d2cc] bg-transparent px-0 pt-7 pb-3 text-[17px] leading-relaxed font-normal text-[#49382d] transition-colors duration-300 outline-none placeholder:text-[14px] placeholder:text-[#aaa19b] hover:border-[#b9854d] focus:border-[#b9854d] focus:bg-transparent sm:min-h-[115px] sm:text-[18px] sm:placeholder:text-[15px]"
+          className="min-h-26.25 w-full resize-none border-0 border-b border-[#d9d2cc] bg-transparent px-0 pt-7 pb-3 text-[17px] leading-relaxed font-normal text-[#49382d] transition-colors duration-300 outline-none placeholder:text-[14px] placeholder:text-[#aaa19b] hover:border-[#b9854d] focus:border-[#b9854d] focus:bg-transparent sm:min-h-28.75 sm:text-[18px] sm:placeholder:text-[15px]"
         />
       </motion.div>
 
@@ -336,7 +336,7 @@ export default function ContactForm() {
           disabled={!isFormValid}
           whileHover={shouldReduceMotion || !isFormValid ? undefined : { y: -2, scale: 1.02 }}
           whileTap={shouldReduceMotion || !isFormValid ? undefined : { scale: 0.97 }}
-          className="group inline-flex h-12 min-w-[136px] items-center justify-between gap-4 rounded-full bg-[#bd8b55] py-1.5 pr-1.5 pl-5 text-[15px] font-medium tracking-wide text-white shadow-[0_8px_20px_rgba(189,139,85,0.18)] transition-all duration-300 hover:bg-[#a97642] hover:shadow-[0_12px_25px_rgba(189,139,85,0.25)] disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none"
+          className="group inline-flex h-12 min-w-34 items-center justify-between gap-4 rounded-full bg-[#bd8b55] py-1.5 pr-1.5 pl-5 text-[15px] font-medium tracking-wide text-white shadow-[0_8px_20px_rgba(189,139,85,0.18)] transition-all duration-300 hover:bg-[#a97642] hover:shadow-[0_12px_25px_rgba(189,139,85,0.25)] disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none"
         >
           <span>{isSubmitting ? 'Submitting...' : 'Submit Now'}</span>
 

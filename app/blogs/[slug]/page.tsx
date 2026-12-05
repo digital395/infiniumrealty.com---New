@@ -12,7 +12,8 @@ import {
   getPostBySlug,
   getRelatedPosts,
 } from '@/data/blogs';
-import PageHero from '@/components/common/inner-hero/main';
+// import PageHero from '@/components/common/inner-hero/main';
+import Hero from '@/components/common/hero';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -60,6 +61,18 @@ export default async function BlogArticlePage({ params }: Props) {
   //   ...(post.heroImage.src ? { image: `${SITE_URL}${post.heroImage.src}` } : {}),
   // };
 
+  const hero = {
+    title: 'Blog',
+    backgroundImage: '/images/common/hero.jpg',
+    mobileBackgroundImage: '/images/common/hero.jpg',
+    homeLabel: 'Home',
+    homeHref: '/',
+    breadcrumb: [
+      { label: 'Home', href: '/' },
+      { label: 'Blogs', href: '/blogs' },
+      { label: post.title, href: `/blogs/${post.slug}` },
+    ],
+  };
   return (
     <main className="overflow-x-hidden">
       {/* <script
@@ -75,16 +88,7 @@ export default async function BlogArticlePage({ params }: Props) {
           { label: post.title },
         ]}
       /> */}
-      <PageHero
-        data={{
-          title: 'Blogs',
-          breadcrumb: [
-            { label: 'Home', href: '/' },
-            { label: 'Blogs', href: '/blogs' },
-            { label: post.title, href: `/blogs/${post.slug}` },
-          ],
-        }}
-      />
+      <Hero {...hero} />
       <ArticleBody post={post} />
       <RelatedPosts
         label="Keep reading"

@@ -2,11 +2,13 @@ export const AboutData = {
   hero: {
     title: 'About Us',
 
-    breadcrumb: [
-      {
-        label: 'Home',
-        href: '/',
-      },
+    backgroundImage: '/images/common/hero.jpg',
+    mobileBackgroundImage: '/images/common/hero.jpg',
+
+    homeLabel: 'Home',
+    homeHref: '/',
+
+    breadcrumbs: [
       {
         label: 'About Us',
         href: '/about',

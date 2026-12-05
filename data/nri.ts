@@ -1,9 +1,18 @@
 export const nriData = {
   hero: {
     title: 'NRI',
-    breadcrumb: [
-      { label: 'Home', href: '/' },
-      { label: 'NRI', href: '/nri' },
+
+    backgroundImage: '/images/common/hero.jpg',
+    mobileBackgroundImage: '/images/common/hero.jpg',
+
+    homeLabel: 'Home',
+    homeHref: '/',
+
+    breadcrumbs: [
+      {
+        label: 'NRI',
+        href: '/nri',
+      },
     ],
   },
 

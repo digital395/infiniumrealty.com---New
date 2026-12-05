@@ -178,7 +178,7 @@ export default function ProjectsSection() {
                   <span className="absolute left-0 h-[5px] w-[5px] rounded-full bg-[#bb8753]" />
                 </span>
 
-                <p className="font-primary text-[10px] font-medium tracking-[0.2em] text-[#27344b] uppercase sm:text-xs">
+                <p className="text-[10px] font-medium tracking-[0.2em] text-[#27344b] uppercase sm:text-xs">
                   Our Projects
                 </p>
 
@@ -187,7 +187,7 @@ export default function ProjectsSection() {
 
               {/* Heading */}
 
-              <h2 className="font-primary text-[28px] leading-[1.12] tracking-[-0.8px] text-[#27344b] min-[400px]:text-[31px] sm:text-[38px] md:text-[42px] lg:text-[49px]">
+              <h2 className="text-[28px] leading-[1.12] tracking-[-0.8px] text-[#27344b] min-[400px]:text-[31px] sm:text-[38px] md:text-[42px] lg:text-[49px]">
                 A Legacy in
                 <br className="hidden sm:block" />
                 <span className="sm:hidden"> </span>
@@ -203,7 +203,7 @@ export default function ProjectsSection() {
             <div className="relative max-w-[390px] pb-1 pl-4">
               <span className="absolute top-0 bottom-0 left-0 w-px bg-[#bb8753]/50" />
 
-              <p className="font-primary text-[10px] leading-[1.9] tracking-[0.09em] text-[#27344b]/70 sm:text-xs">
+              <p className="text-[10px] leading-[1.9] tracking-[0.09em] text-[#27344b]/70 sm:text-xs">
                 EXPLORE A DISTINCT COLLECTION OF PREMIUM APARTMENTS AND VILLAS, CRAFTED FOR ELEVATED
                 LIVING ACROSS COIMBATORE.
               </p>
@@ -323,7 +323,7 @@ export default function ProjectsSection() {
 
               {/* Project Name */}
 
-              <h3 className="font-primary text-[22px] leading-[1.05] tracking-[-0.3px] text-white sm:text-[26px] md:text-[29px] lg:text-[31px]">
+              <h3 className="text-[22px] leading-[1.05] tracking-[-0.3px] text-white sm:text-[26px] md:text-[29px] lg:text-[31px]">
                 {currentProject.name}
               </h3>
 
@@ -337,13 +337,13 @@ export default function ProjectsSection() {
 
               {/* Tagline */}
 
-              <p className="font-primary mt-3 text-[13px] leading-relaxed text-white/90 sm:text-sm md:text-base">
+              <p className="mt-3 text-[13px] leading-relaxed text-white/90 sm:text-sm md:text-base">
                 {currentProject.tagline}
               </p>
 
               {/* Description */}
 
-              <p className="font-primary mt-1 text-[10px] leading-relaxed tracking-wide text-white/60 sm:text-[11px] md:text-xs">
+              <p className="mt-1 text-[10px] leading-relaxed tracking-wide text-white/60 sm:text-[11px] md:text-xs">
                 {currentProject.description}
               </p>
 
@@ -415,7 +415,7 @@ export default function ProjectsSection() {
             ================================================== */}
 
             <div className="order-2 flex w-full items-center gap-3 sm:order-1 sm:max-w-[65%] sm:flex-1">
-              <span className="font-primary text-[9px] font-medium tracking-[0.1em] text-[#27344b]">
+              <span className="text-[9px] font-medium tracking-[0.1em] text-[#27344b]">
                 {String(activeIndex + 1).padStart(2, '0')}
               </span>
 
@@ -428,7 +428,7 @@ export default function ProjectsSection() {
                 />
               </div>
 
-              <span className="font-primary text-[9px] tracking-[0.1em] text-[#27344b]/45">
+              <span className="text-[9px] tracking-[0.1em] text-[#27344b]/45">
                 {String(filteredProjects.length).padStart(2, '0')}
               </span>
             </div>
@@ -454,7 +454,7 @@ export default function ProjectsSection() {
 
                 {/* Counter */}
 
-                <div className="font-primary flex h-10 min-w-[48px] items-center justify-center border border-[#27344b]/15 bg-white px-2 text-sm font-medium tracking-wide text-[#27344b] shadow-[0_8px_20px_-15px_rgba(39,52,75,0.5)]">
+                <div className="flex h-10 min-w-[48px] items-center justify-center border border-[#27344b]/15 bg-white px-2 text-sm font-medium tracking-wide text-[#27344b] shadow-[0_8px_20px_-15px_rgba(39,52,75,0.5)]">
                   {String(activeIndex + 1).padStart(2, '0')}
                 </div>
 

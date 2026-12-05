@@ -87,8 +87,8 @@ export default function ContactSection({ data }: ContactSectionProps) {
 
   return (
     <section className="w-full px-4 py-14 sm:px-6 sm:py-18 md:px-10 md:py-22 lg:px-8 lg:py-28">
-      <div className="relative mx-auto w-full max-w-[1340px]">
-        <div className="border-brand-navy/8 relative overflow-hidden rounded-[24px] border bg-[#fbfaf8] shadow-[0_30px_90px_rgba(18,35,54,0.08)] sm:rounded-[30px] lg:rounded-[36px]">
+      <div className="relative mx-auto w-full max-w-335">
+        <div className="border-brand-navy/8 relative overflow-hidden rounded-3xl border bg-[#fbfaf8] shadow-[0_30px_90px_rgba(18,35,54,0.08)] sm:rounded-[30px] lg:rounded-[36px]">
           {/* Subtle texture */}
           <div
             aria-hidden="true"
@@ -105,7 +105,7 @@ export default function ContactSection({ data }: ContactSectionProps) {
           {/* Gold edge accent */}
           <div
             aria-hidden="true"
-            className="from-brand-gold/60 via-brand-gold/15 absolute top-0 left-0 h-full w-px bg-gradient-to-b to-transparent"
+            className="from-brand-gold/60 via-brand-gold/15 absolute top-0 left-0 h-full w-px bg-linear-to-b to-transparent"
           />
 
           <div className="relative z-10 grid lg:grid-cols-[1.15fr_0.85fr]">
@@ -144,7 +144,7 @@ export default function ContactSection({ data }: ContactSectionProps) {
                   <motion.div
                     key={detail.id}
                     variants={detailVariants}
-                    className="group border-brand-navy/8 hover:border-brand-gold/30 relative flex min-h-[112px] overflow-hidden rounded-xl border bg-white/70 p-4 transition-all duration-500 hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_12px_30px_rgba(18,35,54,0.06)] sm:p-5"
+                    className="group border-brand-navy/8 hover:border-brand-gold/30 min-h-28flow-hidden relative flex rounded-xl border bg-white/70 p-4 transition-all duration-500 hover:-translate-y-0.5 hover:bg-white hover:shadow-[0_12px_30px_rgba(18,35,54,0.06)] sm:p-5"
                   >
                     <span
                       aria-hidden="true"
@@ -152,7 +152,7 @@ export default function ContactSection({ data }: ContactSectionProps) {
                     />
 
                     <div className="flex w-full items-start gap-3.5">
-                      <span className="bg-brand-navy/[0.045] text-brand-gold group-hover:bg-brand-gold/10 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition-colors duration-300">
+                      <span className="bg-brand-navy/4.5 text-brand-gold group-hover:bg-brand-gold/10 flex h-10 w-10 shrink-0 items-center justify-center rounded-lg transition-colors duration-300">
                         {detail.icon === 'location' && <MapPin size={19} strokeWidth={1.5} />}
 
                         {detail.icon === 'email' && <Mail size={19} strokeWidth={1.5} />}
@@ -228,7 +228,7 @@ export default function ContactSection({ data }: ContactSectionProps) {
 
               <div
                 aria-hidden="true"
-                className="pointer-events-none absolute -bottom-40 -left-32 h-80 w-80 rounded-full bg-white/[0.025] blur-3xl"
+                className="pointer-events-none absolute -bottom-40 -left-32 h-80 w-80 rounded-full bg-white/2.5 blur-3xl"
               />
 
               {/* Form content */}

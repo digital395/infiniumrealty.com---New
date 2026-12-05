@@ -1,9 +1,18 @@
 export const InfiniHomeData = {
   hero: {
     title: 'Infinihome',
-    breadcrumb: [
-      { label: 'Home', href: '/' },
-      { label: 'Infinihome', href: '/infinihome' },
+
+    backgroundImage: '/images/common/hero.jpg',
+    mobileBackgroundImage: '/images/common/hero.jpg',
+
+    homeLabel: 'Home',
+    homeHref: '/',
+
+    breadcrumbs: [
+      {
+        label: 'Infinihome',
+        href: '/infinihome',
+      },
     ],
   },
   about: {

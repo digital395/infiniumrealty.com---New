@@ -1,12 +1,20 @@
 export const projectOverviewData = {
   hero: {
     title: 'Our Projects',
-    breadcrumb: [
-      { label: 'Home', href: '/' },
-      { label: 'Projects', href: '/projects' },
+
+    backgroundImage: '/images/common/hero.jpg',
+    mobileBackgroundImage: '/images/common/hero.jpg',
+
+    homeLabel: 'Home',
+    homeHref: '/',
+
+    breadcrumbs: [
+      {
+        label: 'Projects',
+        href: '/projects',
+      },
     ],
   },
-
   projects: {
     eyebrow: 'The Infinium Collection',
     title: 'Find your kind of home.',

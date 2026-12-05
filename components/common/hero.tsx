@@ -5,14 +5,18 @@ import { motion, useReducedMotion } from 'framer-motion';
 
 const easeInOut = [0.42, 0, 0.58, 1] as const;
 
+interface BreadcrumbItem {
+  label: string;
+  href?: string;
+}
+
 interface HeroProps {
   title: string;
   backgroundImage: string;
   mobileBackgroundImage?: string;
   homeLabel: string;
   homeHref: string;
-  breadcrumb?: string;
-  breadcrumbHref?: string;
+  breadcrumbs?: readonly BreadcrumbItem[];
 }
 
 export default function Hero({
@@ -21,13 +25,13 @@ export default function Hero({
   mobileBackgroundImage,
   homeLabel,
   homeHref,
-  breadcrumb,
-  breadcrumbHref,
+  breadcrumbs = [],
 }: HeroProps) {
   const shouldReduceMotion = useReducedMotion();
 
   return (
     <section className="relative flex min-h-70 w-full items-center justify-center overflow-hidden bg-cover bg-center bg-no-repeat sm:min-h-80 md:min-h-90 lg:min-h-100">
+      {/* Desktop image */}
       <div
         className="absolute inset-0 bg-cover bg-center bg-no-repeat max-md:hidden"
         style={{
@@ -42,6 +46,7 @@ export default function Hero({
           backgroundImage: `url('${mobileBackgroundImage ?? backgroundImage}')`,
         }}
       />
+
       {/* Background fade-in */}
       <motion.div
         initial={shouldReduceMotion ? false : { opacity: 0 }}
@@ -101,9 +106,9 @@ export default function Hero({
             delay: 0.55,
             ease: easeInOut,
           }}
-          className="mt-5 flex items-center gap-4 text-[13px] font-medium tracking-[0.16em] uppercase sm:mt-6 sm:text-[14px] md:text-[15px]"
+          className="mt-5 flex flex-wrap items-center justify-center gap-2 text-[13px] font-medium tracking-[0.16em] uppercase sm:mt-6 sm:gap-3 sm:text-[14px] md:text-[15px]"
         >
-          {/* Home link */}
+          {/* Home */}
           <motion.div
             initial={
               shouldReduceMotion
@@ -126,44 +131,16 @@ export default function Hero({
           >
             <Link
               href={homeHref}
-              className="text-brand-navy hover:text-brand-gold font-bold transition-all duration-300 hover:font-bold"
+              className="text-brand-navy hover:text-brand-gold font-bold transition-all duration-300"
             >
               {homeLabel}
             </Link>
           </motion.div>
 
-          {/* Breadcrumb separator */}
-          {breadcrumb && (
-            <motion.span
-              initial={
-                shouldReduceMotion
-                  ? false
-                  : {
-                      opacity: 0,
-                      scale: 0.6,
-                      x: -8,
-                    }
-              }
-              animate={{
-                opacity: 1,
-                scale: 1,
-                x: 0,
-              }}
-              transition={{
-                duration: 0.5,
-                delay: 0.7,
-                ease: easeInOut,
-              }}
-              className="text-brand-navy flex items-center justify-center px-1 text-[24px] leading-none font-extrabold drop-shadow-[0_1px_1px_rgba(0,0,0,0.25)] sm:text-[27px] md:text-[30px]"
-              aria-hidden="true"
-            >
-              &gt;
-            </motion.span>
-          )}
-
-          {/* Current breadcrumb */}
-          {breadcrumb && (
+          {/* Additional breadcrumbs */}
+          {breadcrumbs.map((item, index) => (
             <motion.div
+              key={`${item.label}-${index}`}
               initial={
                 shouldReduceMotion
                   ? false
@@ -178,23 +155,32 @@ export default function Hero({
               }}
               transition={{
                 duration: 0.6,
-                delay: 0.8,
+                delay: 0.5 + index * 0.15,
                 ease: easeInOut,
               }}
-              className="text-brand-navy"
+              className="flex items-center gap-2 sm:gap-3"
             >
-              {breadcrumbHref ? (
+              {/* Separator */}
+              <span
+                className="text-brand-navy flex items-center justify-center px-1 text-[12px] leading-none font-medium sm:text-[13px] md:text-[14px]"
+                aria-hidden="true"
+              >
+                &gt;
+              </span>
+
+              {/* Breadcrumb link/text */}
+              {item.href ? (
                 <Link
-                  href={breadcrumbHref}
+                  href={item.href}
                   className="text-brand-navy hover:text-brand-gold font-medium transition-all duration-300 hover:font-bold"
                 >
-                  {breadcrumb}
+                  {item.label}
                 </Link>
               ) : (
-                <span className="text-brand-navy font-medium">{breadcrumb}</span>
+                <span className="text-brand-navy font-medium">{item.label}</span>
               )}
             </motion.div>
-          )}
+          ))}
         </motion.nav>
       </div>
     </section>

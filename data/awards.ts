@@ -15,9 +15,18 @@ export const awardsContent = {
   title: 'Awards',
   hero: {
     title: 'Awards',
-    breadcrumb: [
-      { label: 'Home', href: '/' },
-      { label: 'Awards', href: '/awards' },
+
+    backgroundImage: '/images/common/hero.jpg',
+    mobileBackgroundImage: '/images/common/hero.jpg',
+
+    homeLabel: 'Home',
+    homeHref: '/',
+
+    breadcrumbs: [
+      {
+        label: 'Awards',
+        href: '/awards',
+      },
     ],
   },
   story: {
