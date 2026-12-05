@@ -135,39 +135,42 @@ export default function FaqSection() {
           {/* ===================================================
               LEFT — CHARACTER
           ==================================================== */}
-          <div
-            className="
-              relative
-              flex
-              h-[430px]
-              items-end
-              justify-center
-              sm:h-[520px]
-              lg:h-[550px]
-              lg:justify-center
-            "
-          >
-            <div
-              className="
-                relative
-                h-[430px]
-                w-[350px]
-                sm:h-[510px]
-                sm:w-[410px]
-                lg:h-[555px]
-                lg:w-[455px]
-              "
-            >
-              <Image
-  src="/images/home/faq/mascot.webp"
-  alt="Infinium Realty representative"
-  fill
-  priority
-  className="object-contain object-bottom"
-  sizes="(max-width: 640px) 350px, (max-width: 1024px) 410px, 455px"
-/>
-            </div>
-          </div>
+          {/* ===================================================
+    LEFT — CHARACTER
+==================================================== */}
+<div
+  className="
+    relative
+    min-h-[430px]
+    sm:min-h-[520px]
+    lg:min-h-[550px]
+  "
+>
+  <div
+    className="
+      absolute
+      bottom-0
+      left-1/2
+      z-10
+      h-[470px]
+      w-[390px]
+      -translate-x-1/2
+      sm:h-[560px]
+      sm:w-[450px]
+      lg:h-[650px]
+      lg:w-[530px]
+    "
+  >
+    <Image
+      src="/images/home/faq/mascot.webp"
+      alt="Infinium Realty representative"
+      fill
+      priority
+      className="object-contain object-bottom"
+      sizes="(max-width: 640px) 390px, (max-width: 1024px) 450px, 530px"
+    />
+  </div>
+</div>
 
           {/* ===================================================
               RIGHT — FAQ
