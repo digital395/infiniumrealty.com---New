@@ -1,5 +1,5 @@
-import { ChevronDown } from "lucide-react";
-import { contactContent } from "@/data/contact";
+import { ChevronDown } from 'lucide-react';
+import { contactContent } from '@/data/contact';
 
 export default function ContactFaq() {
   const { label, heading, items } = contactContent.faq;
@@ -9,13 +9,21 @@ export default function ContactFaq() {
     <section className="bg-[#f4ebe4] px-6 pb-16 md:px-10 md:pb-24">
       <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
         <div>
-          <p className="text-[10px] font-medium uppercase tracking-[0.25em] text-[#1b2150]">{label}</p>
-          <h2 className="mt-4 font-serif text-3xl leading-tight text-[#1b2150] sm:text-4xl">{heading}</h2>
+          <p className="text-[10px] font-medium tracking-[0.25em] text-[#1b2150] uppercase">
+            {label}
+          </p>
+          <h2 className="mt-4 font-serif text-3xl leading-tight text-[#1b2150] sm:text-4xl">
+            {heading}
+          </h2>
         </div>
 
         <div className="border-t border-[#1b2150]/20">
           {items.map((item, i) => (
-            <details key={item.q} open={i === 0} className="group border-b border-[#1b2150]/20 py-5">
+            <details
+              key={item.q}
+              open={i === 0}
+              className="group border-b border-[#1b2150]/20 py-5"
+            >
               <summary className="flex cursor-pointer list-none items-center justify-between gap-4 font-serif text-lg text-[#1b2150] sm:text-xl [&::-webkit-details-marker]:hidden">
                 {item.q}
                 <ChevronDown

@@ -210,6 +210,5 @@ export default function FloatingContactButtons() {
         </svg>
       </motion.a>
     </motion.div>
-
   );
 }

@@ -1,7 +1,7 @@
 // Complete blog listing content extracted from the OurProjects listing source.
 // Includes all 38 listing entries; text and source paths are preserved.
 
-import type { BlogCategory } from "./blogs/types";
+import type { BlogCategory } from './blogs/types';
 
 export type BlogListItem = {
   title: string;
@@ -15,164 +15,186 @@ export type BlogListItem = {
 
 export const blogListingContent: BlogListItem[] = [
   {
-    "title": "Property Investment in Coimbatore: What Makes a Home a Long-Term Choice?",
-    "date": "25th October 2026",
-    "author": "Infinium",
-    "image": "/images/blogs/oct/oct-1.webp",
-    "url": "/blogs/oct/property-investment-in-coimbatore-apartments-investment",
-    "description": "Explore what makes a property investment in Coimbatore a long-term choice, from location and construction quality to adaptable layouts and residential planning."
+    title: 'Property Investment in Coimbatore: What Makes a Home a Long-Term Choice?',
+    date: '25th October 2026',
+    author: 'Infinium',
+    image: '/images/blogs/oct/oct-1.webp',
+    url: '/blogs/oct/property-investment-in-coimbatore-apartments-investment',
+    description:
+      'Explore what makes a property investment in Coimbatore a long-term choice, from location and construction quality to adaptable layouts and residential planning.',
   },
   {
-    "title": "Gated Community Apartments in Coimbatore: A More Connected Way to Live",
-    "date": "20th October 2026",
-    "author": "Infinium",
-    "image": "/images/blogs/oct/oct-2.webp",
-    "url": "/blogs/oct/gated-community-apartments-coimbatore-infinium",
-    "description": "Discover how gated community apartments in Coimbatore combine security, privacy, shared facilities, and community living. Explore how Infinium Altitude brings a secure gated community experience to modern families."
+    title: 'Gated Community Apartments in Coimbatore: A More Connected Way to Live',
+    date: '20th October 2026',
+    author: 'Infinium',
+    image: '/images/blogs/oct/oct-2.webp',
+    url: '/blogs/oct/gated-community-apartments-coimbatore-infinium',
+    description:
+      'Discover how gated community apartments in Coimbatore combine security, privacy, shared facilities, and community living. Explore how Infinium Altitude brings a secure gated community experience to modern families.',
   },
   {
-    "title": "Future-Ready Homes in Coimbatore: Designing for Tomorrow",
-    "date": "15th October 2026",
-    "author": "Infinium",
-    "image": "/images/blogs/oct/oct-3.webp",
-    "url": "/blogs/oct/future-ready-homes-coimbatore-infinium",
-    "description": "Discover how Future-Ready Homes in Coimbatore combine adaptable layouts, changing work lifestyles, practical design, and community living."
+    title: 'Future-Ready Homes in Coimbatore: Designing for Tomorrow',
+    date: '15th October 2026',
+    author: 'Infinium',
+    image: '/images/blogs/oct/oct-3.webp',
+    url: '/blogs/oct/future-ready-homes-coimbatore-infinium',
+    description:
+      'Discover how Future-Ready Homes in Coimbatore combine adaptable layouts, changing work lifestyles, practical design, and community living.',
   },
   {
-    "title": "High-Rise Living in Coimbatore: A New Perspective on Urban Living",
-    "date": "10th October 2026",
-    "author": "Infinium",
-    "image": "/images/blogs/oct/oct-4.webp",
-    "url": "/blogs/oct/high-rise-living-coimbatore-luxury-apartments",
-    "description": "Discover how high-rise living in Coimbatore is transforming urban lifestyles through thoughtfully planned homes, privacy, community spaces, and luxury high-rise apartments with lifestyle amenities at Infinium Altitude."
+    title: 'High-Rise Living in Coimbatore: A New Perspective on Urban Living',
+    date: '10th October 2026',
+    author: 'Infinium',
+    image: '/images/blogs/oct/oct-4.webp',
+    url: '/blogs/oct/high-rise-living-coimbatore-luxury-apartments',
+    description:
+      'Discover how high-rise living in Coimbatore is transforming urban lifestyles through thoughtfully planned homes, privacy, community spaces, and luxury high-rise apartments with lifestyle amenities at Infinium Altitude.',
   },
   {
-    "title": "Modern Living in Coimbatore: What Today’s Homebuyers Look for in Apartments in Coimbatore",
-    "date": "5th October 2026",
-    "author": "Infinium",
-    "image": "/images/blogs/oct/oct-5.webp",
-    "url": "/blogs/oct/modern-living-apartments-coimbatore-infinium",
-    "description": "Discover what today’s homebuyers look for in apartments in Coimbatore, from connectivity and thoughtful design to recreation, security, open spaces, and lifestyle amenities."
+    title:
+      'Modern Living in Coimbatore: What Today’s Homebuyers Look for in Apartments in Coimbatore',
+    date: '5th October 2026',
+    author: 'Infinium',
+    image: '/images/blogs/oct/oct-5.webp',
+    url: '/blogs/oct/modern-living-apartments-coimbatore-infinium',
+    description:
+      'Discover what today’s homebuyers look for in apartments in Coimbatore, from connectivity and thoughtful design to recreation, security, open spaces, and lifestyle amenities.',
   },
   {
-    "title": "Multi-Functional Spaces: How to Design a Home That Accommodates Work, Wellness, and Hosting",
-    "date": "25th September 2026",
-    "author": "Infinium",
-    "image": "/images/blogs/sep/sep-1.webp",
-    "url": "/blogs/sep/multi-functional-home-flexible-design-guide",
-    "description": "Discover how a Multi-Functional Home can accommodate work, wellness, and hosting through Flexible Home Design, adaptable Multi-Purpose Rooms, and thoughtfully planned living spaces."
+    title:
+      'Multi-Functional Spaces: How to Design a Home That Accommodates Work, Wellness, and Hosting',
+    date: '25th September 2026',
+    author: 'Infinium',
+    image: '/images/blogs/sep/sep-1.webp',
+    url: '/blogs/sep/multi-functional-home-flexible-design-guide',
+    description:
+      'Discover how a Multi-Functional Home can accommodate work, wellness, and hosting through Flexible Home Design, adaptable Multi-Purpose Rooms, and thoughtfully planned living spaces.',
   },
   {
-    "title": "What Infinium’s Customers Say: Real Stories Behind the Reviews",
-    "date": "20th September 2026",
-    "author": "Infinium",
-    "image": "/images/blogs/sep/sep-2.webp",
-    "url": "/blogs/sep/what-infiniums-customers-say-real-stories",
-    "description": "Explore what homeowner reviews reveal about Infinium’s customer experience, from transparent booking and responsive post-handover support to the sense of community that makes a house feel like home."
+    title: 'What Infinium’s Customers Say: Real Stories Behind the Reviews',
+    date: '20th September 2026',
+    author: 'Infinium',
+    image: '/images/blogs/sep/sep-2.webp',
+    url: '/blogs/sep/what-infiniums-customers-say-real-stories',
+    description:
+      'Explore what homeowner reviews reveal about Infinium’s customer experience, from transparent booking and responsive post-handover support to the sense of community that makes a house feel like home.',
   },
   {
-    "title": "Ganapathy vs Saravanampatti: Comparing Coimbatore's Fastest-Growing Micro-Markets",
-    "date": "15th September 2026",
-    "author": "Infinium",
-    "image": "/images/blogs/sep/sep-3.webp",
-    "url": "/blogs/sep/ganapathy-vs-saravanampatti-coimbatore-micro-markets",
-    "description": "Compare Ganapathy and Saravanampatti in Coimbatore to understand their connectivity, price trajectories, social infrastructure, rental demand, and investment potential."
+    title: "Ganapathy vs Saravanampatti: Comparing Coimbatore's Fastest-Growing Micro-Markets",
+    date: '15th September 2026',
+    author: 'Infinium',
+    image: '/images/blogs/sep/sep-3.webp',
+    url: '/blogs/sep/ganapathy-vs-saravanampatti-coimbatore-micro-markets',
+    description:
+      'Compare Ganapathy and Saravanampatti in Coimbatore to understand their connectivity, price trajectories, social infrastructure, rental demand, and investment potential.',
   },
   {
-    "title": "Inside Infinium’s Design Philosophy: What \"Aspirational Living\" Actually Looks Like",
-    "date": "10th September 2026",
-    "author": "Infinium",
-    "image": "/images/blogs/sep/sep-4.webp",
-    "url": "/blogs/sep/inside-infiniums-design-philosophy-aspirational-living",
-    "description": "Discover what Aspirational Living actually means through thoughtful Home Design, flexible layouts, natural light, lasting materials, and well-planned Community Living with Infinium."
+    title: 'Inside Infinium’s Design Philosophy: What "Aspirational Living" Actually Looks Like',
+    date: '10th September 2026',
+    author: 'Infinium',
+    image: '/images/blogs/sep/sep-4.webp',
+    url: '/blogs/sep/inside-infiniums-design-philosophy-aspirational-living',
+    description:
+      'Discover what Aspirational Living actually means through thoughtful Home Design, flexible layouts, natural light, lasting materials, and well-planned Community Living with Infinium.',
   },
   {
-    "title": "The Ultimate 2026 Smart Home & Energy Efficiency Blueprint",
-    "date": "5th September 2026",
-    "author": "Infinium",
-    "image": "/images/blogs/sep/sep-5.webp",
-    "url": "/blogs/sep/smart-home-energy-efficient-blueprint",
-    "description": "Discover essential Smart Home and Home Automation upgrades for 2026. Explore solar-ready wiring, energy-efficient systems, smart locks, and connected security designed to reduce long-term costs and improve everyday living."
+    title: 'The Ultimate 2026 Smart Home & Energy Efficiency Blueprint',
+    date: '5th September 2026',
+    author: 'Infinium',
+    image: '/images/blogs/sep/sep-5.webp',
+    url: '/blogs/sep/smart-home-energy-efficient-blueprint',
+    description:
+      'Discover essential Smart Home and Home Automation upgrades for 2026. Explore solar-ready wiring, energy-efficient systems, smart locks, and connected security designed to reduce long-term costs and improve everyday living.',
   },
   {
-    "title": "What Amenities Actually Add Value to Your Property",
-    "date": "25th August 2026",
-    "author": "Infinium",
-    "image": "/images/blogs/aug/aug-1.webp",
-    "url": "/blogs/aug/what-amenities-actually-add-value-to-your-property",
-    "description": "Not all amenities are equal. Here's which ones genuinely add value to your property, and which ones are just there to look good in the brochure."
+    title: 'What Amenities Actually Add Value to Your Property',
+    date: '25th August 2026',
+    author: 'Infinium',
+    image: '/images/blogs/aug/aug-1.webp',
+    url: '/blogs/aug/what-amenities-actually-add-value-to-your-property',
+    description:
+      "Not all amenities are equal. Here's which ones genuinely add value to your property, and which ones are just there to look good in the brochure.",
   },
   {
-    "title": "Design Trends Buyers Are Asking For in 2026",
-    "date": "20th August 2026",
-    "author": "Infinium",
-    "image": "/images/blogs/aug/aug-2.webp",
-    "url": "/blogs/aug/design-trends-buyers-are-asking-for-in-2026",
-    "description": "What are homebuyers actually asking for in 2026? A look at the design trends showing up in real conversations, not just design blogs."
+    title: 'Design Trends Buyers Are Asking For in 2026',
+    date: '20th August 2026',
+    author: 'Infinium',
+    image: '/images/blogs/aug/aug-2.webp',
+    url: '/blogs/aug/design-trends-buyers-are-asking-for-in-2026',
+    description:
+      'What are homebuyers actually asking for in 2026? A look at the design trends showing up in real conversations, not just design blogs.',
   },
   {
-    "title": "Location Matters More Than Size When Choosing a Property",
-    "date": "15th August 2026",
-    "author": "Infinium",
-    "image": "/images/blogs/aug/aug-3.webp",
-    "url": "/blogs/aug/location-matters-more-than-size-when-choosing-a-property",
-    "description": "Bigger isn't always better. Here's why location beats square footage almost every time, and what to actually look for before you buy."
+    title: 'Location Matters More Than Size When Choosing a Property',
+    date: '15th August 2026',
+    author: 'Infinium',
+    image: '/images/blogs/aug/aug-3.webp',
+    url: '/blogs/aug/location-matters-more-than-size-when-choosing-a-property',
+    description:
+      "Bigger isn't always better. Here's why location beats square footage almost every time, and what to actually look for before you buy.",
   },
   {
-    "title": "Apartment vs Villa: Which Suits Your Lifestyle Better?",
-    "date": "10th August 2026",
-    "author": "Infinium",
-    "image": "/images/blogs/aug/aug-4.webp",
-    "url": "/blogs/aug/apartment-vs-villa-which-suits-your-lifestyle-better",
-    "description": "Apartment or villa — which one actually fits how you live? A practical, no-fluff comparison to help you decide, from the team at Infinium Developers."
+    title: 'Apartment vs Villa: Which Suits Your Lifestyle Better?',
+    date: '10th August 2026',
+    author: 'Infinium',
+    image: '/images/blogs/aug/aug-4.webp',
+    url: '/blogs/aug/apartment-vs-villa-which-suits-your-lifestyle-better',
+    description:
+      'Apartment or villa — which one actually fits how you live? A practical, no-fluff comparison to help you decide, from the team at Infinium Developers.',
   },
   {
-    "title": "Vastu Tips for a Positive and Functional Home",
-    "date": "5th August 2026",
-    "author": "Infinium",
-    "image": "/images/blogs/aug/aug-5.webp",
-    "url": "/blogs/aug/vastu-tips-for-a-positive-and-functional-home",
-    "description": "Looking for the perfect Vastu-compliant home? Discover practical Vastu tips for positive energy, better health, and financial growth in your new home. Infinium Developers explains what really matters."
+    title: 'Vastu Tips for a Positive and Functional Home',
+    date: '5th August 2026',
+    author: 'Infinium',
+    image: '/images/blogs/aug/aug-5.webp',
+    url: '/blogs/aug/vastu-tips-for-a-positive-and-functional-home',
+    description:
+      'Looking for the perfect Vastu-compliant home? Discover practical Vastu tips for positive energy, better health, and financial growth in your new home. Infinium Developers explains what really matters.',
   },
   {
-    "title": "Real Estate Investment in Coimbatore",
-    "date": "25th July 2026",
-    "author": "Infinium",
-    "image": "/images/blogs/july/jul-3.webp",
-    "url": "/blogs/july/real-estate-investment-in-coimbatore-guide",
-    "description": "Timing dictates success in property markets, and capturing emerging growth corridors is the gold standard for building long-term wealth. For smart buyers looking at Kovai's expanding economy, securing property during initial launch phases ensures maximum capital appreciation."
+    title: 'Real Estate Investment in Coimbatore',
+    date: '25th July 2026',
+    author: 'Infinium',
+    image: '/images/blogs/july/jul-3.webp',
+    url: '/blogs/july/real-estate-investment-in-coimbatore-guide',
+    description:
+      "Timing dictates success in property markets, and capturing emerging growth corridors is the gold standard for building long-term wealth. For smart buyers looking at Kovai's expanding economy, securing property during initial launch phases ensures maximum capital appreciation.",
   },
   {
-    "title": "Natural Ventilation in Modern Homes",
-    "date": "20th July 2026",
-    "author": "Infinium",
-    "image": "/images/blogs/july/jul-2.webp",
-    "url": "/blogs/july/natural-ventilation-in-modern-homes-guide",
-    "description": "Coimbatore is celebrated for its pleasant year-round climate, influenced heavily by the surrounding Western Ghats. Infinium Realty champions this advantage by integrating natural ventilation in modern homes across its premier residential portfolio."
+    title: 'Natural Ventilation in Modern Homes',
+    date: '20th July 2026',
+    author: 'Infinium',
+    image: '/images/blogs/july/jul-2.webp',
+    url: '/blogs/july/natural-ventilation-in-modern-homes-guide',
+    description:
+      'Coimbatore is celebrated for its pleasant year-round climate, influenced heavily by the surrounding Western Ghats. Infinium Realty champions this advantage by integrating natural ventilation in modern homes across its premier residential portfolio.',
   },
   {
-    "title": "Buying a Home in Coimbatore",
-    "date": "15th July 2026",
-    "author": "Infinium",
-    "image": "/images/blogs/july/jul-4.webp",
-    "url": "/blogs/july/buying-a-home-in-coimbatore-guide",
-    "description": "The Kovai real estate market is expanding rapidly, presenting buyers with an overwhelming array of residential choices. Navigating this landscape requires careful due diligence and research before investing your capital with a builder."
+    title: 'Buying a Home in Coimbatore',
+    date: '15th July 2026',
+    author: 'Infinium',
+    image: '/images/blogs/july/jul-4.webp',
+    url: '/blogs/july/buying-a-home-in-coimbatore-guide',
+    description:
+      'The Kovai real estate market is expanding rapidly, presenting buyers with an overwhelming array of residential choices. Navigating this landscape requires careful due diligence and research before investing your capital with a builder.',
   },
   {
-    "title": "Luxury Apartments in Coimbatore",
-    "date": "10th July 2026",
-    "author": "Infinium",
-    "image": "/images/blogs/july/jul-1.webp",
-    "url": "/blogs/july/luxury-apartments-in-coimbatore-guide",
-    "description": "Modern homebuyers look beyond basic four-wall structures in search of vibrant communities and smart investments. At Infinium Realty, we anticipate these desires by developing projects like Infinium Altitude and Infinium Sky 9."
+    title: 'Luxury Apartments in Coimbatore',
+    date: '10th July 2026',
+    author: 'Infinium',
+    image: '/images/blogs/july/jul-1.webp',
+    url: '/blogs/july/luxury-apartments-in-coimbatore-guide',
+    description:
+      'Modern homebuyers look beyond basic four-wall structures in search of vibrant communities and smart investments. At Infinium Realty, we anticipate these desires by developing projects like Infinium Altitude and Infinium Sky 9.',
   },
   {
-    "title": "Premium Homes in Coimbatore",
-    "date": "5th July 2026",
-    "author": "Infinium",
-    "image": "/images/blogs/july/jul-5.webp",
-    "url": "/blogs/july/premium-homes-in-coimbatore-guide",
-    "description": "The real estate market in Kovai is evolving rapidly as homebuyers prioritize long-term asset value and upscale living. Modern families look beyond mere square footage, demanding excellent construction, prime locations, and top-tier amenities. Infinium Realty perfectly answers this call, establishing a strong reputation among the best builders in Coimbatore."
+    title: 'Premium Homes in Coimbatore',
+    date: '5th July 2026',
+    author: 'Infinium',
+    image: '/images/blogs/july/jul-5.webp',
+    url: '/blogs/july/premium-homes-in-coimbatore-guide',
+    description:
+      'The real estate market in Kovai is evolving rapidly as homebuyers prioritize long-term asset value and upscale living. Modern families look beyond mere square footage, demanding excellent construction, prime locations, and top-tier amenities. Infinium Realty perfectly answers this call, establishing a strong reputation among the best builders in Coimbatore.',
   },
   // {
   //   "title": "How to Evaluate a Builder Before Buying a Home",

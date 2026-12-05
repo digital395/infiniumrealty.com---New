@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import { useMemo, useState } from "react";
-import BlogCard from "./BlogCard";
-import BlogFilters from "./BlogFilters";
-import type { BlogCardData, BlogCategory, BlogCategoryOption } from "@/data/blogs/types";
+import { useMemo, useState } from 'react';
+import BlogCard from './BlogCard';
+import BlogFilters from './BlogFilters';
+import type { BlogCardData, BlogCategory, BlogCategoryOption } from '@/data/blogs/types';
 
 type Props = {
   label: string;
@@ -22,16 +22,16 @@ type Props = {
 };
 
 export default function BlogsSection({ label, heading, cards, categories, copy }: Props) {
-  const [query, setQuery] = useState("");
-  const [category, setCategory] = useState<"all" | BlogCategory>("all");
+  const [query, setQuery] = useState('');
+  const [category, setCategory] = useState<'all' | BlogCategory>('all');
   const [visible, setVisible] = useState(copy.pageSize);
 
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     return cards.filter(
       (c) =>
-        (category === "all" || c.category === category) &&
-        (!q || c.title.toLowerCase().includes(q))
+        (category === 'all' || c.category === category) &&
+        (!q || c.title.toLowerCase().includes(q)),
     );
   }, [cards, query, category]);
 
@@ -48,22 +48,22 @@ export default function BlogsSection({ label, heading, cards, categories, copy }
     setQuery(value);
     setVisible(copy.pageSize);
   };
-  const changeCategory = (value: "all" | BlogCategory) => {
+  const changeCategory = (value: 'all' | BlogCategory) => {
     setCategory(value);
     setVisible(copy.pageSize);
   };
   const clearFilters = () => {
-    setQuery("");
-    setCategory("all");
+    setQuery('');
+    setCategory('all');
     setVisible(copy.pageSize);
   };
 
   const shown = results.slice(0, visible);
 
   return (
-    <section className="bg-[#f4ebe4] px-4 pb-14 pt-12 md:pb-20 md:pt-20">
+    <section className="bg-[#f4ebe4] px-4 pt-12 pb-14 md:pt-20 md:pb-20">
       <div className="mx-auto max-w-7xl">
-        <p className="mb-2 flex items-center gap-3 text-[11px] uppercase tracking-widest text-[#1b2150]">
+        <p className="mb-2 flex items-center gap-3 text-[11px] tracking-widest text-[#1b2150] uppercase">
           <span className="h-px w-5 bg-[#1b2150]" /> {label}
         </p>
         <h2 className="font-serif text-3xl leading-tight text-[#1b2150] sm:text-4xl lg:text-5xl">
@@ -93,7 +93,7 @@ export default function BlogsSection({ label, heading, cards, categories, copy }
         {shown.length ? (
           <div className="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {shown.map((post) => (
-              <BlogCard key={post.slug} post={post}/>
+              <BlogCard key={post.slug} post={post} />
             ))}
           </div>
         ) : (

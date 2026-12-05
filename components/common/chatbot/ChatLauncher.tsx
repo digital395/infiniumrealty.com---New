@@ -26,7 +26,7 @@ export function ChatLauncher({
   const pulsing = !open && isLarge && !reduceMotion;
 
   return (
-    <div className="pointer-events-auto flex w-full items-end justify-end gap-2 font-secondary sm:w-auto sm:gap-3">
+    <div className="font-secondary pointer-events-auto flex w-full items-end justify-end gap-2 sm:w-auto sm:gap-3">
       {/* Teaser bubble */}
       <AnimatePresence>
         {showTeaser && !open && (
@@ -57,16 +57,12 @@ export function ChatLauncher({
                       ease: 'easeInOut',
                     }
               }
-              className="flex items-center gap-2 whitespace-nowrap rounded-2xl border border-border bg-background px-4 py-2.5 text-[13px] font-medium text-brand-navy shadow-xl shadow-brand-navy/20"
+              className="border-border bg-background text-brand-navy shadow-brand-navy/20 flex items-center gap-2 rounded-2xl border px-4 py-2.5 text-[13px] font-medium whitespace-nowrap shadow-xl"
             >
               <motion.span
                 aria-hidden
                 className="inline-block origin-bottom-right"
-                animate={
-                  reduceMotion
-                    ? undefined
-                    : { rotate: [0, 18, -8, 18, 0] }
-                }
+                animate={reduceMotion ? undefined : { rotate: [0, 18, -8, 18, 0] }}
                 transition={{
                   duration: 1.6,
                   repeat: Infinity,
@@ -81,14 +77,14 @@ export function ChatLauncher({
 
             <span
               aria-hidden
-              className="absolute -right-1 top-1/2 size-2.5 -translate-y-1/2 rotate-45 border-r border-t border-border bg-background"
+              className="border-border bg-background absolute top-1/2 -right-1 size-2.5 -translate-y-1/2 rotate-45 border-t border-r"
             />
 
             <button
               type="button"
               onClick={onDismissTeaser}
               aria-label="Dismiss"
-              className="absolute -left-2 -top-2 grid size-6 place-items-center rounded-full bg-brand-navy text-[12px] leading-none text-background shadow transition hover:bg-brand-gold active:scale-90"
+              className="bg-brand-navy text-background hover:bg-brand-gold absolute -top-2 -left-2 grid size-6 place-items-center rounded-full text-[12px] leading-none shadow transition active:scale-90"
             >
               ×
             </button>
@@ -130,20 +126,7 @@ export function ChatLauncher({
         whileHover={{ scale: 1.06 }}
         whileTap={{ scale: 0.94 }}
         style={{ transformOrigin: 'bottom center' }}
-        className="
-          relative
-          order-2
-          m-0
-          shrink-0
-          self-end
-          border-0
-          bg-transparent
-          p-0
-          leading-none
-          focus-visible:outline-2
-          focus-visible:outline-offset-2
-          focus-visible:outline-brand-gold
-        "
+        className="focus-visible:outline-brand-gold relative order-2 m-0 shrink-0 self-end border-0 bg-transparent p-0 leading-none focus-visible:outline-2 focus-visible:outline-offset-2"
       >
         {/* Pulse rings */}
         {pulsing &&
@@ -151,7 +134,7 @@ export function ChatLauncher({
             <motion.span
               key={i}
               aria-hidden
-              className="absolute inset-x-0 bottom-0 -z-10 mx-auto size-24 rounded-full bg-brand-gold/25"
+              className="bg-brand-gold/25 absolute inset-x-0 bottom-0 -z-10 mx-auto size-24 rounded-full"
               animate={{
                 scale: [0.8, 1.7],
                 opacity: [0.6, 0],
@@ -196,10 +179,8 @@ export function ChatLauncher({
         {/* Online dot */}
         <span
           aria-hidden
-          className={`absolute rounded-full border-2 border-background bg-green-500 shadow transition-all duration-500 ${
-            isLarge
-              ? 'right-3 top-5 size-4'
-              : 'right-1.5 top-1.5 size-3.5'
+          className={`border-background absolute rounded-full border-2 bg-green-500 shadow transition-all duration-500 ${
+            isLarge ? 'top-5 right-3 size-4' : 'top-1.5 right-1.5 size-3.5'
           }`}
         />
       </motion.button>

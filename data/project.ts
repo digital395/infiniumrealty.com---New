@@ -69,7 +69,7 @@ export type Project = {
     }[];
   };
 
- neighbourhood?: {
+  neighbourhood?: {
     eyebrow?: string;
     title?: string;
     description?: string;
@@ -183,14 +183,13 @@ export const projects: Project[] = [
       ],
     },
 
-   neighbourhood: {
+    neighbourhood: {
       eyebrow: 'THE NEIGHBOURHOOD',
       title: 'Off Avinashi Road,\nopposite Reeds World School',
       description:
         'Convenient access to Coimbatore International Airport, the Kalapatti IT corridor, reputed schools, colleges, malls and multi-speciality hospitals.',
       locationLabel: 'COIMBATORE, TAMIL NADU',
-      locationHref:
-        'https://www.google.com/maps/search/?api=1&query=Infinium+Harmony+Coimbatore',
+      locationHref: 'https://www.google.com/maps/search/?api=1&query=Infinium+Harmony+Coimbatore',
       // Source: infiniumrealty.com/images/projects/harmony/map.webp
       mapImage: '/images/project/harmony/location/map.webp',
       mapImageAlt: 'Location map of Infinium Harmony, off Avinashi Road, Coimbatore',
@@ -297,9 +296,7 @@ export const projects: Project[] = [
       mapImageAlt: 'Infinium Altitude location, Ganapathy, Sathy Road, Coimbatore',
       mapEmbedUrl:
         'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3767.9656141240225!2d76.9914787!3d11.0514481!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba85947553add09%3A0x5b746d547b34e069!2sInfinium%20Altitude!5e1!3m2!1sen!2sin!4v1770877882446!5m2!1sen!2sin',
-      quickFacts: [
-        { value: '5 km', label: 'DRIVE TO SCHOOLS, COLLEGES & HOSPITALS' },
-      ],
+      quickFacts: [{ value: '5 km', label: 'DRIVE TO SCHOOLS, COLLEGES & HOSPITALS' }],
       advantages: [
         {
           title: 'Schools · 5 km drive',
@@ -373,7 +370,7 @@ export const projects: Project[] = [
       ],
     },
 
-   neighbourhood: {
+    neighbourhood: {
       eyebrow: 'THE NEIGHBOURHOOD',
       title: 'Saravanampatti,\nnear CHIL IT Park',
       description:
@@ -465,9 +462,7 @@ export const projects: Project[] = [
       title: 'Sixteen villas.\nSixteen families.',
       image: '/images/projects/infinium-central-16-homes.webp',
       imageAlt: 'Infinium Central 16 villas',
-      homes: [
-        { type: '4 BHK · Villa · 7.4 to 9.4 cents', area: '3,600 to 4,300 sq.ft.' },
-      ],
+      homes: [{ type: '4 BHK · Villa · 7.4 to 9.4 cents', area: '3,600 to 4,300 sq.ft.' }],
       brochureLabel: 'DOWNLOAD PROJECT BROCHURE ↗',
       brochureHref: 'https://infiniumrealty.com/Central_16_Brochure.pdf',
     },
@@ -603,7 +598,7 @@ export const projects: Project[] = [
       ],
     },
 
-     neighbourhood: {
+    neighbourhood: {
       eyebrow: 'THE NEIGHBOURHOOD',
       title: 'Peelamedu, two minutes\nfrom Tidel Park',
       description:
@@ -715,14 +710,13 @@ export const projects: Project[] = [
       ],
     },
 
-      neighbourhood: {
+    neighbourhood: {
       eyebrow: 'THE NEIGHBOURHOOD',
       title: 'Goldwins, two minutes\noff Avinashi Road',
       description:
         'Within five minutes of KMCH and Broadway Cinemas, ten minutes from the airport and Tidel Park, with quick access to the Salem-Kochi Highway.',
       locationLabel: 'COIMBATORE, TAMIL NADU',
-      locationHref:
-        'https://www.google.com/maps/search/?api=1&query=Infinium+Sky+9+Coimbatore',
+      locationHref: 'https://www.google.com/maps/search/?api=1&query=Infinium+Sky+9+Coimbatore',
       // Source: infiniumrealty.com/images/projects/sky-9/location-map.jpg
       mapImage: '/images/project/sky9/location/location-map.jpg',
       mapImageAlt: 'Location map of Infinium Sky 9, Goldwins, Coimbatore',
@@ -774,75 +768,75 @@ export const projects: Project[] = [
 ];
 
 export const contact: ContactData = {
-    eyebrow: 'GET IN TOUCH',
+  eyebrow: 'GET IN TOUCH',
 
-    heading: {
-      lineOne: "Let's Begin a Conversation.",
+  heading: {
+    lineOne: "Let's Begin a Conversation.",
+  },
+
+  description:
+    "Every great living experience begins with a conversation. Whether you're exploring a home, discovering our projects or seeking more information, our team is here to help you find the right possibilities.",
+
+  details: [
+    {
+      id: 1,
+      icon: 'location',
+      title: 'Location',
+      subtitle: 'INFINIUM Corporate Office',
+      lines: ['No. 1733/1, 2nd Floor, Trichy Rd,Olympus, Ramanathapuram,Coimbatore - 641 045'],
     },
+    {
+      id: 2,
+      icon: 'email',
+      title: 'Email',
+      value: 'sales@infiniumrealty.com',
+      href: 'mailto:sales@infiniumrealty.com',
+    },
+  ],
 
-    description:
-      "Every great living experience begins with a conversation. Whether you're exploring a home, discovering our projects or seeking more information, our team is here to help you find the right possibilities.",
+  form: {
+    eyebrow: 'Start a Conversation',
 
-    details: [
+    fields: [
       {
-        id: 1,
-        icon: 'location',
-        title: 'Location',
-        subtitle: 'INFINIUM Corporate Office',
-        lines: ['No. 1733/1, 2nd Floor, Trichy Rd,Olympus, Ramanathapuram,Coimbatore - 641 045'],
+        id: 'name',
+        label: 'Name',
+        placeholder: 'Your Name*',
+        type: 'text',
+        required: true,
       },
       {
-        id: 2,
-        icon: 'email',
-        title: 'Email',
-        value: 'sales@infiniumrealty.com',
-        href: 'mailto:sales@infiniumrealty.com',
+        id: 'email',
+        label: 'Email',
+        placeholder: 'Email Address*',
+        type: 'email',
+        required: true,
+      },
+      {
+        id: 'phone',
+        label: 'Phone',
+        placeholder: 'Phone Number*',
+        type: 'tel',
+        required: true,
+      },
+      {
+        id: 'subject',
+        label: 'Subject',
+        placeholder: 'Subject (Optional)',
+        type: 'text',
+        required: false,
+      },
+      {
+        id: 'message',
+        label: 'Message',
+        placeholder: "Tell Us What You're Looking For",
+        type: 'textarea',
+        required: false,
       },
     ],
 
-    form: {
-      eyebrow: 'Start a Conversation',
-
-      fields: [
-        {
-          id: 'name',
-          label: 'Name',
-          placeholder: 'Your Name*',
-          type: 'text',
-          required: true,
-        },
-        {
-          id: 'email',
-          label: 'Email',
-          placeholder: 'Email Address*',
-          type: 'email',
-          required: true,
-        },
-        {
-          id: 'phone',
-          label: 'Phone',
-          placeholder: 'Phone Number*',
-          type: 'tel',
-          required: true,
-        },
-        {
-          id: 'subject',
-          label: 'Subject',
-          placeholder: 'Subject (Optional)',
-          type: 'text',
-          required: false,
-        },
-        {
-          id: 'message',
-          label: 'Message',
-          placeholder: "Tell Us What You're Looking For",
-          type: 'textarea',
-          required: false,
-        },
-      ],
-
-      button: 'Send Enquiry',
-    },
+    button: 'Send Enquiry',
+  },
 };
 
 export function getProjectBySlug(slug: string) {

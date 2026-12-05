@@ -140,9 +140,7 @@ export default function ChatbotWidget({
         });
 
         if (!response.ok) {
-          throw new Error(
-            `Chat request failed with status ${response.status}`,
-          );
+          throw new Error(`Chat request failed with status ${response.status}`);
         }
 
         const data: ApiResponse = await response.json();
@@ -177,22 +175,7 @@ export default function ChatbotWidget({
   return (
     <div
       ref={widgetRef}
-      className="
-        pointer-events-none
-        fixed
-        right-0
-        bottom-0
-        z-[9999]
-        flex
-        w-full
-        flex-col
-        items-end
-        px-2
-        pb-[max(0.5rem,env(safe-area-inset-bottom))]
-        sm:w-auto
-        sm:px-3
-        sm:pb-3
-      "
+      className="pointer-events-none fixed right-0 bottom-0 z-[9999] flex w-full flex-col items-end px-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] sm:w-auto sm:px-3 sm:pb-3"
     >
       {/* Chat window */}
       <AnimatePresence>
@@ -220,26 +203,7 @@ export default function ChatbotWidget({
               duration: 0.3,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="
-              pointer-events-auto
-              mb-2
-              mr-0
-              flex
-              w-full
-              flex-col
-              overflow-hidden
-              rounded-2xl
-              bg-white
-              shadow-2xl
-              ring-1
-              ring-black/5
-
-              h-[min(620px,calc(100svh-5.5rem))]
-
-              sm:mr-0
-              sm:h-[min(560px,calc(100svh-7rem))]
-              sm:w-[min(380px,calc(100vw-1.5rem))]
-            "
+            className="pointer-events-auto mr-0 mb-2 flex h-[min(620px,calc(100svh-5.5rem))] w-full flex-col overflow-hidden rounded-2xl bg-white shadow-2xl ring-1 ring-black/5 sm:mr-0 sm:h-[min(560px,calc(100svh-7rem))] sm:w-[min(380px,calc(100vw-1.5rem))]"
           >
             {/* Header */}
             <div className="relative shrink-0 overflow-hidden bg-[#182238] px-3.5 py-3.5 sm:px-4 sm:py-4">
@@ -255,9 +219,7 @@ export default function ChatbotWidget({
                 </div>
 
                 <div className="min-w-0 leading-tight text-white">
-                  <p className="truncate text-sm font-semibold">
-                    {title}
-                  </p>
+                  <p className="truncate text-sm font-semibold">{title}</p>
 
                   <p className="mt-1 flex items-center gap-1.5 text-[11px] text-white/75">
                     <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-400" />
@@ -270,25 +232,7 @@ export default function ChatbotWidget({
                 type="button"
                 onClick={() => setOpen(false)}
                 aria-label="Close chat"
-                className="
-                  absolute
-                  top-2.5
-                  right-2.5
-                  grid
-                  h-9
-                  w-9
-                  place-items-center
-                  rounded-full
-                  bg-white/10
-                  text-white
-                  backdrop-blur
-                  transition
-                  hover:bg-white/20
-                  focus-visible:outline-2
-                  focus-visible:outline-offset-2
-                  focus-visible:outline-white
-                  active:scale-95
-                "
+                className="absolute top-2.5 right-2.5 grid h-9 w-9 place-items-center rounded-full bg-white/10 text-white backdrop-blur transition hover:bg-white/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white active:scale-95"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -305,45 +249,20 @@ export default function ChatbotWidget({
 
             {/* Messages */}
             <div
-              className="
-                flex-1
-                min-h-0
-                space-y-3
-                overflow-y-auto
-                overscroll-contain
-                bg-[#f5f8fc]
-                px-3
-                py-3.5
-                sm:px-4
-                sm:py-4
-              "
+              className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain bg-[#f5f8fc] px-3 py-3.5 sm:px-4 sm:py-4"
               aria-live="polite"
             >
               {messages.map((message) => (
                 <div
                   key={message.id}
-                  className={`flex ${
-                    message.role === 'user'
-                      ? 'justify-end'
-                      : 'justify-start'
-                  }`}
+                  className={`flex ${message.role === 'user' ? 'justify-end' : 'justify-start'}`}
                 >
                   <p
-                    className={`
-                      max-w-[88%]
-                      rounded-2xl
-                      px-3.5
-                      py-2.5
-                      text-[13px]
-                      leading-relaxed
-                      whitespace-pre-wrap
-                      sm:max-w-[82%]
-                      ${
-                        message.role === 'user'
-                          ? 'rounded-br-sm bg-[#182238] text-white'
-                          : 'rounded-bl-sm bg-white text-[#182238] shadow-sm'
-                      }
-                    `}
+                    className={`max-w-[88%] rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed whitespace-pre-wrap sm:max-w-[82%] ${
+                      message.role === 'user'
+                        ? 'rounded-br-sm bg-[#182238] text-white'
+                        : 'rounded-bl-sm bg-white text-[#182238] shadow-sm'
+                    } `}
                   >
                     {message.text}
                   </p>
@@ -372,18 +291,7 @@ export default function ChatbotWidget({
             {/* Input */}
             <form
               onSubmit={submit}
-              className="
-                flex
-                shrink-0
-                items-center
-                gap-2
-                border-t
-                border-black/5
-                bg-white
-                p-2.5
-                pb-[max(0.625rem,env(safe-area-inset-bottom))]
-                sm:p-3
-              "
+              className="flex shrink-0 items-center gap-2 border-t border-black/5 bg-white p-2.5 pb-[max(0.625rem,env(safe-area-inset-bottom))] sm:p-3"
             >
               <input
                 value={input}
@@ -393,45 +301,14 @@ export default function ChatbotWidget({
                 disabled={typing}
                 enterKeyHint="send"
                 autoComplete="off"
-                className="
-                  h-11
-                  min-w-0
-                  flex-1
-                  rounded-full
-                  bg-[#f5f8fc]
-                  px-4
-                  text-[14px]
-                  text-[#182238]
-                  outline-none
-                  placeholder:text-[#182238]/45
-                  focus:ring-2
-                  focus:ring-[#182238]/20
-                  disabled:opacity-60
-                  sm:h-10
-                  sm:text-[13px]
-                "
+                className="h-11 min-w-0 flex-1 rounded-full bg-[#f5f8fc] px-4 text-[14px] text-[#182238] outline-none placeholder:text-[#182238]/45 focus:ring-2 focus:ring-[#182238]/20 disabled:opacity-60 sm:h-10 sm:text-[13px]"
               />
 
               <button
                 type="submit"
                 disabled={!input.trim() || typing}
                 aria-label="Send message"
-                className="
-                  grid
-                  h-11
-                  w-11
-                  shrink-0
-                  place-items-center
-                  rounded-full
-                  bg-[#182238]
-                  text-white
-                  transition
-                  hover:bg-[#22304d]
-                  active:scale-95
-                  disabled:opacity-40
-                  sm:h-10
-                  sm:w-10
-                "
+                className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#182238] text-white transition hover:bg-[#22304d] active:scale-95 disabled:opacity-40 sm:h-10 sm:w-10"
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -449,205 +326,109 @@ export default function ChatbotWidget({
           </motion.div>
         )}
       </AnimatePresence>
-{/* Launcher */}
-<div
-  className="
-    pointer-events-auto
-    flex
-    w-full
-    items-end
-    justify-end
-    gap-2
-    sm:w-auto
-    sm:gap-3
-  "
->
-  {/* Teaser LEFT of mascot */}
-  <AnimatePresence>
-    {showTeaser && !open && (
-      <motion.div
-        initial={{
-          opacity: 0,
-          x: -12,
-          scale: 0.9,
-        }}
-        animate={{
-          opacity: 1,
-          x: 0,
-          scale: 1,
-        }}
-        exit={{
-          opacity: 0,
-          x: -12,
-          scale: 0.9,
-        }}
-        transition={{
-          duration: 0.35,
-          ease: [0.22, 1, 0.36, 1],
-        }}
-        className="
-          relative
-          order-1
-          mb-6
-          max-w-[calc(100vw-110px)]
-          sm:mb-10
-          sm:max-w-none
-        "
-      >
-        <button
+      {/* Launcher */}
+      <div className="pointer-events-auto flex w-full items-end justify-end gap-2 sm:w-auto sm:gap-3">
+        {/* Teaser LEFT of mascot */}
+        <AnimatePresence>
+          {showTeaser && !open && (
+            <motion.div
+              initial={{
+                opacity: 0,
+                x: -12,
+                scale: 0.9,
+              }}
+              animate={{
+                opacity: 1,
+                x: 0,
+                scale: 1,
+              }}
+              exit={{
+                opacity: 0,
+                x: -12,
+                scale: 0.9,
+              }}
+              transition={{
+                duration: 0.35,
+                ease: [0.22, 1, 0.36, 1],
+              }}
+              className="relative order-1 mb-6 max-w-[calc(100vw-110px)] sm:mb-10 sm:max-w-none"
+            >
+              <button
+                type="button"
+                onClick={handleOpen}
+                className="rounded-full bg-white px-3.5 py-2 text-[12px] font-medium whitespace-nowrap text-[#182238] shadow-lg ring-1 ring-black/5 transition hover:-translate-y-0.5 active:scale-95 sm:px-4 sm:py-2 sm:text-[13px]"
+              >
+                {teaser}
+              </button>
+
+              {/* Arrow pointing RIGHT toward mascot */}
+              <span
+                aria-hidden
+                className="absolute top-1/2 right-[-4px] h-2.5 w-2.5 -translate-y-1/2 rotate-45 bg-white"
+              />
+
+              {/* Dismiss */}
+              <button
+                type="button"
+                onClick={() => {
+                  setShowTeaser(false);
+                  setIsLarge(false);
+                }}
+                aria-label="Dismiss"
+                className="absolute -top-2 -right-1 grid h-6 w-6 place-items-center rounded-full bg-[#182238] text-[11px] text-white shadow active:scale-90"
+              >
+                ×
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
+
+        {/* Mascot RIGHT */}
+        <motion.button
           type="button"
           onClick={handleOpen}
-          className="
-            rounded-full
-            bg-white
-            px-3.5
-            py-2
-            text-[12px]
-            font-medium
-            whitespace-nowrap
-            text-[#182238]
-            shadow-lg
-            ring-1
-            ring-black/5
-            transition
-            hover:-translate-y-0.5
-            active:scale-95
-            sm:px-4
-            sm:py-2
-            sm:text-[13px]
-          "
-        >
-          {teaser}
-        </button>
-
-        {/* Arrow pointing RIGHT toward mascot */}
-        <span
-          aria-hidden
-          className="
-            absolute
-            top-1/2
-            right-[-4px]
-            h-2.5
-            w-2.5
-            -translate-y-1/2
-            rotate-45
-            bg-white
-          "
-        />
-
-        {/* Dismiss */}
-        <button
-          type="button"
-          onClick={() => {
-            setShowTeaser(false);
-            setIsLarge(false);
+          aria-label={open ? 'Close chat' : 'Open chat'}
+          aria-expanded={open}
+          animate={{
+            width: isLarge ? 150 : 100,
+            height: isLarge ? 170 : 100,
           }}
-          aria-label="Dismiss"
-          className="
-            absolute
-            -top-2
-            -right-1
-            grid
-            h-6
-            w-6
-            place-items-center
-            rounded-full
-            bg-[#182238]
-            text-[11px]
-            text-white
-            shadow
-            active:scale-90
-          "
+          transition={{
+            duration: 0.8,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+          whileHover={{
+            scale: 1.05,
+          }}
+          whileTap={{
+            scale: 0.95,
+          }}
+          className="relative order-2 m-0 shrink-0 border-0 bg-transparent p-0 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#182238]"
         >
-          ×
-        </button>
-      </motion.div>
-    )}
-  </AnimatePresence>
+          {!open && isLarge && (
+            <span
+              aria-hidden
+              className="absolute bottom-2 left-1/2 -z-10 h-24 w-24 -translate-x-1/2 animate-ping rounded-full bg-[#182238]/15 [animation-duration:2.4s]"
+            />
+          )}
 
-  {/* Mascot RIGHT */}
-  <motion.button
-    type="button"
-    onClick={handleOpen}
-    aria-label={open ? 'Close chat' : 'Open chat'}
-    aria-expanded={open}
-    animate={{
-      width: isLarge ? 150 : 100,
-      height: isLarge ? 170 : 100,
-    }}
-    transition={{
-      duration: 0.8,
-      ease: [0.22, 1, 0.36, 1],
-    }}
-    whileHover={{
-      scale: 1.05,
-    }}
-    whileTap={{
-      scale: 0.95,
-    }}
-    className="
-      relative
-      order-2
-      m-0
-      shrink-0
-      border-0
-      bg-transparent
-      p-0
-      focus-visible:outline-2
-      focus-visible:outline-offset-2
-      focus-visible:outline-[#182238]
-    "
-  >
-    {!open && isLarge && (
-      <span
-        aria-hidden
-        className="
-          absolute
-          bottom-2
-          left-1/2
-          -z-10
-          h-24
-          w-24
-          -translate-x-1/2
-          animate-ping
-          rounded-full
-          bg-[#182238]/15
-          [animation-duration:2.4s]
-        "
-      />
-    )}
+          <Image
+            src={mascot}
+            alt="Chat assistant mascot"
+            fill
+            sizes="170px"
+            priority
+            className={`object-contain object-bottom ${isLarge ? '' : 'scale-[1.18]'}`}
+          />
 
-    <Image
-      src={mascot}
-      alt="Chat assistant mascot"
-      fill
-      sizes="170px"
-      priority
-      className={`object-contain object-bottom ${
-        isLarge ? '' : 'scale-[1.18]'
-      }`}
-    />
-
-    <span
-      aria-hidden
-      className={`
-        absolute
-        rounded-full
-        border-2
-        border-white
-        bg-emerald-400
-        shadow
-        transition-all
-        duration-500
-        ${
-          isLarge
-            ? 'top-4 right-3 h-4 w-4'
-            : 'top-1.5 right-1.5 h-3.5 w-3.5'
-        }
-      `}
-    />
-  </motion.button>
-</div>
+          <span
+            aria-hidden
+            className={`absolute rounded-full border-2 border-white bg-emerald-400 shadow transition-all duration-500 ${
+              isLarge ? 'top-4 right-3 h-4 w-4' : 'top-1.5 right-1.5 h-3.5 w-3.5'
+            } `}
+          />
+        </motion.button>
+      </div>
     </div>
   );
 }

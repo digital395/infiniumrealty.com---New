@@ -10,15 +10,8 @@ type Options = {
   errorReply: string;
 };
 
-export function useChatbot({
-  welcome,
-  endpoint,
-  fallbackReply,
-  errorReply,
-}: Options) {
-  const [messages, setMessages] = useState<ChatMessage[]>([
-    { id: 0, role: 'bot', text: welcome },
-  ]);
+export function useChatbot({ welcome, endpoint, fallbackReply, errorReply }: Options) {
+  const [messages, setMessages] = useState<ChatMessage[]>([{ id: 0, role: 'bot', text: welcome }]);
   const [typing, setTyping] = useState(false);
 
   const idRef = useRef(1);
@@ -80,10 +73,7 @@ export function useChatbot({
         reply = errorReply;
       }
 
-      setMessages((current) => [
-        ...current,
-        { id: idRef.current++, role: 'bot', text: reply },
-      ]);
+      setMessages((current) => [...current, { id: idRef.current++, role: 'bot', text: reply }]);
       setTyping(false);
     },
     [endpoint, typing, fallbackReply, errorReply],

@@ -1,18 +1,16 @@
 export const projectOverviewData = {
   hero: {
-   title: 'Our Projects',
-  breadcrumb: [
-    { label: 'Home', href: '/' },
-    { label: 'Projects', href: '/projects' },
-  ],
-},
-
+    title: 'Our Projects',
+    breadcrumb: [
+      { label: 'Home', href: '/' },
+      { label: 'Projects', href: '/projects' },
+    ],
+  },
 
   projects: {
     eyebrow: 'The Infinium Collection',
     title: 'Find your kind of home.',
-    description:
-      'Distinctive apartments and villas, thoughtfully located across Coimbatore.',
+    description: 'Distinctive apartments and villas, thoughtfully located across Coimbatore.',
 
     tabs: {
       all: 'All Projects',
@@ -122,7 +120,7 @@ export const projectOverviewData = {
     ],
   },
 
-    contact: {
+  contact: {
     eyebrow: 'GET IN TOUCH',
 
     heading: {

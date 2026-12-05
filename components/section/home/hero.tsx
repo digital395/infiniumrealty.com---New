@@ -156,7 +156,7 @@ export default function Hero() {
   // Video slides are completely removed on mobile
   const mobileSlides = useMemo(() => slides.filter((s) => s.type !== 'video'), []);
 
-const activeSlides = isDesktop ? slides : mobileSlides;
+  const activeSlides = isDesktop ? slides : mobileSlides;
   useEffect(() => {
     setActive(0);
   }, [isDesktop]);

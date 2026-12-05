@@ -1,5 +1,5 @@
-import PlaceholderImage from "@/components/common/PlaceholderImage";
-import type { Award } from "@/data/awards";
+import PlaceholderImage from '@/components/common/PlaceholderImage';
+import type { Award } from '@/data/awards';
 
 function Logo({ src, alt }: { src?: string; alt: string }) {
   return (
@@ -11,15 +11,17 @@ function Logo({ src, alt }: { src?: string; alt: string }) {
 
 export default function AwardDetails({ title, description, logoTop, logoBottom }: Award) {
   return (
-    <div className="flex animate-fade-up flex-col items-center justify-center gap-6 text-center">
+    <div className="animate-fade-up flex flex-col items-center justify-center gap-6 text-center">
       {logoTop && <Logo {...logoTop} />}
 
       <div>
-        <h3 className="font-serif text-xl font-semibold leading-snug text-[#1b2150] sm:text-2xl lg:text-3xl">
+        <h3 className="font-serif text-xl leading-snug font-semibold text-[#1b2150] sm:text-2xl lg:text-3xl">
           {title}
         </h3>
         {description && (
-          <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-neutral-600">{description}</p>
+          <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-neutral-600">
+            {description}
+          </p>
         )}
       </div>
 

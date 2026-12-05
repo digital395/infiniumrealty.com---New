@@ -1,7 +1,7 @@
-import type { NavItem } from "@/data/navbar";
-import DesktopLink from "./DesktopLink";
-import DesktopMegaMenu from "./DesktopMegaMenu";
-import DesktopDropdown from "./DesktopDropdown";
+import type { NavItem } from '@/data/navbar';
+import DesktopLink from './DesktopLink';
+import DesktopMegaMenu from './DesktopMegaMenu';
+import DesktopDropdown from './DesktopDropdown';
 
 type Props = {
   item: NavItem;
@@ -12,7 +12,14 @@ type Props = {
   duration?: number;
 };
 
-export default function DesktopNavigationItem({ item, openItem, onToggle, onOpen, onClose, duration }: Props) {
+export default function DesktopNavigationItem({
+  item,
+  openItem,
+  onToggle,
+  onOpen,
+  onClose,
+  duration,
+}: Props) {
   const open = openItem === item.label;
 
   if (!item.children?.length) {
@@ -32,5 +39,9 @@ export default function DesktopNavigationItem({ item, openItem, onToggle, onOpen
     duration,
   };
 
-  return item.variant === "mega-menu" ? <DesktopMegaMenu {...shared} /> : <DesktopDropdown {...shared} />;
+  return item.variant === 'mega-menu' ? (
+    <DesktopMegaMenu {...shared} />
+  ) : (
+    <DesktopDropdown {...shared} />
+  );
 }

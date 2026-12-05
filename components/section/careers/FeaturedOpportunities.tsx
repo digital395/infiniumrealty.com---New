@@ -1,5 +1,5 @@
-import PlaceholderImage from "@/components/common/PlaceholderImage";
-import type { FeaturedItem } from "@/data/careers";
+import PlaceholderImage from '@/components/common/PlaceholderImage';
+import type { FeaturedItem } from '@/data/careers';
 
 type Props = { heading: string; items: FeaturedItem[] };
 
@@ -9,7 +9,7 @@ export default function FeaturedOpportunities({ heading, items }: Props) {
   return (
     <section className="bg-[#f4ebe4] px-4 py-10 md:py-14">
       <div className="mx-auto max-w-5xl">
-        <h2 className="text-center text-lg font-medium uppercase tracking-wide text-[#1b2150] sm:text-xl">
+        <h2 className="text-center text-lg font-medium tracking-wide text-[#1b2150] uppercase sm:text-xl">
           {heading}
         </h2>
 

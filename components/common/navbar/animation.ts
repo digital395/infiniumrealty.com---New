@@ -16,12 +16,12 @@ export const itemVariants = {
 };
 
 export const drawerVariants = {
-  hidden: { x: "100%" },
+  hidden: { x: '100%' },
   visible: {
     x: 0,
     transition: { duration: 0.4, ease, staggerChildren: 0.04, delayChildren: 0.12 },
   },
-  exit: { x: "100%", transition: { duration: 0.3, ease } },
+  exit: { x: '100%', transition: { duration: 0.3, ease } },
 };
 
 export const dropdownVariants = {

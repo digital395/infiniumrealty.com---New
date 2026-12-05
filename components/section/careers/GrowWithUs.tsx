@@ -1,5 +1,5 @@
-import Link from "next/link";
-import PlaceholderImage from "@/components/common/PlaceholderImage";
+import Link from 'next/link';
+import PlaceholderImage from '@/components/common/PlaceholderImage';
 
 type Props = {
   heading: string;
@@ -25,11 +25,11 @@ export default function GrowWithUs({ heading, text, cta, image }: Props) {
           </div>
 
           <div>
-            <h2 className="text-xl font-medium uppercase tracking-wide text-white">{heading}</h2>
+            <h2 className="text-xl font-medium tracking-wide text-white uppercase">{heading}</h2>
             <p className="mt-5 text-sm leading-relaxed text-white/85">{text}</p>
             <Link
               href={cta.href}
-              {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+              {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
               className="mt-6 inline-block bg-white px-4 py-2 text-xs text-[#10203b] transition hover:bg-[#f4ebe4]"
             >
               {cta.label}

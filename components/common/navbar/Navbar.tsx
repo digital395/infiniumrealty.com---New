@@ -119,97 +119,84 @@ export default function Navbar() {
               : 'border-transparent bg-transparent shadow-none'
         } `}
       >
-       <div className="mx-auto flex h-[76px] w-full max-w-[1640px] items-center px-4 sm:px-7 lg:h-[70px] lg:px-[3.2%]">
-
-  {/* Logo */}
-  <Link
-    href={navbarData.logo.href}
-    aria-label={navbarData.logo.alt}
-    onClick={closeMenus}
-    className="relative z-10 flex w-[130px] shrink-0 items-center sm:w-[150px] lg:w-[165px]"
-  >
-    <motion.div
-      whileHover={shouldReduceMotion ? undefined : { scale: 1.035 }}
-      transition={{ duration: 0.3, ease }}
-    >
-      <Image
-        src={navbarData.logo.src}
-        alt={navbarData.logo.alt}
-        width={navbarData.logo.width}
-        height={navbarData.logo.height}
-        priority
-        className="h-auto w-full object-contain"
-      />
-    </motion.div>
-  </Link>
-
-  {/* Navigation + Menu grouped together */}
-  <div className="ml-auto flex items-center">
-
-    {/* Desktop Navigation */}
-    <nav aria-label="Main navigation" className="hidden items-center lg:flex">
-      <div className="flex items-center">
-        {navbarData.navigation.map((item, index) => (
-          <div
-            key={item.label}
-            className={index > 0 ? 'ml-5 xl:ml-7 2xl:ml-9' : ''}
+        <div className="mx-auto flex h-[76px] w-full max-w-[1640px] items-center px-4 sm:px-7 lg:h-[70px] lg:px-[3.2%]">
+          {/* Logo */}
+          <Link
+            href={navbarData.logo.href}
+            aria-label={navbarData.logo.alt}
+            onClick={closeMenus}
+            className="relative z-10 flex w-[130px] shrink-0 items-center sm:w-[150px] lg:w-[165px]"
           >
-            <DesktopNavigationItem
-              item={item}
-              openItem={openItem}
-              onToggle={toggleItem}
-              onOpen={hoverItem}
-              onClose={closeMenus}
-              duration={duration}
-            />
+            <motion.div
+              whileHover={shouldReduceMotion ? undefined : { scale: 1.035 }}
+              transition={{ duration: 0.3, ease }}
+            >
+              <Image
+                src={navbarData.logo.src}
+                alt={navbarData.logo.alt}
+                width={navbarData.logo.width}
+                height={navbarData.logo.height}
+                priority
+                className="h-auto w-full object-contain"
+              />
+            </motion.div>
+          </Link>
+
+          {/* Navigation + Menu grouped together */}
+          <div className="ml-auto flex items-center">
+            {/* Desktop Navigation */}
+            <nav aria-label="Main navigation" className="hidden items-center lg:flex">
+              <div className="flex items-center">
+                {navbarData.navigation.map((item, index) => (
+                  <div key={item.label} className={index > 0 ? 'ml-5 xl:ml-7 2xl:ml-9' : ''}>
+                    <DesktopNavigationItem
+                      item={item}
+                      openItem={openItem}
+                      onToggle={toggleItem}
+                      onOpen={hoverItem}
+                      onClose={closeMenus}
+                      duration={duration}
+                    />
+                  </div>
+                ))}
+              </div>
+            </nav>
+
+            {/* Menu */}
+            <div ref={menuAreaRef} className="ml-6 flex shrink-0 items-center">
+              <button
+                type="button"
+                aria-label={
+                  menuOpen ? navbarData.accessibility.closeMenu : navbarData.accessibility.openMenu
+                }
+                aria-expanded={menuOpen}
+                onClick={toggleMenu}
+                onMouseEnter={() => {
+                  if (!menuOpen) {
+                    setMenuOpen(true);
+                    setOpenItem(null);
+                  }
+                }}
+                className={`${menuButtonClass} hidden h-[40px] gap-3 bg-white/10 px-4 text-[12px] tracking-wide lg:flex`}
+              >
+                <span>MENU</span>
+                <MenuIcon open={menuOpen} />
+              </button>
+
+              <button
+                type="button"
+                aria-label={
+                  menuOpen ? navbarData.accessibility.closeMenu : navbarData.accessibility.openMenu
+                }
+                aria-expanded={menuOpen}
+                onClick={toggleMenu}
+                className={`${menuButtonClass} flex h-11 w-11 rounded-full bg-transparent lg:hidden`}
+              >
+                <MenuIcon open={menuOpen} />
+              </button>
+            </div>
           </div>
-        ))}
-      </div>
-    </nav>
-
-    {/* Menu */}
-<div
-  ref={menuAreaRef}
-  className="ml-6 flex shrink-0 items-center"
->
-      <button
-        type="button"
-        aria-label={
-          menuOpen
-            ? navbarData.accessibility.closeMenu
-            : navbarData.accessibility.openMenu
-        }
-        aria-expanded={menuOpen}
-        onClick={toggleMenu}
-        onMouseEnter={() => {
-          if (!menuOpen) {
-            setMenuOpen(true);
-            setOpenItem(null);
-          }
-        }}
-        className={`${menuButtonClass} hidden h-[40px] gap-3 bg-white/10 px-4 text-[12px] tracking-wide lg:flex`}
-      >
-        <span>MENU</span>
-        <MenuIcon open={menuOpen} />
-      </button>
-
-      <button
-        type="button"
-        aria-label={
-          menuOpen
-            ? navbarData.accessibility.closeMenu
-            : navbarData.accessibility.openMenu
-        }
-        aria-expanded={menuOpen}
-        onClick={toggleMenu}
-        className={`${menuButtonClass} flex h-11 w-11 rounded-full bg-transparent lg:hidden`}
-      >
-        <MenuIcon open={menuOpen} />
-      </button>
-    </div>
-
-  </div>
-</div>
+        </div>
       </header>
 
       <MenuOverlay

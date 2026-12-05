@@ -1,9 +1,9 @@
-import { AnimatePresence, motion } from "framer-motion";
-import type { NavItem } from "@/data/navbar";
-import ArrowIcon from "./ArrowIcon";
-import ChevronIcon from "./ChevronIcon";
-import SmartLink from "./SmartLink";
-import { ease, itemVariants } from "./animation";
+import { AnimatePresence, motion } from 'framer-motion';
+import type { NavItem } from '@/data/navbar';
+import ArrowIcon from './ArrowIcon';
+import ChevronIcon from './ChevronIcon';
+import SmartLink from './SmartLink';
+import { ease, itemVariants } from './animation';
 
 type Props = {
   item: NavItem;
@@ -13,7 +13,13 @@ type Props = {
   shouldReduceMotion: boolean | null;
 };
 
-export default function MobileNavigationItem({ item, openItem, onToggle, onClose, shouldReduceMotion }: Props) {
+export default function MobileNavigationItem({
+  item,
+  openItem,
+  onToggle,
+  onClose,
+  shouldReduceMotion,
+}: Props) {
   const open = openItem === item.label;
 
   if (!item.children?.length) {
@@ -44,10 +50,10 @@ export default function MobileNavigationItem({ item, openItem, onToggle, onClose
 
         <button
           type="button"
-          aria-label={`${open ? "Close" : "Open"} ${item.label}`}
+          aria-label={`${open ? 'Close' : 'Open'} ${item.label}`}
           aria-expanded={open}
           onClick={() => onToggle(item.label)}
-          className="flex h-11 w-11 items-center justify-center rounded-full text-brand-gold transition-colors hover:bg-white/10"
+          className="text-brand-gold flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-white/10"
         >
           <ChevronIcon open={open} />
         </button>
@@ -57,7 +63,7 @@ export default function MobileNavigationItem({ item, openItem, onToggle, onClose
         {open && (
           <motion.div
             initial={shouldReduceMotion ? false : { height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
+            animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: shouldReduceMotion ? 0 : 0.3, ease }}
             className="overflow-hidden"
@@ -67,8 +73,8 @@ export default function MobileNavigationItem({ item, openItem, onToggle, onClose
                 child.children?.length ? (
                   <div key={child.label}>
                     <div className="mb-1 flex items-center gap-3">
-                      <span className="h-0.5 w-4 bg-brand-gold" />
-                      <p className="text-[14px] font-semibold text-brand-gold">{child.label}</p>
+                      <span className="bg-brand-gold h-0.5 w-4" />
+                      <p className="text-brand-gold text-[14px] font-semibold">{child.label}</p>
                     </div>
 
                     {child.children.map((grandChild) => (

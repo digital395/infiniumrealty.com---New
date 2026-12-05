@@ -10,9 +10,9 @@ const nextConfig: NextConfig = {
   images: {
     remotePatterns: [
       {
-        protocol: "https",
-        hostname: "img.youtube.com",
-        pathname: "/vi/**",
+        protocol: 'https',
+        hostname: 'img.youtube.com',
+        pathname: '/vi/**',
       },
     ],
   },
@@ -24,7 +24,7 @@ const nextConfig: NextConfig = {
       },
     },
   },
-  output: "standalone", 
+  output: 'standalone',
 };
 
 export default nextConfig;

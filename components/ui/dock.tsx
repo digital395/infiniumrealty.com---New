@@ -1,8 +1,7 @@
+'use client';
 
-"use client";
-
-import React, { useRef } from "react";
-import { cva, type VariantProps } from "class-variance-authority";
+import React, { useRef } from 'react';
+import { cva, type VariantProps } from 'class-variance-authority';
 import {
   motion,
   useMotionValue,
@@ -10,9 +9,9 @@ import {
   useTransform,
   type MotionValue,
   type MotionProps,
-} from "motion/react";
+} from 'motion/react';
 
-import { cn } from "@/lib/utils";
+import { cn } from '@/lib/utils';
 
 export interface DockProps extends VariantProps<typeof dockVariants> {
   className?: string;
@@ -20,7 +19,7 @@ export interface DockProps extends VariantProps<typeof dockVariants> {
   iconMagnification?: number;
   disableMagnification?: boolean;
   iconDistance?: number;
-  direction?: "top" | "middle" | "bottom";
+  direction?: 'top' | 'middle' | 'bottom';
   children: React.ReactNode;
 }
 
@@ -29,7 +28,7 @@ const DEFAULT_MAGNIFICATION = 60;
 const DEFAULT_DISTANCE = 140;
 
 const dockVariants = cva(
-  "mx-auto mt-8 flex h-[58px] w-max items-center justify-center gap-2 rounded-2xl border p-2 backdrop-blur-md"
+  'mx-auto mt-8 flex h-[58px] w-max items-center justify-center gap-2 rounded-2xl border p-2 backdrop-blur-md',
 );
 
 const Dock = React.forwardRef<HTMLDivElement, DockProps>(
@@ -41,10 +40,10 @@ const Dock = React.forwardRef<HTMLDivElement, DockProps>(
       iconMagnification = DEFAULT_MAGNIFICATION,
       disableMagnification = false,
       iconDistance = DEFAULT_DISTANCE,
-      direction = "middle",
+      direction = 'middle',
       ...props
     },
-    ref
+    ref,
   ) => {
     const mouseX = useMotionValue(Infinity);
 
@@ -54,10 +53,7 @@ const Dock = React.forwardRef<HTMLDivElement, DockProps>(
 
     const renderChildren = () =>
       React.Children.map(children, (child) => {
-        if (
-          React.isValidElement<DockIconProps>(child) &&
-          child.type === DockIcon
-        ) {
+        if (React.isValidElement<DockIconProps>(child) && child.type === DockIcon) {
           return React.cloneElement(child, {
             ...child.props,
             mouseX,
@@ -79,22 +75,22 @@ const Dock = React.forwardRef<HTMLDivElement, DockProps>(
         {...props}
         className={cn(
           dockVariants({ className }),
-          direction === "top" && "items-start",
-          direction === "middle" && "items-center",
-          direction === "bottom" && "items-end"
+          direction === 'top' && 'items-start',
+          direction === 'middle' && 'items-center',
+          direction === 'bottom' && 'items-end',
         )}
       >
         {renderChildren()}
       </motion.div>
     );
-  }
+  },
 );
 
-Dock.displayName = "Dock";
+Dock.displayName = 'Dock';
 
 export interface DockIconProps extends Omit<
   MotionProps & React.HTMLAttributes<HTMLDivElement>,
-  "children"
+  'children'
 > {
   size?: number;
   magnification?: number;
@@ -118,21 +114,18 @@ const DockIcon = ({
   const ref = useRef<HTMLDivElement>(null);
   const defaultMouseX = useMotionValue(Infinity);
 
-  const distanceCalc = useTransform(
-    mouseX ?? defaultMouseX,
-    (val: number) => {
-      const bounds = ref.current?.getBoundingClientRect();
+  const distanceCalc = useTransform(mouseX ?? defaultMouseX, (val: number) => {
+    const bounds = ref.current?.getBoundingClientRect();
 
-      if (!bounds || val === Infinity) return Infinity;
+    if (!bounds || val === Infinity) return Infinity;
 
-      return val - (bounds.left + bounds.width / 2);
-    }
-  );
+    return val - (bounds.left + bounds.width / 2);
+  });
 
   const sizeTransform = useTransform(
     distanceCalc,
     [-distance, 0, distance],
-    [size, disableMagnification ? size : magnification, size]
+    [size, disableMagnification ? size : magnification, size],
   );
 
   const scaleSize = useSpring(sizeTransform, {
@@ -152,9 +145,9 @@ const DockIcon = ({
         padding,
       }}
       className={cn(
-        "flex aspect-square shrink-0 cursor-pointer items-center justify-center rounded-full",
-        disableMagnification && "transition-colors hover:bg-muted-foreground",
-        className
+        'flex aspect-square shrink-0 cursor-pointer items-center justify-center rounded-full',
+        disableMagnification && 'hover:bg-muted-foreground transition-colors',
+        className,
       )}
       {...props}
     >
@@ -163,6 +156,6 @@ const DockIcon = ({
   );
 };
 
-DockIcon.displayName = "DockIcon";
+DockIcon.displayName = 'DockIcon';
 
 export { Dock, DockIcon, dockVariants };

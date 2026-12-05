@@ -1,5 +1,5 @@
-import TeamMemberCard from "./TeamMemberCard";
-import type { TeamMember } from "@/data/leadership";
+import TeamMemberCard from './TeamMemberCard';
+import type { TeamMember } from '@/data/leadership';
 
 type Props = {
   label: string;
@@ -11,9 +11,9 @@ export default function TeamSection({ label, heading, members }: Props) {
   if (!members.length) return null;
 
   return (
-    <section className="bg-[#f4ebe4] px-4 pb-10 pt-12 md:pt-20">
+    <section className="bg-[#f4ebe4] px-4 pt-12 pb-10 md:pt-20">
       <div className="mx-auto max-w-7xl">
-        <p className="mb-2 flex items-center gap-3 text-[11px] uppercase tracking-widest text-[#1b2150]">
+        <p className="mb-2 flex items-center gap-3 text-[11px] tracking-widest text-[#1b2150] uppercase">
           <span className="h-px w-5 bg-[#1b2150]" /> {label}
         </p>
         <h2 className="font-serif text-3xl leading-tight text-[#1b2150] sm:text-4xl lg:text-5xl">

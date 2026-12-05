@@ -1,18 +1,18 @@
-import type { Metadata } from "next";
-import { notFound } from "next/navigation";
-import PageBanner from "@/components/common/PageBanner";
-import EnquirySection from "@/components/common/EnquirySection";
-import LeadForm from "@/components/common/LeadForm";
-import ArticleBody from "@/components/section/blogs/ArticleBody";
-import RelatedPosts from "@/components/section/blogs/RelatedPosts";
+import type { Metadata } from 'next';
+import { notFound } from 'next/navigation';
+import PageBanner from '@/components/common/PageBanner';
+import EnquirySection from '@/components/common/EnquirySection';
+import LeadForm from '@/components/common/LeadForm';
+import ArticleBody from '@/components/section/blogs/ArticleBody';
+import RelatedPosts from '@/components/section/blogs/RelatedPosts';
 import {
   SITE_URL,
   blogsPageContent,
   getAllPosts,
   getPostBySlug,
   getRelatedPosts,
-} from "@/data/blogs";
-import PageHero from "@/components/common/inner-hero/main";
+} from '@/data/blogs';
+import PageHero from '@/components/common/inner-hero/main';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -75,18 +75,22 @@ export default async function BlogArticlePage({ params }: Props) {
           { label: post.title },
         ]}
       /> */}
-<PageHero
-  data={{
-    title: "Blogs",
-    breadcrumb: [
-      { label: "Home", href: "/" },
-      { label: "Blogs", href: "/blogs" },
-      { label: post.title, href: `/blogs/${post.slug}` },
-    ],
-  }}
-/>      
+      <PageHero
+        data={{
+          title: 'Blogs',
+          breadcrumb: [
+            { label: 'Home', href: '/' },
+            { label: 'Blogs', href: '/blogs' },
+            { label: post.title, href: `/blogs/${post.slug}` },
+          ],
+        }}
+      />
       <ArticleBody post={post} />
-      <RelatedPosts label="Keep reading" heading="More from our blog" posts={getRelatedPosts(post.slug)} />
+      <RelatedPosts
+        label="Keep reading"
+        heading="More from our blog"
+        posts={getRelatedPosts(post.slug)}
+      />
       <EnquirySection form={<LeadForm source="blog-article" />} />
     </main>
   );

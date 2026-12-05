@@ -3,16 +3,10 @@ import { groupSections, slugify } from '@/lib/legal';
 import { LegalToc } from './legaltoc';
 import { RichText } from './richtext';
 
-function Block({
-  block,
-  sectionLevel,
-}: {
-  block: LegalBlock;
-  sectionLevel: number;
-}) {
+function Block({ block, sectionLevel }: { block: LegalBlock; sectionLevel: number }) {
   if (block.type === 'paragraph') {
     return (
-      <p className="mt-4 text-[15px] leading-7 text-foreground/80 sm:text-base sm:leading-8">
+      <p className="text-foreground/80 mt-4 text-[15px] leading-7 sm:text-base sm:leading-8">
         <RichText text={block.text} />
       </p>
     );
@@ -24,9 +18,9 @@ function Block({
         {block.items.map((item, i) => (
           <li
             key={i}
-            className="flex gap-3 text-[15px] leading-7 text-foreground/80 sm:text-base sm:leading-8"
+            className="text-foreground/80 flex gap-3 text-[15px] leading-7 sm:text-base sm:leading-8"
           >
-            <span className="mt-3 size-1.5 shrink-0 rounded-full bg-brand-gold" />
+            <span className="bg-brand-gold mt-3 size-1.5 shrink-0 rounded-full" />
             <span className="min-w-0">
               <RichText text={item} />
             </span>
@@ -41,15 +35,15 @@ function Block({
     return (
       <h3
         id={slugify(block.text)}
-        className="mt-10 scroll-mt-28 font-primary text-xl text-brand-navy sm:text-2xl"
+        className="font-primary text-brand-navy mt-10 scroll-mt-28 text-xl sm:text-2xl"
       >
         {block.text}
       </h3>
     );
   }
   return (
-    <h4 className="mt-8 flex items-center gap-3 text-sm font-semibold uppercase tracking-[0.15em] text-brand-navy">
-      <span className="h-px w-5 shrink-0 bg-brand-gold" />
+    <h4 className="text-brand-navy mt-8 flex items-center gap-3 text-sm font-semibold tracking-[0.15em] uppercase">
+      <span className="bg-brand-gold h-px w-5 shrink-0" />
       {block.text}
     </h4>
   );
@@ -61,13 +55,13 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
   return (
     <main className="bg-background font-secondary text-foreground">
       {/* Hero */}
-      <section className="relative isolate overflow-hidden bg-brand-navy text-white">
-        <div className="pointer-events-none absolute -right-24 -top-24 -z-10 size-72 rounded-full bg-brand-gold/15 blur-3xl sm:size-96" />
-        <div className="pointer-events-none absolute -bottom-32 -left-24 -z-10 size-72 rounded-full bg-brand-blue/20 blur-3xl" />
+      <section className="bg-brand-navy relative isolate overflow-hidden text-white">
+        <div className="bg-brand-gold/15 pointer-events-none absolute -top-24 -right-24 -z-10 size-72 rounded-full blur-3xl sm:size-96" />
+        <div className="bg-brand-blue/20 pointer-events-none absolute -bottom-32 -left-24 -z-10 size-72 rounded-full blur-3xl" />
 
-        <div className="mx-auto max-w-7xl px-5 pb-12 pt-28 sm:px-8 sm:pb-16 sm:pt-36 lg:px-12 lg:pb-20 lg:pt-44">
-          <p className="mb-4 flex items-center gap-3 text-xs uppercase tracking-[0.25em] text-brand-gold">
-            <span className="h-px w-8 bg-brand-gold" />
+        <div className="mx-auto max-w-7xl px-5 pt-28 pb-12 sm:px-8 sm:pt-36 sm:pb-16 lg:px-12 lg:pt-44 lg:pb-20">
+          <p className="text-brand-gold mb-4 flex items-center gap-3 text-xs tracking-[0.25em] uppercase">
+            <span className="bg-brand-gold h-px w-8" />
             Legal
           </p>
           <h1 className="font-primary text-4xl leading-[1.1] sm:text-5xl lg:text-6xl">
@@ -94,11 +88,11 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
           />
         </aside>
 
-        <article className="min-w-0 max-w-3xl">
+        <article className="max-w-3xl min-w-0">
           {intro.length > 0 && (
-            <div className="mb-10 border-l-2 border-brand-gold pl-5 sm:pl-6">
+            <div className="border-brand-gold mb-10 border-l-2 pl-5 sm:pl-6">
               {intro.map((b, i) => (
-                <div key={i} className="[&>p]:mt-0 [&:not(:first-child)>p]:mt-4">
+                <div key={i} className="[&:not(:first-child)>p]:mt-4 [&>p]:mt-0">
                   <Block block={b} sectionLevel={sectionLevel} />
                 </div>
               ))}
@@ -109,12 +103,10 @@ export function LegalPage({ doc }: { doc: LegalDoc }) {
             <section
               key={s.id}
               id={s.id}
-              className="scroll-mt-28 border-t border-border py-8 first:border-t-0 first:pt-0 sm:py-10"
+              className="border-border scroll-mt-28 border-t py-8 first:border-t-0 first:pt-0 sm:py-10"
             >
-              <span className="font-primary text-sm text-brand-gold">
-                {s.number}
-              </span>
-              <h2 className="mt-2 font-primary text-2xl leading-tight text-brand-navy sm:text-3xl">
+              <span className="font-primary text-brand-gold text-sm">{s.number}</span>
+              <h2 className="font-primary text-brand-navy mt-2 text-2xl leading-tight sm:text-3xl">
                 {s.label}
               </h2>
               <div className="[&>*:first-child]:mt-5">

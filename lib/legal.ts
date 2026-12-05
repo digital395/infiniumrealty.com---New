@@ -9,9 +9,8 @@ export const slugify = (s: string) =>
 
 export function groupSections(blocks: LegalBlock[]) {
   const sectionLevel =
-    ([2, 3, 4] as const).find((l) =>
-      blocks.some((b) => b.type === 'heading' && b.level === l),
-    ) ?? 2;
+    ([2, 3, 4] as const).find((l) => blocks.some((b) => b.type === 'heading' && b.level === l)) ??
+    2;
 
   const intro: LegalBlock[] = [];
   const sections: LegalSection[] = [];

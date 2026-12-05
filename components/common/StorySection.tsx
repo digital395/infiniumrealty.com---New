@@ -1,4 +1,4 @@
-import PlaceholderImage from "@/components/common/PlaceholderImage";
+import PlaceholderImage from '@/components/common/PlaceholderImage';
 
 type Props = {
   label: string;
@@ -12,12 +12,14 @@ export default function StorySection({ label, heading, subheading, paragraphs, i
   return (
     <section className="bg-[#f4ebe4] px-4 py-6 md:py-20">
       <div className="mx-auto max-w-7xl">
-        <p className="mb-2 flex items-center gap-3 text-[11px] uppercase tracking-widest text-[#1b2150]">
+        <p className="mb-2 flex items-center gap-3 text-[11px] tracking-widest text-[#1b2150] uppercase">
           <span className="h-px w-5 bg-[#1b2150]" /> {label}
         </p>
         <h2 className="font-serif text-3xl leading-tight text-[#1b2150] sm:text-4xl lg:text-5xl">
           {heading.map((l) => (
-            <span key={l} className="block">{l}</span>
+            <span key={l} className="block">
+              {l}
+            </span>
           ))}
         </h2>
 

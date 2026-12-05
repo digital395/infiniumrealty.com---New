@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from 'next/image';
 
 export interface ProjectAmenity {
   title: string;
@@ -14,30 +14,28 @@ export interface ProjectAmenitiesProps {
 }
 
 export default function ProjectAmenities({
-  eyebrow = "LIFESTYLE & AMENITIES",
-  title = "More room for life.",
+  eyebrow = 'LIFESTYLE & AMENITIES',
+  title = 'More room for life.',
   image,
-  imageAlt = "Project amenities",
-  visualLabel = "OFFICIAL PROJECT VISUAL",
+  imageAlt = 'Project amenities',
+  visualLabel = 'OFFICIAL PROJECT VISUAL',
   amenities,
 }: ProjectAmenitiesProps) {
   return (
-    <section className="w-full bg-update px-6 py-16 text-[#071a38] md:px-12 md:py-24 lg:px-[46px] lg:py-[86px]">
+    <section className="bg-update w-full px-6 py-16 text-[#071a38] md:px-12 md:py-24 lg:px-[46px] lg:py-[86px]">
       <div className="mx-auto w-full max-w-[1520px]">
-
         {/* HEADER */}
         <div className="relative">
-
           {/* Eyebrow */}
           {eyebrow && (
-            <p className="text-[8px] font-medium uppercase tracking-[0.2em] text-[#071a38]/75 md:absolute md:left-0 md:top-2 md:text-[9px]">
+            <p className="text-[8px] font-medium tracking-[0.2em] text-[#071a38]/75 uppercase md:absolute md:top-2 md:left-0 md:text-[9px]">
               {eyebrow}
             </p>
           )}
 
           {/* Title */}
           {title && (
-            <h2 className="text-center text-[42px] font-light leading-[1] tracking-[-0.045em] sm:text-[50px] md:text-[58px] lg:text-[62px]">
+            <h2 className="text-center text-[42px] leading-[1] font-light tracking-[-0.045em] sm:text-[50px] md:text-[58px] lg:text-[62px]">
               {title}
             </h2>
           )}
@@ -45,7 +43,6 @@ export default function ProjectAmenities({
 
         {/* IMAGE */}
         <div className="mt-12 md:mt-16">
-
           <div className="relative aspect-[2.75/1] w-full overflow-hidden">
             <Image
               src={image}
@@ -58,7 +55,7 @@ export default function ProjectAmenities({
 
           {/* Image label */}
           {visualLabel && (
-            <p className="mt-3 text-[8px] font-medium uppercase tracking-[0.18em] text-[#071a38]/70 md:text-[9px]">
+            <p className="mt-3 text-[8px] font-medium tracking-[0.18em] text-[#071a38]/70 uppercase md:text-[9px]">
               {visualLabel}
             </p>
           )}
@@ -73,14 +70,13 @@ export default function ProjectAmenities({
                 className="border-t border-[#071a38]/15 py-4 md:px-0 md:py-[15px] lg:pr-6"
               >
                 <div className="grid grid-cols-[40px_1fr] items-start gap-0">
-
                   {/* Number */}
                   <span className="text-[8px] font-medium tracking-[0.08em] text-[#071a38]/45 md:text-[9px]">
-                    {String(index + 1).padStart(2, "0")}
+                    {String(index + 1).padStart(2, '0')}
                   </span>
 
                   {/* Amenity */}
-                  <p className="text-[14px] font-light leading-[1.35] tracking-[-0.01em] text-[#071a38] md:text-[15px]">
+                  <p className="text-[14px] leading-[1.35] font-light tracking-[-0.01em] text-[#071a38] md:text-[15px]">
                     {amenity.title}
                   </p>
                 </div>
@@ -88,7 +84,6 @@ export default function ProjectAmenities({
             ))}
           </div>
         )}
-
       </div>
     </section>
   );

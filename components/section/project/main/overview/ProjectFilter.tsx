@@ -93,22 +93,12 @@ function FilterDropdown({
         type="button"
         onClick={onToggle}
         aria-expanded={open}
-        whileTap={
-          mobile && !shouldReduceMotion
-            ? { scale: 0.96 }
-            : undefined
-        }
-        whileHover={
-          !mobile && !shouldReduceMotion
-            ? { y: -2 }
-            : undefined
-        }
+        whileTap={mobile && !shouldReduceMotion ? { scale: 0.96 } : undefined}
+        whileHover={!mobile && !shouldReduceMotion ? { y: -2 } : undefined}
         className={
           mobile
             ? `font-secondary relative flex h-[44px] items-center gap-3 overflow-hidden px-4 text-[9px] font-medium tracking-[0.16em] uppercase ${
-                open
-                  ? 'bg-brand-navy text-white'
-                  : 'bg-[#f7f4f1] text-brand-navy'
+                open ? 'bg-brand-navy text-white' : 'text-brand-navy bg-[#f7f4f1]'
               }`
             : 'group border-brand-navy/25 font-secondary text-brand-navy hover:border-brand-navy hover:bg-brand-navy flex h-[54px] w-[190px] items-center justify-between gap-8 border bg-transparent px-7 text-[11px] font-medium tracking-[0.14em] uppercase transition-all duration-300 hover:text-white'
         }
@@ -165,16 +155,12 @@ function FilterOption({
       onClick={onClick}
       whileHover={{ x: 4 }}
       className={`font-secondary flex w-full items-center justify-between px-4 py-3.5 text-[10px] font-medium tracking-[0.09em] uppercase transition-all duration-300 sm:text-[11px] ${
-        active
-          ? 'bg-brand-navy text-white'
-          : 'text-brand-navy hover:bg-white'
+        active ? 'bg-brand-navy text-white' : 'text-brand-navy hover:bg-white'
       }`}
     >
       <span>{label}</span>
 
-      {active && (
-        <span className="text-brand-gold">✓</span>
-      )}
+      {active && <span className="text-brand-gold">✓</span>}
     </motion.button>
   );
 }

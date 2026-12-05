@@ -32,36 +32,33 @@ export function LegalToc({ items }: { items: Item[] }) {
   const list = (
     <ol className="space-y-1">
       {items.map((item) => {
-        const inSection =
-          active === item.id || item.subs.some((s) => s.id === active);
+        const inSection = active === item.id || item.subs.some((s) => s.id === active);
         return (
           <li key={item.id}>
             <a
               href={`#${item.id}`}
               onClick={() => setOpen(false)}
               aria-current={inSection ? 'true' : undefined}
-              className={`flex items-baseline gap-3 border-l-2 py-2 pl-4 pr-2 text-sm leading-snug transition-colors ${
+              className={`flex items-baseline gap-3 border-l-2 py-2 pr-2 pl-4 text-sm leading-snug transition-colors ${
                 inSection
-                  ? 'border-brand-gold font-medium text-brand-navy'
+                  ? 'border-brand-gold text-brand-navy font-medium'
                   : 'border-border text-text-secondary hover:border-brand-gold/60 hover:text-brand-navy'
               }`}
             >
-              <span className="font-primary text-xs text-brand-gold">
-                {item.number}
-              </span>
+              <span className="font-primary text-brand-gold text-xs">{item.number}</span>
               <span>{item.label}</span>
             </a>
 
             {inSection && item.subs.length > 0 && (
-              <ul className="my-1 space-y-0.5 border-l-2 border-brand-gold pb-1 pl-4">
+              <ul className="border-brand-gold my-1 space-y-0.5 border-l-2 pb-1 pl-4">
                 {item.subs.map((sub) => (
                   <li key={sub.id}>
                     <a
                       href={`#${sub.id}`}
                       onClick={() => setOpen(false)}
-                      className={`block py-1.5 pl-6 pr-2 text-[13px] leading-snug transition-colors ${
+                      className={`block py-1.5 pr-2 pl-6 text-[13px] leading-snug transition-colors ${
                         active === sub.id
-                          ? 'font-medium text-brand-blue'
+                          ? 'text-brand-blue font-medium'
                           : 'text-text-secondary hover:text-brand-navy'
                       }`}
                     >
@@ -80,18 +77,16 @@ export function LegalToc({ items }: { items: Item[] }) {
   return (
     <>
       {/* Mobile / tablet: collapsible */}
-      <div className="mb-8 rounded-xl border border-border bg-white lg:hidden">
+      <div className="border-border mb-8 rounded-xl border bg-white lg:hidden">
         <button
           type="button"
           onClick={() => setOpen((o) => !o)}
           aria-expanded={open}
           className="flex w-full items-center justify-between px-5 py-4 text-left"
         >
-          <span className="font-primary text-lg text-brand-navy">
-            On this page
-          </span>
+          <span className="font-primary text-brand-navy text-lg">On this page</span>
           <svg
-            className={`size-5 text-brand-gold transition-transform ${open ? 'rotate-180' : ''}`}
+            className={`text-brand-gold size-5 transition-transform ${open ? 'rotate-180' : ''}`}
             viewBox="0 0 24 24"
             fill="none"
             stroke="currentColor"
@@ -101,7 +96,7 @@ export function LegalToc({ items }: { items: Item[] }) {
           </svg>
         </button>
         {open && (
-          <div className="max-h-[60vh] overflow-y-auto border-t border-border px-3 py-3">
+          <div className="border-border max-h-[60vh] overflow-y-auto border-t px-3 py-3">
             {list}
           </div>
         )}
@@ -112,9 +107,7 @@ export function LegalToc({ items }: { items: Item[] }) {
         aria-label="Table of contents"
         className="sticky top-28 hidden max-h-[calc(100vh-8rem)] overflow-y-auto pr-2 lg:block"
       >
-        <p className="mb-4 text-xs uppercase tracking-[0.25em] text-brand-gold">
-          On this page
-        </p>
+        <p className="text-brand-gold mb-4 text-xs tracking-[0.25em] uppercase">On this page</p>
         {list}
       </nav>
     </>

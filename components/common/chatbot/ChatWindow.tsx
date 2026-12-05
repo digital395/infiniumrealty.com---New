@@ -20,7 +20,7 @@ type Props = {
 
 function BotAvatar({ mascot }: { mascot: string }) {
   return (
-    <span className="relative mb-0.5 size-7 shrink-0 overflow-hidden rounded-full border border-border bg-brand-gold/15">
+    <span className="border-border bg-brand-gold/15 relative mb-0.5 size-7 shrink-0 overflow-hidden rounded-full border">
       <Image
         src={mascot}
         alt=""
@@ -86,15 +86,15 @@ export function ChatWindow({
       exit={{ opacity: 0, y: 28, scale: 0.94 }}
       transition={{ type: 'spring', stiffness: 260, damping: 26 }}
       style={{ transformOrigin: 'bottom right' }}
-      className="pointer-events-auto mb-2 flex h-[min(620px,calc(100svh-5.5rem))] w-full flex-col overflow-hidden rounded-3xl border border-border bg-background font-secondary shadow-2xl shadow-brand-navy/30 sm:h-[min(580px,calc(100svh-9rem))] sm:w-[min(390px,calc(100vw-1.5rem))]"
+      className="border-border bg-background font-secondary shadow-brand-navy/30 pointer-events-auto mb-2 flex h-[min(620px,calc(100svh-5.5rem))] w-full flex-col overflow-hidden rounded-3xl border shadow-2xl sm:h-[min(580px,calc(100svh-9rem))] sm:w-[min(390px,calc(100vw-1.5rem))]"
     >
       {/* Header */}
-      <div className="relative shrink-0 overflow-hidden bg-brand-navy px-4 py-4">
-        <div className="pointer-events-none absolute -right-8 -top-10 size-32 rounded-full bg-brand-gold/25 blur-2xl" />
-        <div className="pointer-events-none absolute -bottom-12 -left-6 size-28 rounded-full bg-brand-blue/40 blur-2xl" />
+      <div className="bg-brand-navy relative shrink-0 overflow-hidden px-4 py-4">
+        <div className="bg-brand-gold/25 pointer-events-none absolute -top-10 -right-8 size-32 rounded-full blur-2xl" />
+        <div className="bg-brand-blue/40 pointer-events-none absolute -bottom-12 -left-6 size-28 rounded-full blur-2xl" />
 
         <div className="relative flex items-center gap-3">
-          <div className="relative size-12 shrink-0 overflow-hidden rounded-full border-2 border-brand-gold bg-background/10">
+          <div className="border-brand-gold bg-background/10 relative size-12 shrink-0 overflow-hidden rounded-full border-2">
             <Image
               src={mascot}
               alt="Chat assistant mascot"
@@ -104,12 +104,12 @@ export function ChatWindow({
             />
           </div>
 
-          <div className="min-w-0 flex-1 leading-tight text-background">
-            <p className="truncate font-primary text-lg">{title}</p>
-            <p className="mt-1 flex items-center gap-1.5 text-[11px] text-background/75">
+          <div className="text-background min-w-0 flex-1 leading-tight">
+            <p className="truncate text-lg">{title}</p>
+            <p className="text-background/75 mt-1 flex items-center gap-1.5 text-[11px]">
               <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand-gold opacity-70" />
-                <span className="relative inline-flex size-2 rounded-full bg-brand-gold" />
+                <span className="bg-brand-gold absolute inline-flex size-full animate-ping rounded-full opacity-70" />
+                <span className="bg-brand-gold relative inline-flex size-2 rounded-full" />
               </span>
               {subtitle}
             </p>
@@ -122,7 +122,7 @@ export function ChatWindow({
               aria-label="Restart conversation"
               whileHover={{ rotate: -90 }}
               whileTap={{ scale: 0.9 }}
-              className="grid size-9 place-items-center rounded-full bg-background/10 text-background transition-colors hover:bg-background/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+              className="bg-background/10 text-background hover:bg-background/20 focus-visible:outline-brand-gold grid size-9 place-items-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -144,7 +144,7 @@ export function ChatWindow({
               aria-label="Close chat"
               whileHover={{ rotate: 90 }}
               whileTap={{ scale: 0.9 }}
-              className="grid size-9 place-items-center rounded-full bg-background/10 text-background transition-colors hover:bg-background/20 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-gold"
+              className="bg-background/10 text-background hover:bg-background/20 focus-visible:outline-brand-gold grid size-9 place-items-center rounded-full transition-colors focus-visible:outline-2 focus-visible:outline-offset-2"
             >
               <svg
                 viewBox="0 0 24 24"
@@ -164,7 +164,7 @@ export function ChatWindow({
       {/* Messages */}
       <div
         aria-live="polite"
-        className="min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain bg-brand-navy/4 px-3.5 py-4"
+        className="bg-brand-navy/4 min-h-0 flex-1 space-y-3 overflow-y-auto overscroll-contain px-3.5 py-4"
       >
         {messages.map((message) => {
           const isUser = message.role === 'user';
@@ -179,10 +179,10 @@ export function ChatWindow({
             >
               {!isUser && <BotAvatar mascot={mascot} />}
               <p
-                className={`max-w-[80%] whitespace-pre-wrap rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed ${
+                className={`max-w-[80%] rounded-2xl px-3.5 py-2.5 text-[13px] leading-relaxed whitespace-pre-wrap ${
                   isUser
-                    ? 'rounded-br-md bg-brand-navy text-background shadow-md shadow-brand-navy/20'
-                    : 'rounded-bl-md border border-border bg-background text-brand-navy shadow-sm'
+                    ? 'bg-brand-navy text-background shadow-brand-navy/20 rounded-br-md shadow-md'
+                    : 'border-border bg-background text-brand-navy rounded-bl-md border shadow-sm'
                 }`}
               >
                 {message.text}
@@ -210,7 +210,7 @@ export function ChatWindow({
                 }}
                 whileHover={{ y: -2 }}
                 whileTap={{ scale: 0.95 }}
-                className="rounded-full border border-brand-gold bg-background px-3 py-1.5 text-[12px] font-medium text-brand-navy transition-colors hover:bg-brand-gold hover:text-background"
+                className="border-brand-gold bg-background text-brand-navy hover:bg-brand-gold hover:text-background rounded-full border px-3 py-1.5 text-[12px] font-medium transition-colors"
               >
                 {reply}
               </motion.button>
@@ -226,11 +226,11 @@ export function ChatWindow({
             className="flex items-end gap-2"
           >
             <BotAvatar mascot={mascot} />
-            <span className="flex gap-1 rounded-2xl rounded-bl-md border border-border bg-background px-3.5 py-3 shadow-sm">
+            <span className="border-border bg-background flex gap-1 rounded-2xl rounded-bl-md border px-3.5 py-3 shadow-sm">
               {[0, 1, 2].map((i) => (
                 <motion.span
                   key={i}
-                  className="size-1.5 rounded-full bg-brand-gold"
+                  className="bg-brand-gold size-1.5 rounded-full"
                   animate={{ y: [0, -5, 0], opacity: [0.4, 1, 0.4] }}
                   transition={{
                     duration: 0.9,
@@ -250,7 +250,7 @@ export function ChatWindow({
       {/* Input */}
       <form
         onSubmit={submit}
-        className="flex shrink-0 items-center gap-2 border-t border-border bg-background p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+        className="border-border bg-background flex shrink-0 items-center gap-2 border-t p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
       >
         <input
           ref={inputRef}
@@ -261,7 +261,7 @@ export function ChatWindow({
           disabled={typing}
           enterKeyHint="send"
           autoComplete="off"
-          className="h-11 min-w-0 flex-1 rounded-full border border-border bg-brand-navy/4 px-4 text-[14px] text-foreground outline-none transition placeholder:text-text-secondary focus:border-brand-gold focus:ring-2 focus:ring-brand-gold/30 disabled:opacity-60 sm:text-[13px]"
+          className="border-border bg-brand-navy/4 text-foreground placeholder:text-text-secondary focus:border-brand-gold focus:ring-brand-gold/30 h-11 min-w-0 flex-1 rounded-full border px-4 text-[14px] transition outline-none focus:ring-2 disabled:opacity-60 sm:text-[13px]"
         />
 
         <motion.button
@@ -270,7 +270,7 @@ export function ChatWindow({
           aria-label="Send message"
           whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.9 }}
-          className="grid size-11 shrink-0 place-items-center rounded-full bg-brand-gold text-background shadow-md shadow-brand-gold/30 transition-colors hover:bg-brand-blue disabled:opacity-40 disabled:shadow-none"
+          className="bg-brand-gold text-background shadow-brand-gold/30 hover:bg-brand-blue grid size-11 shrink-0 place-items-center rounded-full shadow-md transition-colors disabled:opacity-40 disabled:shadow-none"
         >
           <svg
             viewBox="0 0 24 24"

@@ -1,11 +1,11 @@
-import type { Metadata } from "next";
-import PageBanner from "@/components/common/PageBanner";
-import StorySection from "@/components/common/StorySection";
-import EnquirySection from "@/components/common/EnquirySection";
-import LeadForm from "@/components/common/LeadForm";
-import AwardsList from "@/components/section/awards/AwardsList";
-import { awardsContent as c } from "@/data/awards";
-import PageHero from "@/components/common/inner-hero/main";
+import type { Metadata } from 'next';
+import PageBanner from '@/components/common/PageBanner';
+import StorySection from '@/components/common/StorySection';
+import EnquirySection from '@/components/common/EnquirySection';
+import LeadForm from '@/components/common/LeadForm';
+import AwardsList from '@/components/section/awards/AwardsList';
+import { awardsContent as c } from '@/data/awards';
+import PageHero from '@/components/common/inner-hero/main';
 
 // export const metadata: Metadata = {
 //   title: "Awards | Infinium Realty",

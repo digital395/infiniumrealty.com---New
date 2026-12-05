@@ -57,8 +57,21 @@ const dropdownVariants = {
 
 function ArrowIcon({ className = '' }: { className?: string }) {
   return (
-    <svg className={className} width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-      <path d="M5 12H19M13 6L19 12L13 18" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round" />
+    <svg
+      className={className}
+      width="16"
+      height="16"
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M5 12H19M13 6L19 12L13 18"
+        stroke="currentColor"
+        strokeWidth="1.7"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </svg>
   );
 }
@@ -75,7 +88,13 @@ function ChevronIcon({ open, className = '' }: { open: boolean; className?: stri
       transition={{ duration: 0.25, ease }}
       aria-hidden="true"
     >
-      <path d="M6 9L12 15L18 9" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" />
+      <path
+        d="M6 9L12 15L18 9"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
     </motion.svg>
   );
 }
@@ -135,7 +154,13 @@ function SmartLink({
 
   if (isExternalLink(href)) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" onClick={onClick} className={className}>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={onClick}
+        className={className}
+      >
         {children}
       </a>
     );
@@ -176,7 +201,7 @@ function SearchBox({
       <label htmlFor="menu-search" className="sr-only">
         Search
       </label>
-      <span className="pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 text-brand-gold">
+      <span className="text-brand-gold pointer-events-none absolute top-1/2 left-4 -translate-y-1/2">
         <SearchIcon />
       </span>
       <input
@@ -188,11 +213,11 @@ function SearchBox({
         autoComplete="off"
         enterKeyHint="search"
         placeholder="Search projects, pages…"
-        className="h-12 w-full rounded-none border border-white/15 bg-white/5 pl-12 pr-24 text-[15px] text-white outline-none transition-colors placeholder:text-white/50 focus:border-brand-gold focus:bg-white/10 [&::-webkit-search-cancel-button]:hidden"
+        className="focus:border-brand-gold h-12 w-full rounded-none border border-white/15 bg-white/5 pr-24 pl-12 text-[15px] text-white transition-colors outline-none placeholder:text-white/50 focus:bg-white/10 [&::-webkit-search-cancel-button]:hidden"
       />
       <button
         type="submit"
-        className="absolute right-1.5 top-1/2 h-9 -translate-y-1/2 bg-brand-gold px-4 text-[13px] font-semibold text-white transition-colors duration-300 hover:bg-white hover:text-[#173c70]"
+        className="bg-brand-gold absolute top-1/2 right-1.5 h-9 -translate-y-1/2 px-4 text-[13px] font-semibold text-white transition-colors duration-300 hover:bg-white hover:text-[#173c70]"
       >
         Search
       </button>
@@ -239,7 +264,12 @@ function DesktopDropdown({
 }) {
   return (
     <div className="relative" onMouseEnter={onOpen}>
-      <button type="button" onClick={onToggle} aria-expanded={open} className={`${navLinkClass} gap-2`}>
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={open}
+        className={`${navLinkClass} gap-2`}
+      >
         {item.label}
         <ChevronIcon open={open} />
         <motion.span
@@ -334,10 +364,13 @@ function DesktopMegaMenu({
           >
             <div className="grid grid-cols-3 gap-6 px-7 py-6">
               {item.children?.map((category, index) => (
-                <div key={category.label} className={index > 0 ? 'border-l border-white/10 pl-6' : ''}>
+                <div
+                  key={category.label}
+                  className={index > 0 ? 'border-l border-white/10 pl-6' : ''}
+                >
                   <div className="mb-4 flex items-center gap-3">
-                    <span className="h-0.5 w-5 bg-brand-gold" />
-                    <h3 className="text-[16px] font-semibold text-brand-gold">{category.label}</h3>
+                    <span className="bg-brand-gold h-0.5 w-5" />
+                    <h3 className="text-brand-gold text-[16px] font-semibold">{category.label}</h3>
                   </div>
 
                   <ul className="space-y-3">
@@ -350,7 +383,7 @@ function DesktopMegaMenu({
                         >
                           <span>{project.label}</span>
                           {project.href && (
-                            <ArrowIcon className="shrink-0 text-brand-gold opacity-0 transition-all group-hover:translate-x-1 group-hover:opacity-100" />
+                            <ArrowIcon className="text-brand-gold shrink-0 opacity-0 transition-all group-hover:translate-x-1 group-hover:opacity-100" />
                           )}
                         </SmartLink>
                       </li>
@@ -405,7 +438,11 @@ function DesktopNavigationItem({
     duration,
   };
 
-  return item.variant === 'mega-menu' ? <DesktopMegaMenu {...shared} /> : <DesktopDropdown {...shared} />;
+  return item.variant === 'mega-menu' ? (
+    <DesktopMegaMenu {...shared} />
+  ) : (
+    <DesktopDropdown {...shared} />
+  );
 }
 
 /* -------------------------------------------------------------------------- */
@@ -424,7 +461,11 @@ function FeaturedCard({
   const large = size === 'lg';
 
   return (
-    <SmartLink href={project.href} onClick={onClose} className="group relative block overflow-hidden bg-[#0e2347]">
+    <SmartLink
+      href={project.href}
+      onClick={onClose}
+      className="group relative block overflow-hidden bg-[#0e2347]"
+    >
       <div className={`relative ${large ? 'aspect-[4/3.4]' : 'aspect-[4/3.2]'}`}>
         <Image
           src={project.image}
@@ -435,18 +476,24 @@ function FeaturedCard({
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#0b1c3a]/90 via-[#0b1c3a]/15 to-transparent" />
 
-        <div className={`absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 ${large ? 'p-6' : 'p-3'}`}>
+        <div
+          className={`absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 ${large ? 'p-6' : 'p-3'}`}
+        >
           <div className="min-w-0">
-            <h3 className={`truncate font-semibold text-white ${large ? 'text-[26px] xl:text-[30px]' : 'text-[16px]'}`}>
+            <h3
+              className={`truncate font-semibold text-white ${large ? 'text-[26px] xl:text-[30px]' : 'text-[16px]'}`}
+            >
               {project.label}
             </h3>
-            <p className={`mt-0.5 truncate text-white/75 ${large ? 'text-[15px]' : 'text-[12px] leading-snug'}`}>
+            <p
+              className={`mt-0.5 truncate text-white/75 ${large ? 'text-[15px]' : 'text-[12px] leading-snug'}`}
+            >
               {project.location}
             </p>
           </div>
 
           <span
-            className={`flex shrink-0 items-center justify-center rounded-full bg-brand-gold text-white transition-transform duration-300 group-hover:translate-x-1 ${
+            className={`bg-brand-gold flex shrink-0 items-center justify-center rounded-full text-white transition-transform duration-300 group-hover:translate-x-1 ${
               large ? 'h-11 w-11' : 'h-8 w-8'
             }`}
           >
@@ -458,13 +505,19 @@ function FeaturedCard({
   );
 }
 
-function EnquiryButton({ onEnquiry, className = '' }: { onEnquiry: () => void; className?: string }) {
+function EnquiryButton({
+  onEnquiry,
+  className = '',
+}: {
+  onEnquiry: () => void;
+  className?: string;
+}) {
   return (
     <button
       type="button"
       onClick={onEnquiry}
       aria-label={navbarData.enquiry.ariaLabel}
-      className={`group inline-flex items-center justify-center gap-3 bg-brand-gold font-semibold text-white transition-colors duration-300 hover:bg-white hover:text-[#173c70] ${className}`}
+      className={`group bg-brand-gold inline-flex items-center justify-center gap-3 font-semibold text-white transition-colors duration-300 hover:bg-white hover:text-[#173c70] ${className}`}
     >
       <span>Enquire with us</span>
       <ArrowIcon className="transition-transform duration-300 group-hover:translate-x-1" />
@@ -522,7 +575,7 @@ function MobileNavigationItem({
           aria-label={`${open ? 'Close' : 'Open'} ${item.label}`}
           aria-expanded={open}
           onClick={() => onToggle(item.label)}
-          className="flex h-11 w-11 items-center justify-center rounded-full text-brand-gold transition-colors hover:bg-white/10"
+          className="text-brand-gold flex h-11 w-11 items-center justify-center rounded-full transition-colors hover:bg-white/10"
         >
           <ChevronIcon open={open} />
         </button>
@@ -542,8 +595,8 @@ function MobileNavigationItem({
                 child.children?.length ? (
                   <div key={child.label}>
                     <div className="mb-1 flex items-center gap-3">
-                      <span className="h-0.5 w-4 bg-brand-gold" />
-                      <p className="text-[14px] font-semibold text-brand-gold">{child.label}</p>
+                      <span className="bg-brand-gold h-0.5 w-4" />
+                      <p className="text-brand-gold text-[14px] font-semibold">{child.label}</p>
                     </div>
 
                     {child.children.map((grandChild) => (
@@ -600,13 +653,12 @@ function MenuOverlay({
   onEnquiry: () => void;
   onSearch: (query: string) => void;
   shouldReduceMotion: boolean | null;
-  
 }) {
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState('');
   const handleSearch = (query: string) => {
-  setSearchQuery(query);
-  onSearch(query);
-};
+    setSearchQuery(query);
+    onSearch(query);
+  };
   return (
     <AnimatePresence>
       {open && (
@@ -623,331 +675,202 @@ function MenuOverlay({
             className="fixed inset-0 z-[110] bg-[#0b1c3a]/60 backdrop-blur-[2px] lg:z-[80]"
           />
 
+          {/* ====================== DESKTOP: MEGA MENU ====================== */}
+          <motion.div
+            key="desktop-menu"
+            variants={menuVariants}
+            initial={shouldReduceMotion ? false : 'hidden'}
+            animate="visible"
+            exit="exit"
+            className="fixed top-[88px] right-[2%] z-[90] hidden max-h-[calc(100dvh-100px)] w-[980px] max-w-[calc(100vw-40px)] overflow-y-auto overscroll-contain bg-[#142f59] shadow-2xl shadow-black/30 lg:block xl:w-[1040px]"
+          >
+            {/* GOLD TOP LINE */}
+            <div className="from-brand-gold to-brand-gold h-1 w-full bg-gradient-to-r via-[#e8bd88]" />
 
-{/* ====================== DESKTOP: MEGA MENU ====================== */}
-<motion.div
-  key="desktop-menu"
-  variants={menuVariants}
-  initial={shouldReduceMotion ? false : "hidden"}
-  animate="visible"
-  exit="exit"
-  className="
-    fixed
-    top-[88px]
-    right-[2%]
-    z-[90]
-    hidden
-    lg:block
-    w-[980px]
-    xl:w-[1040px]
-    max-w-[calc(100vw-40px)]
-    max-h-[calc(100dvh-100px)]
-    overflow-y-auto
-    overscroll-contain
-    bg-[#142f59]
-    shadow-2xl
-    shadow-black/30
-  "
->
-  {/* GOLD TOP LINE */}
-  <div className="h-1 w-full bg-gradient-to-r from-brand-gold via-[#e8bd88] to-brand-gold" />
-
-  <div className="px-8 py-7 xl:px-10 xl:py-8">
-
-    {/* =========================================================
+            <div className="px-8 py-7 xl:px-10 xl:py-8">
+              {/* =========================================================
         SEARCH — FULL WIDTH
     ========================================================== */}
-    <motion.div
-      variants={itemVariants}
-      className="w-full"
-    >
-      <SearchBox
-        onSearch={handleSearch}
-        autoFocus
-      />
-    </motion.div>
+              <motion.div variants={itemVariants} className="w-full">
+                <SearchBox onSearch={handleSearch} autoFocus />
+              </motion.div>
 
-
-    {/* =========================================================
+              {/* =========================================================
         SEARCH RESULTS
     ========================================================== */}
-    {searchQuery.trim() && (
-      <motion.div
-        initial={{ opacity: 0, y: -5 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="
-          mt-3
-          w-full
-          border
-          border-white/10
-          bg-[#10294d]
-          p-4
-        "
-      >
-        {(() => {
-          const query = searchQuery.toLowerCase().trim();
+              {searchQuery.trim() && (
+                <motion.div
+                  initial={{ opacity: 0, y: -5 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  className="mt-3 w-full border border-white/10 bg-[#10294d] p-4"
+                >
+                  {(() => {
+                    const query = searchQuery.toLowerCase().trim();
 
-          const navigationResults = [
-            ...(navbarData.navigation || []),
-            ...(navbarData.menuNavigation || []),
-          ].filter((item) =>
-            item.label.toLowerCase().includes(query)
-          );
+                    const navigationResults = [
+                      ...(navbarData.navigation || []),
+                      ...(navbarData.menuNavigation || []),
+                    ].filter((item) => item.label.toLowerCase().includes(query));
 
-          const projectResults = (
-            navbarData.featuredProjects || []
-          ).filter((project) =>
-            project.label.toLowerCase().includes(query)
-          );
+                    const projectResults = (navbarData.featuredProjects || []).filter((project) =>
+                      project.label.toLowerCase().includes(query),
+                    );
 
-          const totalResults =
-            navigationResults.length + projectResults.length;
+                    const totalResults = navigationResults.length + projectResults.length;
 
-          if (totalResults === 0) {
-            return (
-              <div className="flex min-h-[90px] items-center justify-center">
-                <div className="text-center">
-                  <p className="text-[14px] font-medium text-white/80">
-                    No results found
-                  </p>
+                    if (totalResults === 0) {
+                      return (
+                        <div className="flex min-h-[90px] items-center justify-center">
+                          <div className="text-center">
+                            <p className="text-[14px] font-medium text-white/80">
+                              No results found
+                            </p>
 
-                  <p className="mt-1 text-[11px] text-white/40">
-                    Try searching for another page or project.
-                  </p>
-                </div>
-              </div>
-            );
-          }
+                            <p className="mt-1 text-[11px] text-white/40">
+                              Try searching for another page or project.
+                            </p>
+                          </div>
+                        </div>
+                      );
+                    }
 
-          return (
-            <div className="grid grid-cols-2 gap-6">
+                    return (
+                      <div className="grid grid-cols-2 gap-6">
+                        {/* PAGE RESULTS */}
+                        {navigationResults.length > 0 && (
+                          <div>
+                            <div className="mb-2 flex items-center gap-2">
+                              <span className="bg-brand-gold h-[2px] w-4" />
 
-              {/* PAGE RESULTS */}
-              {navigationResults.length > 0 && (
-                <div>
-                  <div className="mb-2 flex items-center gap-2">
-                    <span className="h-[2px] w-4 bg-brand-gold" />
+                              <span className="text-brand-gold text-[11px] font-semibold tracking-[0.12em] uppercase">
+                                Pages
+                              </span>
+                            </div>
 
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-gold">
-                      Pages
-                    </span>
-                  </div>
+                            <div className="flex flex-col">
+                              {navigationResults.map((item) => (
+                                <SmartLink
+                                  key={item.label}
+                                  href={item.href}
+                                  onClick={onClose}
+                                  className="group flex items-center justify-between border-b border-white/10 py-2.5 text-[14px] font-medium text-white transition-all hover:pl-2 hover:text-[#e8bd88]"
+                                >
+                                  <span>{item.label}</span>
 
-                  <div className="flex flex-col">
-                    {navigationResults.map((item) => (
-                      <SmartLink
-                        key={item.label}
-                        href={item.href}
-                        onClick={onClose}
-                        className="
-                          group
-                          flex
-                          items-center
-                          justify-between
-                          border-b
-                          border-white/10
-                          py-2.5
-                          text-[14px]
-                          font-medium
-                          text-white
-                          transition-all
-                          hover:pl-2
-                          hover:text-[#e8bd88]
-                        "
-                      >
-                        <span>{item.label}</span>
+                                  <ArrowIcon className="text-brand-gold opacity-0 transition-all group-hover:translate-x-1 group-hover:opacity-100" />
+                                </SmartLink>
+                              ))}
+                            </div>
+                          </div>
+                        )}
 
-                        <ArrowIcon
-                          className="
-                            text-brand-gold
-                            opacity-0
-                            transition-all
-                            group-hover:translate-x-1
-                            group-hover:opacity-100
-                          "
-                        />
-                      </SmartLink>
-                    ))}
-                  </div>
-                </div>
-              )}
+                        {/* PROJECT RESULTS */}
+                        {projectResults.length > 0 && (
+                          <div>
+                            <div className="mb-2 flex items-center gap-2">
+                              <span className="bg-brand-gold h-[2px] w-4" />
 
-              {/* PROJECT RESULTS */}
-              {projectResults.length > 0 && (
-                <div>
-                  <div className="mb-2 flex items-center gap-2">
-                    <span className="h-[2px] w-4 bg-brand-gold" />
+                              <span className="text-brand-gold text-[11px] font-semibold tracking-[0.12em] uppercase">
+                                Projects
+                              </span>
+                            </div>
 
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-gold">
-                      Projects
-                    </span>
-                  </div>
-
-                  <div className="flex flex-col">
-                    {projectResults.map((project) => (
-                      <div
-                        key={project.label}
-                        className="border-b border-white/10"
-                      >
-                        <FeaturedCard
-                          project={project}
-                          onClose={onClose}
-                          size="sm"
-                        />
+                            <div className="flex flex-col">
+                              {projectResults.map((project) => (
+                                <div key={project.label} className="border-b border-white/10">
+                                  <FeaturedCard project={project} onClose={onClose} size="sm" />
+                                </div>
+                              ))}
+                            </div>
+                          </div>
+                        )}
                       </div>
-                    ))}
-                  </div>
-                </div>
+                    );
+                  })()}
+                </motion.div>
               )}
-            </div>
-          );
-        })()}
-      </motion.div>
-    )}
 
-
-    {/* =========================================================
+              {/* =========================================================
         NORMAL MENU CONTENT
         Hide while searching
     ========================================================== */}
-    {!searchQuery.trim() && (
-      <div className="mt-8 grid grid-cols-[0.85fr_1.15fr] gap-10">
-
-        {/* =======================================================
+              {!searchQuery.trim() && (
+                <div className="mt-8 grid grid-cols-[0.85fr_1.15fr] gap-10">
+                  {/* =======================================================
             LEFT — QUICK LINKS
         ======================================================== */}
-        <div className="flex flex-col">
+                  <div className="flex flex-col">
+                    {/* HEADING */}
+                    <motion.div variants={itemVariants} className="mb-4 flex items-center gap-3">
+                      <span className="bg-brand-gold h-[2px] w-5" />
 
-          {/* HEADING */}
-          <motion.div
-            variants={itemVariants}
-            className="mb-4 flex items-center gap-3"
-          >
-            <span className="h-[2px] w-5 bg-brand-gold" />
+                      <h2 className="text-brand-gold text-[14px] font-semibold tracking-[0.12em] uppercase">
+                        Quick Links
+                      </h2>
+                    </motion.div>
 
-            <h2 className="text-[14px] font-semibold uppercase tracking-[0.12em] text-brand-gold">
-              Quick Links
-            </h2>
-          </motion.div>
+                    {/* LINKS */}
+                    <nav aria-label="More pages" className="flex flex-col">
+                      {navbarData.menuNavigation.map((item) => (
+                        <motion.div key={item.label} variants={itemVariants}>
+                          <SmartLink
+                            href={item.href}
+                            onClick={onClose}
+                            className="group flex items-center justify-between border-b border-white/10 py-3 text-[18px] leading-tight font-semibold text-white transition-all duration-300 hover:pl-2 hover:text-[#e8bd88]"
+                          >
+                            <span>{item.label}</span>
 
+                            <ArrowIcon className="text-brand-gold opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100" />
+                          </SmartLink>
+                        </motion.div>
+                      ))}
+                    </nav>
 
-          {/* LINKS */}
-          <nav
-            aria-label="More pages"
-            className="flex flex-col"
-          >
-            {navbarData.menuNavigation.map((item) => (
-              <motion.div
-                key={item.label}
-                variants={itemVariants}
-              >
-                <SmartLink
-                  href={item.href}
-                  onClick={onClose}
-                  className="
-                    group
-                    flex
-                    items-center
-                    justify-between
-                    border-b
-                    border-white/10
-                    py-3
-                    text-[18px]
-                    font-semibold
-                    leading-tight
-                    text-white
-                    transition-all
-                    duration-300
-                    hover:pl-2
-                    hover:text-[#e8bd88]
-                  "
-                >
-                  <span>{item.label}</span>
+                    {/* ENQUIRY */}
+                    <motion.div variants={itemVariants} className="mt-7">
+                      <EnquiryButton onEnquiry={onEnquiry} className="h-11 px-6 text-[15px]" />
+                    </motion.div>
+                  </div>
 
-                  <ArrowIcon
-                    className="
-                      text-brand-gold
-                      opacity-0
-                      transition-all
-                      duration-300
-                      group-hover:translate-x-1
-                      group-hover:opacity-100
-                    "
-                  />
-                </SmartLink>
-              </motion.div>
-            ))}
-          </nav>
-
-
-          {/* ENQUIRY */}
-          <motion.div
-            variants={itemVariants}
-            className="mt-7"
-          >
-            <EnquiryButton
-              onEnquiry={onEnquiry}
-              className="h-11 px-6 text-[15px]"
-            />
-          </motion.div>
-        </div>
-
-
-        {/* =======================================================
+                  {/* =======================================================
             RIGHT — FEATURED PROJECTS
         ======================================================== */}
-        <div>
+                  <div>
+                    {/* HEADING */}
+                    <motion.div
+                      variants={itemVariants}
+                      className="mb-5 flex items-center justify-between"
+                    >
+                      <div className="flex items-center gap-3">
+                        <span className="bg-brand-gold h-[2px] w-5" />
 
-          {/* HEADING */}
-          <motion.div
-            variants={itemVariants}
-            className="mb-5 flex items-center justify-between"
-          >
-            <div className="flex items-center gap-3">
-              <span className="h-[2px] w-5 bg-brand-gold" />
+                        <h2 className="text-brand-gold text-[16px] font-semibold">
+                          Featured Projects
+                        </h2>
+                      </div>
 
-              <h2 className="text-[16px] font-semibold text-brand-gold">
-                Featured Projects
-              </h2>
+                      <SmartLink
+                        href="/projects"
+                        onClick={onClose}
+                        className="text-[14px] font-semibold text-white transition-colors hover:text-[#e8bd88]"
+                      >
+                        View all
+                      </SmartLink>
+                    </motion.div>
+
+                    {/* PROJECT CARDS */}
+                    <div className="grid grid-cols-2 gap-4">
+                      {navbarData.featuredProjects.map((project) => (
+                        <motion.div key={project.label} variants={itemVariants}>
+                          <FeaturedCard project={project} onClose={onClose} size="sm" />
+                        </motion.div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              )}
             </div>
-
-            <SmartLink
-              href="/projects"
-              onClick={onClose}
-              className="
-                text-[14px]
-                font-semibold
-                text-white
-                transition-colors
-                hover:text-[#e8bd88]
-              "
-            >
-              View all
-            </SmartLink>
           </motion.div>
-
-
-          {/* PROJECT CARDS */}
-          <div className="grid grid-cols-2 gap-4">
-            {navbarData.featuredProjects.map((project) => (
-              <motion.div
-                key={project.label}
-                variants={itemVariants}
-              >
-                <FeaturedCard
-                  project={project}
-                  onClose={onClose}
-                  size="sm"
-                />
-              </motion.div>
-            ))}
-          </div>
-        </div>
-
-      </div>
-    )}
-  </div>
-</motion.div>
 
           {/* ====================== PHONE: right slide-in drawer above navbar ====================== */}
           <motion.aside
@@ -957,16 +880,16 @@ function MenuOverlay({
             initial={shouldReduceMotion ? false : 'hidden'}
             animate="visible"
             exit="exit"
-            className="
-              fixed inset-y-0 right-0 z-[120] lg:hidden
-              flex h-dvh w-[90%] max-w-[380px] flex-col
-              bg-[#142f59]
-              shadow-[-20px_0_60px_rgba(11,28,58,0.45)]
-            "
+            className="fixed inset-y-0 right-0 z-[120] flex h-dvh w-[90%] max-w-[380px] flex-col bg-[#142f59] shadow-[-20px_0_60px_rgba(11,28,58,0.45)] lg:hidden"
           >
             {/* Top bar: logo + close */}
             <div className="flex h-[76px] shrink-0 items-center justify-between border-b border-[#173c70]/10 bg-white px-5">
-              <Link href={navbarData.logo.href} aria-label={navbarData.logo.alt} onClick={onClose} className="w-[120px]">
+              <Link
+                href={navbarData.logo.href}
+                aria-label={navbarData.logo.alt}
+                onClick={onClose}
+                className="w-[120px]"
+              >
                 <Image
                   src={navbarData.logo.src}
                   alt={navbarData.logo.alt}
@@ -980,13 +903,13 @@ function MenuOverlay({
                 type="button"
                 aria-label={navbarData.accessibility.closeMenu}
                 onClick={onClose}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-brand-navy text-brand-navy transition-all duration-300 hover:border-brand-gold hover:bg-brand-gold hover:text-white"
+                className="border-brand-navy text-brand-navy hover:border-brand-gold hover:bg-brand-gold flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-300 hover:text-white"
               >
                 <MenuIcon open />
               </button>
             </div>
 
-            <div className="h-1 w-full shrink-0 bg-gradient-to-r from-brand-gold via-[#e8bd88] to-brand-gold" />
+            <div className="from-brand-gold to-brand-gold h-1 w-full shrink-0 bg-gradient-to-r via-[#e8bd88]" />
 
             {/* Scrollable content */}
             <div className="flex-1 overflow-y-auto overscroll-contain px-5 pt-4 pb-8">
@@ -1024,16 +947,20 @@ function MenuOverlay({
               <motion.div variants={itemVariants} className="mt-7">
                 <div className="mb-3 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <span className="h-0.5 w-5 bg-brand-gold" />
-                    <h2 className="text-[16px] font-semibold text-brand-gold">Featured projects</h2>
+                    <span className="bg-brand-gold h-0.5 w-5" />
+                    <h2 className="text-brand-gold text-[16px] font-semibold">Featured projects</h2>
                   </div>
 
-                  <SmartLink href="/projects" onClick={onClose} className="text-[14px] font-semibold text-white">
+                  <SmartLink
+                    href="/projects"
+                    onClick={onClose}
+                    className="text-[14px] font-semibold text-white"
+                  >
                     View all
                   </SmartLink>
                 </div>
 
-                <div className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                <div className="-mx-5 flex snap-x snap-mandatory [scrollbar-width:none] gap-3 overflow-x-auto px-5 pb-2 [&::-webkit-scrollbar]:hidden">
                   {navbarData.featuredProjects.map((project) => (
                     <div key={project.label} className="w-[72%] shrink-0 snap-start">
                       <FeaturedCard project={project} onClose={onClose} size="sm" />
@@ -1143,17 +1070,13 @@ export default function Navbar() {
         onMouseLeave={() => {
           if (!menuOpen) setOpenItem(null);
         }}
-        className={`
-          font-secondary fixed inset-x-0 top-0 z-[100]
-          border-b transition-all duration-500
-          ${
-            menuOpen
-              ? 'border-[#173c70]/10 bg-white shadow-none'
-              : isScrolled
-                ? 'border-white/50 bg-white/30 shadow-[0_8px_30px_rgba(23,60,112,0.10)] backdrop-blur-2xl'
-                : 'border-transparent bg-transparent shadow-none'
-          }
-        `}
+        className={`font-secondary fixed inset-x-0 top-0 z-[100] border-b transition-all duration-500 ${
+          menuOpen
+            ? 'border-[#173c70]/10 bg-white shadow-none'
+            : isScrolled
+              ? 'border-white/50 bg-white/30 shadow-[0_8px_30px_rgba(23,60,112,0.10)] backdrop-blur-2xl'
+              : 'border-transparent bg-transparent shadow-none'
+        } `}
       >
         <div className="mx-auto flex h-[76px] w-full max-w-[1640px] items-center justify-between gap-4 px-4 sm:px-7 lg:h-[88px] lg:px-[3.2%]">
           {/* Logo */}
@@ -1200,7 +1123,9 @@ export default function Navbar() {
             {/* Desktop MENU button */}
             <button
               type="button"
-              aria-label={menuOpen ? navbarData.accessibility.closeMenu : navbarData.accessibility.openMenu}
+              aria-label={
+                menuOpen ? navbarData.accessibility.closeMenu : navbarData.accessibility.openMenu
+              }
               aria-expanded={menuOpen}
               onClick={toggleMenu}
               className={`${menuButtonClass} hidden h-[40px] gap-3 bg-white/10 px-4 text-[12px] tracking-wide lg:flex`}
@@ -1212,7 +1137,9 @@ export default function Navbar() {
             {/* Mobile MENU icon */}
             <button
               type="button"
-              aria-label={menuOpen ? navbarData.accessibility.closeMenu : navbarData.accessibility.openMenu}
+              aria-label={
+                menuOpen ? navbarData.accessibility.closeMenu : navbarData.accessibility.openMenu
+              }
               aria-expanded={menuOpen}
               onClick={toggleMenu}
               className={`${menuButtonClass} flex h-11 w-11 rounded-full bg-transparent lg:hidden`}

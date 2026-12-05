@@ -1,5 +1,5 @@
-import Link from "next/link";
-import type { ReactNode } from "react";
+import Link from 'next/link';
+import type { ReactNode } from 'react';
 
 function isExternalLink(href: string) {
   return /^https?:\/\//i.test(href);
@@ -18,7 +18,7 @@ export default function SmartLink({
 }) {
   if (!href) {
     return (
-      <span aria-disabled="true" className={`${className ?? ""} cursor-not-allowed opacity-50`}>
+      <span aria-disabled="true" className={`${className ?? ''} cursor-not-allowed opacity-50`}>
         {children}
       </span>
     );
@@ -26,7 +26,13 @@ export default function SmartLink({
 
   if (isExternalLink(href)) {
     return (
-      <a href={href} target="_blank" rel="noopener noreferrer" onClick={onClick} className={className}>
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        onClick={onClick}
+        className={className}
+      >
         {children}
       </a>
     );

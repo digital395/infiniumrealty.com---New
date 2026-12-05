@@ -1,14 +1,7 @@
-
 'use client';
 
 import Image from 'next/image';
-import {
-  LazyMotion,
-  domAnimation,
-  m,
-  useReducedMotion,
-  type Variants,
-} from 'framer-motion';
+import { LazyMotion, domAnimation, m, useReducedMotion, type Variants } from 'framer-motion';
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -154,19 +147,10 @@ const viewport = {
    REUSABLE HEADING LINE
 ------------------------------------------ */
 
-function MaskLine({
-  children,
-  className = '',
-}: {
-  children: React.ReactNode;
-  className?: string;
-}) {
+function MaskLine({ children, className = '' }: { children: React.ReactNode; className?: string }) {
   return (
-    <span className="block overflow-hidden pb-[0.06em] -mb-[0.06em]">
-      <m.span
-        variants={headingLine}
-        className={`block ${className}`}
-      >
+    <span className="-mb-[0.06em] block overflow-hidden pb-[0.06em]">
+      <m.span variants={headingLine} className={`block ${className}`}>
         {children}
       </m.span>
     </span>
@@ -186,25 +170,15 @@ export default function About({ data }: AboutProps) {
   return (
     <LazyMotion features={domAnimation} strict>
       <section className="relative w-full overflow-hidden bg-white px-5 pt-16 pb-12 sm:px-8 sm:pt-20 sm:pb-16 lg:px-[2.5vw] lg:pt-[5vw] lg:pb-[3vw]">
-
         <div className="mx-auto w-full max-w-[1600px]">
-
           {/* =====================================
               INTRODUCTION
           ====================================== */}
 
-          <m.div
-            variants={sectionReveal}
-            initial={initial}
-            whileInView="show"
-            viewport={viewport}
-          >
+          <m.div variants={sectionReveal} initial={initial} whileInView="show" viewport={viewport}>
             {/* Eyebrow */}
             <div className="flex items-center gap-3">
-              <m.span
-                variants={lineReveal}
-                className="h-px w-8 origin-left bg-[#bb8753] sm:w-10"
-              />
+              <m.span variants={lineReveal} className="h-px w-8 origin-left bg-[#bb8753] sm:w-10" />
 
               <m.p
                 variants={fadeUp}
@@ -219,17 +193,11 @@ export default function About({ data }: AboutProps) {
               variants={contentReveal}
               className="font-primary mt-6 max-w-[1100px] text-[clamp(43px,7vw,78px)] leading-[1.04] font-normal tracking-[-0.045em] text-[#172441] sm:mt-7 lg:mt-[2vw]"
             >
-              <MaskLine>
-                {data.heading.lineOne}
-              </MaskLine>
+              <MaskLine>{data.heading.lineOne}</MaskLine>
 
-              <MaskLine>
-                {data.heading.lineTwo}
-              </MaskLine>
+              <MaskLine>{data.heading.lineTwo}</MaskLine>
 
-              <MaskLine className="text-[#bb8753]">
-                {data.heading.lineThree}
-              </MaskLine>
+              <MaskLine className="text-[#bb8753]">{data.heading.lineThree}</MaskLine>
             </m.h1>
 
             {/* Intro description */}
@@ -246,7 +214,6 @@ export default function About({ data }: AboutProps) {
           ====================================== */}
 
           <div className="mt-12 grid grid-cols-1 items-center gap-11 sm:mt-16 sm:gap-14 lg:mt-[5vw] lg:grid-cols-[48%_52%] lg:gap-0">
-
             {/* IMAGE */}
 
             <m.div
@@ -257,18 +224,13 @@ export default function About({ data }: AboutProps) {
               className="relative w-full lg:pr-[5vw]"
             >
               <div className="relative">
-
                 {/* Decorative frame */}
                 <div className="pointer-events-none absolute inset-0 translate-x-2 translate-y-2 border border-[#bb8753]/50 sm:translate-x-4 sm:translate-y-4" />
 
                 {/* Image container */}
                 <div className="relative aspect-[1.05/1] w-full overflow-hidden bg-[#172441] sm:aspect-[1.15/1] lg:aspect-[1.08/1]">
-
                   {/* Image zoom */}
-                  <m.div
-                    variants={imageScale}
-                    className="absolute inset-0"
-                  >
+                  <m.div variants={imageScale} className="absolute inset-0">
                     <Image
                       src={data.image}
                       alt={data.imageAlt}
@@ -324,10 +286,7 @@ export default function About({ data }: AboutProps) {
             >
               {/* Eyebrow */}
               <div className="flex items-center gap-3">
-                <m.span
-                  variants={lineReveal}
-                  className="h-px w-7 origin-left bg-[#bb8753]"
-                />
+                <m.span variants={lineReveal} className="h-px w-7 origin-left bg-[#bb8753]" />
 
                 <m.p
                   variants={fadeUp}
@@ -342,17 +301,11 @@ export default function About({ data }: AboutProps) {
                 variants={contentReveal}
                 className="font-primary mt-6 max-w-[650px] text-[clamp(36px,5vw,56px)] leading-[1.09] font-normal tracking-[-0.04em] text-[#172441] sm:mt-7 lg:mt-[2vw]"
               >
-                <MaskLine>
-                  {data.content.heading.lineOne}
-                </MaskLine>
+                <MaskLine>{data.content.heading.lineOne}</MaskLine>
 
-                <MaskLine className="text-[#bb8753]">
-                  {data.content.heading.lineTwo}
-                </MaskLine>
+                <MaskLine className="text-[#bb8753]">{data.content.heading.lineTwo}</MaskLine>
 
-                <MaskLine>
-                  {data.content.heading.lineThree}
-                </MaskLine>
+                <MaskLine>{data.content.heading.lineThree}</MaskLine>
               </m.h2>
 
               {/* Paragraphs */}
@@ -369,15 +322,11 @@ export default function About({ data }: AboutProps) {
               </div>
 
               {/* Closing statement */}
-              <m.div
-                variants={fadeUp}
-                className="relative mt-8 pl-4 sm:mt-9 sm:pl-5 lg:mt-[2.5vw]"
-              >
+              <m.div variants={fadeUp} className="relative mt-8 pl-4 sm:mt-9 sm:pl-5 lg:mt-[2.5vw]">
                 <span className="absolute top-0 bottom-0 left-0 w-px bg-[#bb8753]" />
 
                 <p className="font-primary max-w-[560px] text-[20px] leading-[1.4] tracking-[-0.3px] text-[#172441] sm:text-[24px] lg:text-[26px]">
                   {data.content.closingStatement.lineOne}{' '}
-
                   <span className="relative inline-block text-[#bb8753]">
                     {data.content.closingStatement.lineTwo}
 
@@ -392,54 +341,54 @@ export default function About({ data }: AboutProps) {
               PHILOSOPHY
           ====================================== */}
 
-<m.div
-  variants={sectionReveal}
-  initial={initial}
-  whileInView="show"
-  viewport={viewport}
-  className="relative mt-16 pt-8 sm:mt-20 sm:pt-10 lg:mt-[4vw] lg:pt-[2vw]"
->
-  {/* Top divider */}
-  <m.span
-    variants={lineReveal}
-    className="absolute top-0 left-0 h-px w-full origin-left bg-[#172441]/15"
-  />
+          <m.div
+            variants={sectionReveal}
+            initial={initial}
+            whileInView="show"
+            viewport={viewport}
+            className="relative mt-16 pt-8 sm:mt-20 sm:pt-10 lg:mt-[4vw] lg:pt-[2vw]"
+          >
+            {/* Top divider */}
+            <m.span
+              variants={lineReveal}
+              className="absolute top-0 left-0 h-px w-full origin-left bg-[#172441]/15"
+            />
 
-  <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-0">
-    {data.philosophy.map((item, index) => (
-      <m.div
-        key={item.number}
-        variants={fadeUp}
-        className={`group relative ${
-          index === 0
-            ? 'sm:border-r sm:border-[#172441]/10 sm:pr-6 lg:pr-[3vw]'
-            : index === data.philosophy.length - 1
-              ? 'sm:pl-6 lg:pl-[3vw]'
-              : 'sm:border-r sm:border-[#172441]/10 sm:px-6 lg:px-[3vw]'
-        }`}
-      >
-        {/* Title */}
-        <div className="flex items-center gap-2.5">
-          <span className="font-secondary flex h-5 min-w-5 items-center justify-center bg-[#bb8753] px-1 text-[9px] font-medium leading-none tracking-[0.02em] text-white">
-            {item.number}
-          </span>
+            <div className="grid grid-cols-1 gap-8 sm:grid-cols-3 sm:gap-0">
+              {data.philosophy.map((item, index) => (
+                <m.div
+                  key={item.number}
+                  variants={fadeUp}
+                  className={`group relative ${
+                    index === 0
+                      ? 'sm:border-r sm:border-[#172441]/10 sm:pr-6 lg:pr-[3vw]'
+                      : index === data.philosophy.length - 1
+                        ? 'sm:pl-6 lg:pl-[3vw]'
+                        : 'sm:border-r sm:border-[#172441]/10 sm:px-6 lg:px-[3vw]'
+                  }`}
+                >
+                  {/* Title */}
+                  <div className="flex items-center gap-2.5">
+                    <span className="font-secondary flex h-5 min-w-5 items-center justify-center bg-[#bb8753] px-1 text-[9px] leading-none font-medium tracking-[0.02em] text-white">
+                      {item.number}
+                    </span>
 
-          <p className="font-secondary text-[10px] tracking-[0.16em] text-[#4f5360] uppercase transition-colors duration-300 group-hover:text-[#bb8753] sm:text-[11px] lg:text-[12px]">
-            {item.title}
-          </p>
-        </div>
+                    <p className="font-secondary text-[10px] tracking-[0.16em] text-[#4f5360] uppercase transition-colors duration-300 group-hover:text-[#bb8753] sm:text-[11px] lg:text-[12px]">
+                      {item.title}
+                    </p>
+                  </div>
 
-        {/* Description */}
-        <p className="font-primary mt-4 max-w-[330px] text-[20px] leading-[1.35] tracking-[-0.02em] text-[#172441] sm:text-[21px] lg:text-[23px]">
-          {item.description}
-        </p>
+                  {/* Description */}
+                  <p className="font-primary mt-4 max-w-[330px] text-[20px] leading-[1.35] tracking-[-0.02em] text-[#172441] sm:text-[21px] lg:text-[23px]">
+                    {item.description}
+                  </p>
 
-        {/* Small accent */}
-        <span className="relative mt-6 block h-px w-8 bg-[#bb8753] transition-[width] duration-300 ease-out group-hover:w-12" />
-      </m.div>
-    ))}
-  </div>
-</m.div>
+                  {/* Small accent */}
+                  <span className="relative mt-6 block h-px w-8 bg-[#bb8753] transition-[width] duration-300 ease-out group-hover:w-12" />
+                </m.div>
+              ))}
+            </div>
+          </m.div>
         </div>
       </section>
     </LazyMotion>

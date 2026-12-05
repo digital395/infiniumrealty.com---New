@@ -1,7 +1,6 @@
 @import 'tailwindcss';
 @import '../styles/typography.css';
 
-@custom-variant dark (&:is(.dark *));
 :root {
   /* Brand */
   --brand-navy: #171d4b;
@@ -9,15 +8,13 @@
   --brand-gold: #d89a5b;
 
   /* Semantic */
-  /* --background: #F4EBE4; */
   --background: #ffffff;
   --foreground: #171717;
   --text-secondary: #6b7280;
   --border: #e5e7eb;
 
   /* Typography */
-  --font-primary-family: 'Top Luxury', serif;
-  --font-secondary-family: 'Einer Grotesk', sans-serif;
+  --font-einer: 'Einer Grotesk', sans-serif;
 }
 
 @theme inline {
@@ -29,21 +26,38 @@
   --color-text-secondary: var(--text-secondary);
   --color-border: var(--border);
 
-  --font-primary: var(--font-primary-family);
-  --font-secondary: var(--font-secondary-family);
+  /* Tailwind font-primary */
+  --font-primary: var(--font-einer);
+
   --animate-marquee: marquee var(--duration) infinite linear;
   --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;
+}
+
+/* Global Einer Grotesk */
+html,
+body {
+  width: 100%;
+  max-width: 100%;
+  overflow-x: clip;
+  font-family: 'Einer Grotesk', sans-serif;
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-html,
 body {
-  width: 100%;
-  max-width: 100%;
-  overflow-x: clip;
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Explicit utility */
+.font-primary {
+  font-family: 'Einer Grotesk', sans-serif;
 }
 
 *,
@@ -51,10 +65,12 @@ body {
 *::after {
   box-sizing: border-box;
 }
+
 @keyframes marquee {
   from {
     transform: translateX(0);
   }
+
   to {
     transform: translateX(calc(-100% - var(--gap)));
   }
@@ -64,26 +80,10 @@ body {
   from {
     transform: translateY(0);
   }
+
   to {
     transform: translateY(calc(-100% - var(--gap)));
   }
-}
-body {
-  margin: 0;
-  background: var(--background);
-  color: var(--foreground);
-  font-family: var(--font-primary-family);
-  font-weight: 400;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-}
-
-.font-primary {
-  font-family: var(--font-primary-family);
-}
-
-.font-secondary {
-  font-family: var(--font-secondary-family);
 }
 
 @keyframes buildingRise {

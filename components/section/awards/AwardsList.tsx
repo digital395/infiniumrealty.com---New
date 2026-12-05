@@ -1,16 +1,16 @@
-"use client";
+'use client';
 
-import { useMemo, useState } from "react";
-import Image from "next/image";
-import DepthCarousel from "@/components/ui/DepthCarousel";
-import AwardDetails from "./AwardDetails";
-import { awardFrameSrc, type Award } from "@/data/awards";
+import { useMemo, useState } from 'react';
+import Image from 'next/image';
+import DepthCarousel from '@/components/ui/DepthCarousel';
+import AwardDetails from './AwardDetails';
+import { awardFrameSrc, type Award } from '@/data/awards';
 
 // Shown when an award has no image yet
 const PLACEHOLDER =
-  "data:image/svg+xml;utf8," +
+  'data:image/svg+xml;utf8,' +
   encodeURIComponent(
-    "<svg xmlns='http://www.w3.org/2000/svg' width='568' height='455'><rect width='100%' height='100%' fill='#e5e5e5'/><text x='50%' y='50%' fill='#737373' font-family='sans-serif' font-size='18' text-anchor='middle'>AWARD IMAGE</text></svg>"
+    "<svg xmlns='http://www.w3.org/2000/svg' width='568' height='455'><rect width='100%' height='100%' fill='#e5e5e5'/><text x='50%' y='50%' fill='#737373' font-family='sans-serif' font-size='18' text-anchor='middle'>AWARD IMAGE</text></svg>",
   );
 
 export default function AwardsList({ awards }: { awards: Award[] }) {
@@ -23,14 +23,14 @@ export default function AwardsList({ awards }: { awards: Award[] }) {
         image: a.image.src ?? PLACEHOLDER,
         alt: a.image.alt || a.title,
       })),
-    [awards]
+    [awards],
   );
 
   if (!awards.length) return null;
 
   return (
-    <section className="bg-[#f4ebe4] px-4 pb-14 pt-8 md:pb-20 md:pt-14">
-    <div className="mx-auto grid max-w-7xl overflow-hidden rounded-2xl bg-white shadow-md md:grid-cols-2">
+    <section className="bg-[#f4ebe4] px-4 pt-8 pb-14 md:pt-14 md:pb-20">
+      <div className="mx-auto grid max-w-7xl overflow-hidden rounded-2xl bg-white shadow-md md:grid-cols-2">
         {/* Left: blue frame background + carousel */}
         <div className="relative isolate min-h-[320px] bg-[#1b1784] md:min-h-[460px]">
           <Image

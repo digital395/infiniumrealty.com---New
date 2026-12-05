@@ -210,7 +210,7 @@ export default function AnimationSlides({
                 <motion.span
                   variants={v.rise}
                   aria-hidden
-                  className="absolute font-primary font-light text-white italic"
+                  className="font-primary absolute font-light text-white italic"
                   style={{ top: d(-10), left: 0, fontSize: d(165), lineHeight: 0.78 }}
                 >
                   I
@@ -322,7 +322,7 @@ export default function AnimationSlides({
                 <motion.span
                   variants={v.rise}
                   aria-hidden
-                  className="shrink-0 font-primary font-light text-white italic"
+                  className="font-primary shrink-0 font-light text-white italic"
                   style={{ fontSize: m(105, 0, 150), lineHeight: 0.7, marginTop: m(6) }}
                 >
                   I

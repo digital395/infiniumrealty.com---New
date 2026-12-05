@@ -1,8 +1,8 @@
-import { motion } from "framer-motion";
-import type { NavItem } from "@/data/navbar";
-import SmartLink from "./SmartLink";
-import { ease } from "./animation";
-import { navLinkClass } from "./constants";
+import { motion } from 'framer-motion';
+import type { NavItem } from '@/data/navbar';
+import SmartLink from './SmartLink';
+import { ease } from './animation';
+import { navLinkClass } from './constants';
 
 export default function DesktopLink({ item, onClick }: { item: NavItem; onClick: () => void }) {
   return (

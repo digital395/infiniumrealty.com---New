@@ -1,15 +1,13 @@
 export const nriData = {
   hero: {
-   title: 'NRI',
-  breadcrumb: [
-    { label: 'Home', href: '/' },
-    { label: 'NRI', href: '/nri' },
-  ],
-},
+    title: 'NRI',
+    breadcrumb: [
+      { label: 'Home', href: '/' },
+      { label: 'NRI', href: '/nri' },
+    ],
+  },
 
-
-
-    contact: {
+  contact: {
     eyebrow: 'GET IN TOUCH',
 
     heading: {

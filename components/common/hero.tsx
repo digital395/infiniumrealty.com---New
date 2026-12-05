@@ -27,24 +27,21 @@ export default function Hero({
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <section
-      className="relative flex min-h-70 w-full items-center justify-center overflow-hidden bg-cover bg-center bg-no-repeat sm:min-h-80 md:min-h-90 lg:min-h-100"
-    
-    >
-        <div
-    className="absolute inset-0 bg-cover bg-center bg-no-repeat max-md:hidden"
-    style={{
-      backgroundImage: `url('${backgroundImage}')`,
-    }}
-  />
+    <section className="relative flex min-h-70 w-full items-center justify-center overflow-hidden bg-cover bg-center bg-no-repeat sm:min-h-80 md:min-h-90 lg:min-h-100">
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat max-md:hidden"
+        style={{
+          backgroundImage: `url('${backgroundImage}')`,
+        }}
+      />
 
-  {/* Mobile image */}
-  <div
-    className="absolute inset-0 bg-cover bg-center bg-no-repeat md:hidden"
-    style={{
-      backgroundImage: `url('${mobileBackgroundImage ?? backgroundImage}')`,
-    }}
-  />
+      {/* Mobile image */}
+      <div
+        className="absolute inset-0 bg-cover bg-center bg-no-repeat md:hidden"
+        style={{
+          backgroundImage: `url('${mobileBackgroundImage ?? backgroundImage}')`,
+        }}
+      />
       {/* Background fade-in */}
       <motion.div
         initial={shouldReduceMotion ? false : { opacity: 0 }}
@@ -79,7 +76,7 @@ export default function Hero({
             delay: 0.2,
             ease: easeInOut,
           }}
-          className="font-primary text-brand-navy text-[44px] leading-[1.05] font-normal tracking-[-1.5px] sm:text-[52px] md:text-[60px] lg:text-[68px]"
+          className="text-brand-navy text-[44px] leading-[1.05] font-normal tracking-[-1.5px] sm:text-[52px] md:text-[60px] lg:text-[68px]"
         >
           {title}
         </motion.h1>

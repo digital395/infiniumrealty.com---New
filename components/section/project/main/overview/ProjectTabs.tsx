@@ -36,16 +36,12 @@ export default function ProjectTabs({
               key={tab.key}
               type="button"
               onClick={() => onChange(tab.key)}
-              whileHover={
-                shouldReduceMotion ? undefined : { y: -2 }
-              }
-              whileTap={
-                shouldReduceMotion ? undefined : { scale: 0.98 }
-              }
+              whileHover={shouldReduceMotion ? undefined : { y: -2 }}
+              whileTap={shouldReduceMotion ? undefined : { scale: 0.98 }}
               className={`font-secondary relative h-[54px] min-w-[175px] overflow-hidden border-r border-[#d6ccc5] px-6 text-[11px] font-medium tracking-[0.09em] uppercase transition-all duration-500 last:border-r-0 ${
                 isActive
                   ? 'bg-brand-navy text-white'
-                  : 'bg-[#eee5de]/70 text-brand-navy hover:bg-white'
+                  : 'text-brand-navy bg-[#eee5de]/70 hover:bg-white'
               }`}
             >
               {isActive && (
@@ -64,9 +60,7 @@ export default function ProjectTabs({
                 </>
               )}
 
-              <span className="relative z-10">
-                {tab.label}
-              </span>
+              <span className="relative z-10">{tab.label}</span>
             </motion.button>
           );
         })}

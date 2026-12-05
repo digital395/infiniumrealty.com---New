@@ -1,14 +1,14 @@
-import type { Metadata } from "next";
-import PageBanner from "@/components/common/PageBanner";
-import EnquirySection from "@/components/common/EnquirySection";
-import LeadForm from "@/components/common/LeadForm";
-import ContactIntro from "@/components/section/contact/ContactIntro";
-import ContactMethods from "@/components/section/contact/ContactMethod";
-import OfficeMap from "@/components/section/contact/OfficeMap";
-import ContactFaq from "@/components/section/contact/ContactFaq";
-import { contactContent } from "@/data/contact";
-import { enquiryContent, footerContent } from "@/unused/site";
-import PageHero from "@/components/common/inner-hero/main";
+import type { Metadata } from 'next';
+import PageBanner from '@/components/common/PageBanner';
+import EnquirySection from '@/components/common/EnquirySection';
+import LeadForm from '@/components/common/LeadForm';
+import ContactIntro from '@/components/section/contact/ContactIntro';
+import ContactMethods from '@/components/section/contact/ContactMethod';
+import OfficeMap from '@/components/section/contact/OfficeMap';
+import ContactFaq from '@/components/section/contact/ContactFaq';
+import { contactContent } from '@/data/contact';
+import { enquiryContent, footerContent } from '@/unused/site';
+import PageHero from '@/components/common/inner-hero/main';
 
 // export const metadata: Metadata = {
 //   title: contactContent.seo.title,

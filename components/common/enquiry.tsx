@@ -1,4 +1,3 @@
-
 'use client';
 
 import { FormEvent, useEffect, useRef, useState } from 'react';
@@ -39,23 +38,16 @@ export default function ContactForm() {
   const [success, setSuccess] = useState(false);
 
   // Validation
-  const isNameValid =
-    name.trim().length > 0 && /^[A-Za-z ]+$/.test(name.trim());
+  const isNameValid = name.trim().length > 0 && /^[A-Za-z ]+$/.test(name.trim());
 
   const isPhoneValid = /^\d{10}$/.test(phone);
 
-  const isEmailValid =
-    email.trim() === '' ||
-    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+  const isEmailValid = email.trim() === '' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
 
   const isProjectValid = project.trim().length > 0;
 
   const isFormValid =
-    isNameValid &&
-    isPhoneValid &&
-    isEmailValid &&
-    isProjectValid &&
-    !isSubmitting;
+    isNameValid && isPhoneValid && isEmailValid && isProjectValid && !isSubmitting;
 
   // Submit
   const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
@@ -131,10 +123,7 @@ export default function ContactForm() {
 
   useEffect(() => {
     const handleClickOutside = (event: MouseEvent) => {
-      if (
-        projectRef.current &&
-        !projectRef.current.contains(event.target as Node)
-      ) {
+      if (projectRef.current && !projectRef.current.contains(event.target as Node)) {
         setProjectOpen(false);
       }
     };
@@ -196,7 +185,7 @@ export default function ContactForm() {
       <motion.div variants={fieldVariants} className="relative">
         <label
           htmlFor="phone"
-          className="pointer-events-none absolute left-0 top-[5px] text-[14px] font-medium tracking-[0.01em] text-[#9f9690] sm:text-[15px]"
+          className="pointer-events-none absolute top-[5px] left-0 text-[14px] font-medium tracking-[0.01em] text-[#9f9690] sm:text-[15px]"
         >
           Phone *
         </label>
@@ -224,16 +213,14 @@ export default function ContactForm() {
           />
 
           {phone.length === 10 && (
-            <span className="mb-2 mr-1 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#bd8b55]/10 text-[#bd8b55]">
+            <span className="mr-1 mb-2 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-[#bd8b55]/10 text-[#bd8b55]">
               <Check size={13} strokeWidth={2} />
             </span>
           )}
         </div>
 
         {phone.length > 0 && phone.length < 10 && (
-          <p className="mt-1.5 text-[13px] text-[#b77e45]">
-            {10 - phone.length} digits remaining
-          </p>
+          <p className="mt-1.5 text-[13px] text-[#b77e45]">{10 - phone.length} digits remaining</p>
         )}
       </motion.div>
 
@@ -242,7 +229,7 @@ export default function ContactForm() {
         <div className="relative z-30" ref={projectRef}>
           <label
             htmlFor="project"
-            className="pointer-events-none absolute left-0 top-[5px] z-10 text-[14px] font-medium tracking-[0.01em] text-[#9f9690] sm:text-[15px]"
+            className="pointer-events-none absolute top-[5px] left-0 z-10 text-[14px] font-medium tracking-[0.01em] text-[#9f9690] sm:text-[15px]"
           >
             Interested Project *
           </label>
@@ -253,17 +240,11 @@ export default function ContactForm() {
             aria-haspopup="listbox"
             aria-expanded={projectOpen}
             onClick={() => setProjectOpen((prev) => !prev)}
-            className={`group flex h-[58px] w-full items-end justify-between border-0 border-b bg-transparent px-0 pb-2 pt-5 text-left text-[17px] font-normal outline-none transition-colors duration-300 sm:h-[62px] sm:text-[15px] ${
-              projectOpen
-                ? 'border-[#b9854d]'
-                : 'border-[#d9d2cc] hover:border-[#b9854d]'
+            className={`group flex h-[58px] w-full items-end justify-between border-0 border-b bg-transparent px-0 pt-5 pb-2 text-left text-[17px] font-normal transition-colors duration-300 outline-none sm:h-[62px] sm:text-[15px] ${
+              projectOpen ? 'border-[#b9854d]' : 'border-[#d9d2cc] hover:border-[#b9854d]'
             }`}
           >
-            <span
-              className={`truncate ${
-                project ? 'text-[#49382d]' : 'text-[#aaa19b]'
-              }`}
-            >
+            <span className={`truncate ${project ? 'text-[#49382d]' : 'text-[#aaa19b]'}`}>
               {project || 'Select a project'}
             </span>
 
@@ -279,11 +260,7 @@ export default function ContactForm() {
           <AnimatePresence>
             {projectOpen && (
               <motion.div
-                initial={
-                  shouldReduceMotion
-                    ? false
-                    : { opacity: 0, y: -8, scale: 0.98 }
-                }
+                initial={shouldReduceMotion ? false : { opacity: 0, y: -8, scale: 0.98 }}
                 animate={{ opacity: 1, y: 0, scale: 1 }}
                 exit={{ opacity: 0, y: -8, scale: 0.98 }}
                 transition={{ duration: 0.22, ease }}
@@ -302,11 +279,7 @@ export default function ContactForm() {
                         type="button"
                         role="option"
                         aria-selected={isSelected}
-                        initial={
-                          shouldReduceMotion
-                            ? false
-                            : { opacity: 0, x: -8 }
-                        }
+                        initial={shouldReduceMotion ? false : { opacity: 0, x: -8 }}
                         animate={{ opacity: 1, x: 0 }}
                         transition={{
                           duration: 0.25,
@@ -317,9 +290,7 @@ export default function ContactForm() {
                           setProjectOpen(false);
                         }}
                         className={`flex w-full items-center justify-between gap-3 rounded-md px-4 py-3 text-left transition-colors ${
-                          isSelected
-                            ? 'bg-[#bd8b55]/10'
-                            : 'hover:bg-[#f8f2ec]'
+                          isSelected ? 'bg-[#bd8b55]/10' : 'hover:bg-[#f8f2ec]'
                         }`}
                       >
                         <span className="flex min-w-0 flex-col">
@@ -327,17 +298,10 @@ export default function ContactForm() {
                             {item.name}
                           </span>
 
-                          <span className="mt-0.5 text-[14px] text-[#96877b]">
-                            {item.location}
-                          </span>
+                          <span className="mt-0.5 text-[14px] text-[#96877b]">{item.location}</span>
                         </span>
 
-                        {isSelected && (
-                          <Check
-                            size={17}
-                            className="shrink-0 text-[#bd8b55]"
-                          />
-                        )}
+                        {isSelected && <Check size={17} className="shrink-0 text-[#bd8b55]" />}
                       </motion.button>
                     );
                   })}
@@ -349,10 +313,7 @@ export default function ContactForm() {
       </motion.div>
 
       {/* Message */}
-      <motion.div
-        variants={fieldVariants}
-        className="relative sm:col-span-2"
-      >
+      <motion.div variants={fieldVariants} className="relative sm:col-span-2">
         <label htmlFor="message" className={labelClass}>
           Your Message
         </label>
@@ -364,33 +325,20 @@ export default function ContactForm() {
           placeholder="Type your message"
           value={message}
           onChange={(e) => setMessage(e.target.value)}
-          className="min-h-[105px] w-full resize-none border-0 border-b border-[#d9d2cc] bg-transparent px-0 pt-7 pb-3 text-[17px] font-normal leading-relaxed text-[#49382d] outline-none transition-colors duration-300 placeholder:text-[14px] placeholder:text-[#aaa19b] hover:border-[#b9854d] focus:border-[#b9854d] focus:bg-transparent sm:min-h-[115px] sm:text-[18px] sm:placeholder:text-[15px]"
+          className="min-h-[105px] w-full resize-none border-0 border-b border-[#d9d2cc] bg-transparent px-0 pt-7 pb-3 text-[17px] leading-relaxed font-normal text-[#49382d] transition-colors duration-300 outline-none placeholder:text-[14px] placeholder:text-[#aaa19b] hover:border-[#b9854d] focus:border-[#b9854d] focus:bg-transparent sm:min-h-[115px] sm:text-[18px] sm:placeholder:text-[15px]"
         />
       </motion.div>
 
       {/* Submit */}
-      <motion.div
-        variants={fieldVariants}
-        className="flex justify-center sm:col-span-2"
-      >
+      <motion.div variants={fieldVariants} className="flex justify-center sm:col-span-2">
         <motion.button
           type="submit"
           disabled={!isFormValid}
-          whileHover={
-            shouldReduceMotion || !isFormValid
-              ? undefined
-              : { y: -2, scale: 1.02 }
-          }
-          whileTap={
-            shouldReduceMotion || !isFormValid
-              ? undefined
-              : { scale: 0.97 }
-          }
+          whileHover={shouldReduceMotion || !isFormValid ? undefined : { y: -2, scale: 1.02 }}
+          whileTap={shouldReduceMotion || !isFormValid ? undefined : { scale: 0.97 }}
           className="group inline-flex h-12 min-w-[136px] items-center justify-between gap-4 rounded-full bg-[#bd8b55] py-1.5 pr-1.5 pl-5 text-[15px] font-medium tracking-wide text-white shadow-[0_8px_20px_rgba(189,139,85,0.18)] transition-all duration-300 hover:bg-[#a97642] hover:shadow-[0_12px_25px_rgba(189,139,85,0.25)] disabled:cursor-not-allowed disabled:opacity-45 disabled:shadow-none"
         >
-          <span>
-            {isSubmitting ? 'Submitting...' : 'Submit Now'}
-          </span>
+          <span>{isSubmitting ? 'Submitting...' : 'Submit Now'}</span>
 
           <span className="flex h-9 w-9 items-center justify-center rounded-full bg-white text-[#bd8b55] transition-transform duration-300 group-hover:translate-x-0.5">
             <ArrowRight size={18} strokeWidth={1.8} />

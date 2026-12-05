@@ -1,10 +1,10 @@
-import { AnimatePresence, motion } from "framer-motion";
-import type { NavItem } from "@/data/navbar";
-import ArrowIcon from "./ArrowIcon";
-import ChevronIcon from "./ChevronIcon";
-import SmartLink from "./SmartLink";
-import { dropdownVariants } from "./animation";
-import { navLinkClass, navText } from "./constants";
+import { AnimatePresence, motion } from 'framer-motion';
+import type { NavItem } from '@/data/navbar';
+import ArrowIcon from './ArrowIcon';
+import ChevronIcon from './ChevronIcon';
+import SmartLink from './SmartLink';
+import { dropdownVariants } from './animation';
+import { navLinkClass, navText } from './constants';
 
 type Props = {
   item: NavItem;
@@ -15,7 +15,14 @@ type Props = {
   duration?: number;
 };
 
-export default function DesktopMegaMenu({ item, open, onToggle, onOpen, onClose, duration }: Props) {
+export default function DesktopMegaMenu({
+  item,
+  open,
+  onToggle,
+  onOpen,
+  onClose,
+  duration,
+}: Props) {
   return (
     <div className="flex items-center gap-1" onMouseEnter={onOpen}>
       <div className="relative">
@@ -23,7 +30,7 @@ export default function DesktopMegaMenu({ item, open, onToggle, onOpen, onClose,
           {item.label}
           <motion.span
             className="absolute bottom-1 left-0 h-0.5 bg-[#c18a45]"
-            animate={{ width: open ? "100%" : "0%" }}
+            animate={{ width: open ? '100%' : '0%' }}
             transition={{ duration: 0.25 }}
           />
         </SmartLink>
@@ -52,10 +59,13 @@ export default function DesktopMegaMenu({ item, open, onToggle, onOpen, onClose,
           >
             <div className="grid grid-cols-3 gap-6 px-7 py-6">
               {item.children?.map((category, index) => (
-                <div key={category.label} className={index > 0 ? "border-l border-white/10 pl-6" : ""}>
+                <div
+                  key={category.label}
+                  className={index > 0 ? 'border-l border-white/10 pl-6' : ''}
+                >
                   <div className="mb-4 flex items-center gap-3">
-                    <span className="h-0.5 w-5 bg-brand-gold" />
-                    <h3 className="text-[16px] font-semibold text-brand-gold">{category.label}</h3>
+                    <span className="bg-brand-gold h-0.5 w-5" />
+                    <h3 className="text-brand-gold text-[16px] font-semibold">{category.label}</h3>
                   </div>
 
                   <ul className="space-y-3">
@@ -68,7 +78,7 @@ export default function DesktopMegaMenu({ item, open, onToggle, onOpen, onClose,
                         >
                           <span>{project.label}</span>
                           {project.href && (
-                            <ArrowIcon className="shrink-0 text-brand-gold opacity-0 transition-all group-hover:translate-x-1 group-hover:opacity-100" />
+                            <ArrowIcon className="text-brand-gold shrink-0 opacity-0 transition-all group-hover:translate-x-1 group-hover:opacity-100" />
                           )}
                         </SmartLink>
                       </li>

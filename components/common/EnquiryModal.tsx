@@ -1,16 +1,16 @@
-"use client";
+'use client';
 
-import { createContext, ReactNode, useCallback, useContext, useEffect, useState } from "react";
-import { X } from "lucide-react";
-import EnquiryForm from "@/components/common/LeadForm";
-import { enquiryContent } from "@/unused/site";
+import { createContext, ReactNode, useCallback, useContext, useEffect, useState } from 'react';
+import { X } from 'lucide-react';
+import EnquiryForm from '@/components/common/LeadForm';
+import { enquiryContent } from '@/unused/site';
 
 const EnquiryModalContext = createContext<{ open: () => void } | null>(null);
 
 export function useEnquiryModal() {
   const ctx = useContext(EnquiryModalContext);
   if (!ctx) {
-    throw new Error("Wrap your app in <EnquiryModalProvider> in app/layout.tsx");
+    throw new Error('Wrap your app in <EnquiryModalProvider> in app/layout.tsx');
   }
   return ctx;
 }
@@ -24,12 +24,12 @@ export default function EnquiryModalProvider({ children }: { children: ReactNode
   // Esc to close + lock page scroll while open
   useEffect(() => {
     if (!isOpen) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
-    document.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => e.key === 'Escape' && close();
+    document.addEventListener('keydown', onKey);
+    document.body.style.overflow = 'hidden';
     return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
+      document.removeEventListener('keydown', onKey);
+      document.body.style.overflow = '';
     };
   }, [isOpen, close]);
 
@@ -53,7 +53,7 @@ export default function EnquiryModalProvider({ children }: { children: ReactNode
               type="button"
               onClick={close}
               aria-label="Close enquiry form"
-              className="absolute right-4 top-4 flex h-9 w-9 items-center justify-center rounded-full text-[#1b2150] transition hover:bg-neutral-100"
+              className="absolute top-4 right-4 flex h-9 w-9 items-center justify-center rounded-full text-[#1b2150] transition hover:bg-neutral-100"
             >
               <X className="h-5 w-5" />
             </button>

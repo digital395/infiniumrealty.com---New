@@ -26,19 +26,13 @@ export default function Core() {
     <section
       className="core-reveal absolute inset-0 z-20 overflow-hidden bg-[#328EE1]"
       style={{
-        WebkitMaskImage:
-          'radial-gradient(circle at 50% 50%, #000 0px, transparent 0px)',
-        maskImage:
-          'radial-gradient(circle at 50% 50%, #000 0px, transparent 0px)',
+        WebkitMaskImage: 'radial-gradient(circle at 50% 50%, #000 0px, transparent 0px)',
+        maskImage: 'radial-gradient(circle at 50% 50%, #000 0px, transparent 0px)',
       }}
     >
       <div className="core-zoom relative flex h-full w-full items-center justify-center will-change-transform">
-
         {/* background */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-[#f5eee9]/20"
-        />
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[#f5eee9]/20" />
 
         {/* CLOUDS */}
         <div
@@ -70,45 +64,15 @@ export default function Core() {
         </div>
 
         {/* TEXT — ALWAYS ABOVE CLOUDS */}
-        <div
-          className="
-            core-content
-            relative
-            z-[50]
-            mx-auto
-            w-full
-            max-w-[1050px]
-            px-5
-            text-center
-          "
-        >
-          <h2
-            className="
-              text-brand-navy
-              font-primary
-              text-[29px]
-              leading-[1.2]
-              font-normal
-              tracking-[-0.8px]
-              sm:text-[39px]
-              sm:leading-[1.15]
-              md:text-[45px]
-              lg:text-[52px]
-            "
-          >
-            <span className="core-line block">
-              The Possibilities Are Infinite.
-            </span>
+        <div className="core-content relative z-[50] mx-auto w-full max-w-[1050px] px-5 text-center">
+          <h2 className="text-brand-navy font-primary text-[29px] leading-[1.2] font-normal tracking-[-0.8px] sm:text-[39px] sm:leading-[1.15] md:text-[45px] lg:text-[52px]">
+            <span className="core-line block">The Possibilities Are Infinite.</span>
 
             <span className="core-line block">
-              The Signature Is{' '}
-              <span className="text-brand-gold">
-                INFINIUM.
-              </span>
+              The Signature Is <span className="text-brand-gold">INFINIUM.</span>
             </span>
           </h2>
         </div>
-
       </div>
     </section>
   );

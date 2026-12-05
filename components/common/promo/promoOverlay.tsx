@@ -47,20 +47,10 @@ export default function PromoOverlay({
   useEffect(() => {
     if (!open || paused || offers.length <= 1) return;
 
-    const timer = setInterval(
-      () => switchTo((currentIndex + 1) % offers.length),
-      rotateIntervalMs,
-    );
+    const timer = setInterval(() => switchTo((currentIndex + 1) % offers.length), rotateIntervalMs);
 
     return () => clearInterval(timer);
-  }, [
-    open,
-    paused,
-    offers.length,
-    rotateIntervalMs,
-    currentIndex,
-    switchTo,
-  ]);
+  }, [open, paused, offers.length, rotateIntervalMs, currentIndex, switchTo]);
 
   if (!currentOffer) return null;
 
@@ -83,7 +73,7 @@ export default function PromoOverlay({
           type="button"
           onClick={() => setOpen(false)}
           aria-label="Close promotion"
-          className="absolute -right-1.5 -top-1.5 z-20 flex size-5.5 items-center justify-center rounded-full border border-white/40 bg-background/80 text-brand-navy shadow-md backdrop-blur-md transition-all duration-200 hover:scale-110 hover:border-brand-gold hover:bg-brand-gold hover:text-background focus:outline-none focus:ring-2 focus:ring-brand-gold/30 sm:-right-2 sm:-top-2 sm:size-6"
+          className="bg-background/80 text-brand-navy hover:border-brand-gold hover:bg-brand-gold hover:text-background focus:ring-brand-gold/30 absolute -top-1.5 -right-1.5 z-20 flex size-5.5 items-center justify-center rounded-full border border-white/40 shadow-md backdrop-blur-md transition-all duration-200 hover:scale-110 focus:ring-2 focus:outline-none sm:-top-2 sm:-right-2 sm:size-6"
         >
           <svg
             viewBox="0 0 24 24"
@@ -100,27 +90,25 @@ export default function PromoOverlay({
         {/* Promo card */}
         <div
           className={`transition-all duration-250 ease-out ${
-            animating
-              ? 'translate-x-3 scale-95 opacity-0'
-              : 'translate-x-0 scale-100 opacity-100'
+            animating ? 'translate-x-3 scale-95 opacity-0' : 'translate-x-0 scale-100 opacity-100'
           }`}
         >
           <Link
             href={currentOffer.href}
-            className="group relative block overflow-hidden rounded-lg border border-white/40 bg-background/75 text-center shadow-lg shadow-brand-navy/10 backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:border-brand-gold/50 hover:bg-background/85 hover:shadow-xl hover:shadow-brand-navy/15"
+            className="group bg-background/75 shadow-brand-navy/10 hover:border-brand-gold/50 hover:bg-background/85 hover:shadow-brand-navy/15 relative block overflow-hidden rounded-lg border border-white/40 text-center shadow-lg backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl"
           >
             {/* Glass highlight */}
-            <div className="pointer-events-none absolute inset-0 bg-linear-to-br from-white/30 via-transparent to-brand-gold/5" />
+            <div className="to-brand-gold/5 pointer-events-none absolute inset-0 bg-linear-to-br from-white/30 via-transparent" />
 
             {/* Inner border */}
             <div className="pointer-events-none absolute inset-0.75 rounded-[5px] border border-white/25" />
 
             {/* Top accent */}
-            <div className="absolute inset-x-0 top-0 h-px bg-brand-gold/60" />
+            <div className="bg-brand-gold/60 absolute inset-x-0 top-0 h-px" />
 
-            <div className="relative px-2.5 pb-2.5 pt-2.5 sm:px-3 sm:pb-3 sm:pt-3">
+            <div className="relative px-2.5 pt-2.5 pb-2.5 sm:px-3 sm:pt-3 sm:pb-3">
               {/* Offer label */}
-              <p className="font-secondary text-[8px] font-bold uppercase tracking-[0.14em] text-brand-gold sm:text-[9px]">
+              <p className="font-secondary text-brand-gold text-[8px] font-bold tracking-[0.14em] uppercase sm:text-[9px]">
                 Offer Ongoing
               </p>
 
@@ -136,20 +124,20 @@ export default function PromoOverlay({
               </div>
 
               {/* Brand */}
-              <h3 className="mt-0.5 font-primary text-base leading-tight text-brand-navy sm:text-lg">
+              <h3 className="text-brand-navy mt-0.5 text-base leading-tight sm:text-lg">
                 {currentOffer.brand}
               </h3>
 
               {/* Subtitle */}
-              <p className="mt-0.5 font-secondary text-[9px] font-semibold leading-tight text-brand-blue sm:text-[10px]">
+              <p className="font-secondary text-brand-blue mt-0.5 text-[9px] leading-tight font-semibold sm:text-[10px]">
                 {currentOffer.subtitle}
               </p>
 
               {/* Location */}
-              <div className="mt-2 flex items-center justify-center gap-1 font-secondary text-[8px] font-medium leading-tight text-text-secondary sm:text-[9px]">
+              <div className="font-secondary text-text-secondary mt-2 flex items-center justify-center gap-1 text-[8px] leading-tight font-medium sm:text-[9px]">
                 <svg
                   viewBox="0 0 24 24"
-                  className="size-2.5 shrink-0 text-brand-gold sm:size-3"
+                  className="text-brand-gold size-2.5 shrink-0 sm:size-3"
                   fill="currentColor"
                 >
                   <path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
@@ -169,13 +157,11 @@ export default function PromoOverlay({
                 key={offer.brand}
                 type="button"
                 aria-label={`Show offer ${index + 1}`}
-                onClick={() =>
-                  index !== currentIndex && switchTo(index)
-                }
+                onClick={() => index !== currentIndex && switchTo(index)}
                 className={`h-1 rounded-full transition-all duration-300 sm:h-1.5 ${
                   index === currentIndex
-                    ? 'w-3.5 bg-brand-gold sm:w-4'
-                    : 'w-1 bg-border/70 hover:bg-brand-gold/60 sm:w-1.5'
+                    ? 'bg-brand-gold w-3.5 sm:w-4'
+                    : 'bg-border/70 hover:bg-brand-gold/60 w-1 sm:w-1.5'
                 }`}
               />
             ))}

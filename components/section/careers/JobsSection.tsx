@@ -1,5 +1,5 @@
-import JobCard from "./JobCard";
-import type { Job } from "@/data/careers";
+import JobCard from './JobCard';
+import type { Job } from '@/data/careers';
 
 type Props = {
   heading: string;
@@ -10,13 +10,20 @@ type Props = {
   emptyText: string;
 };
 
-export default function JobsSection({ heading, jobs, limit, moreLabel, moreHref, emptyText }: Props) {
+export default function JobsSection({
+  heading,
+  jobs,
+  limit,
+  moreLabel,
+  moreHref,
+  emptyText,
+}: Props) {
   const visible = jobs.slice(0, limit);
 
   return (
     <section id="jobs" className="scroll-mt-24 bg-[#f4ebe4] px-4 py-12 md:py-16">
       <div className="mx-auto max-w-5xl">
-        <h2 className="text-center text-lg font-medium uppercase tracking-wide text-[#1b2150] sm:text-xl">
+        <h2 className="text-center text-lg font-medium tracking-wide text-[#1b2150] uppercase sm:text-xl">
           {heading}
         </h2>
 

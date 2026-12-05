@@ -45,7 +45,7 @@ const imageVariants: Variants = {
 
 export default function AboutInfinium() {
   return (
-    <section className="w-full overflow-hidden bg-background px-5 py-12 sm:px-8 sm:py-16 md:py-20 lg:px-10 lg:py-[75px]">
+    <section className="bg-background w-full overflow-hidden px-5 py-12 sm:px-8 sm:py-16 md:py-20 lg:px-10 lg:py-[75px]">
       <motion.div
         variants={containerVariants}
         initial="hidden"
@@ -54,26 +54,10 @@ export default function AboutInfinium() {
           once: true,
           amount: 0.2,
         }}
-        className="
-          mx-auto
-          grid
-          w-full
-          max-w-7xl
-          grid-cols-1
-          items-center
-          gap-10
-          sm:gap-12
-          md:gap-14
-          lg:grid-cols-[1.05fr_0.95fr]
-          lg:gap-16
-          xl:gap-[90px]
-        "
+        className="mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 sm:gap-12 md:gap-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-16 xl:gap-[90px]"
       >
         {/* LEFT */}
-        <motion.div
-          variants={imageVariants}
-          className="relative mx-auto w-full max-w-[700px]"
-        >
+        <motion.div variants={imageVariants} className="relative mx-auto w-full max-w-[700px]">
           <motion.div
             whileHover={{
               scale: 1.008,
@@ -110,39 +94,20 @@ export default function AboutInfinium() {
               duration: 0.65,
               ease: [0.22, 1, 0.36, 1],
             }}
-            className="absolute -bottom-2 left-0 h-px bg-brand-gold sm:-bottom-3"
+            className="bg-brand-gold absolute -bottom-2 left-0 h-px sm:-bottom-3"
           />
         </motion.div>
 
         {/* RIGHT */}
         <motion.div
           variants={containerVariants}
-          className="
-            mx-auto
-            w-full
-            max-w-[540px]
-            lg:mx-0
-            lg:max-w-[500px]
-          "
+          className="mx-auto w-full max-w-[540px] lg:mx-0 lg:max-w-[500px]"
         >
           {/* Eyebrow */}
-          <motion.div
-            variants={fadeUpVariants}
-            className="flex items-center gap-3"
-          >
-            <span className="h-px w-7 bg-brand-gold" />
+          <motion.div variants={fadeUpVariants} className="flex items-center gap-3">
+            <span className="bg-brand-gold h-px w-7" />
 
-            <span
-              className="
-                font-secondary
-                text-[11px]
-                font-medium
-                uppercase
-                tracking-[0.2em]
-                text-brand-navy
-                sm:text-[12px]
-              "
-            >
+            <span className="font-secondary text-brand-navy text-[11px] font-medium tracking-[0.2em] uppercase sm:text-[12px]">
               About Us
             </span>
           </motion.div>
@@ -150,58 +115,26 @@ export default function AboutInfinium() {
           {/* Heading */}
           <motion.h2
             variants={fadeUpVariants}
-            className="
-              mt-4
-              font-primary
-              text-[34px]
-              font-normal
-              leading-[1.1]
-              tracking-[-0.8px]
-              text-brand-navy
-              sm:mt-5
-              sm:text-[40px]
-              md:text-[44px]
-              lg:text-[43px]
-              xl:text-[48px]
-            "
+            className="text-brand-navy mt-4 text-[34px] leading-[1.1] font-normal tracking-[-0.8px] sm:mt-5 sm:text-[40px] md:text-[44px] lg:text-[43px] xl:text-[48px]"
           >
             The INFINIUM Story
           </motion.h2>
 
           {/* Divider */}
-          <motion.div
-            variants={fadeUpVariants}
-            className="mt-6 flex items-center gap-3 sm:mt-7"
-          >
-            <span className="h-px w-11 bg-brand-gold" />
-            <span className="h-1.5 w-1.5 rounded-full bg-brand-gold" />
+          <motion.div variants={fadeUpVariants} className="mt-6 flex items-center gap-3 sm:mt-7">
+            <span className="bg-brand-gold h-px w-11" />
+            <span className="bg-brand-gold h-1.5 w-1.5 rounded-full" />
           </motion.div>
 
           {/* Description */}
           <motion.p
             variants={fadeUpVariants}
-            className="
-              mt-6
-              max-w-[500px]
-              font-secondary
-              text-[14px]
-              font-normal
-              leading-[1.9]
-              tracking-[0.005em]
-              text-text-secondary
-              sm:mt-7
-              sm:text-[15px]
-              sm:leading-[1.9]
-              md:text-[16px]
-              lg:text-[15px]
-            "
+            className="font-secondary text-text-secondary mt-6 max-w-[500px] text-[14px] leading-[1.9] font-normal tracking-[0.005em] sm:mt-7 sm:text-[15px] sm:leading-[1.9] md:text-[16px] lg:text-[15px]"
           >
-            At INFINIUM, we believe a space should do more than meet
-            expectations. It should inspire possibilities, enrich everyday
-            experiences and create a lasting sense of belonging. Guided by
-            thoughtful design, purposeful innovation and an unwavering
-            commitment to quality, we create spaces that bring greater meaning
-            to the way people live.
+            At INFINIUM, we believe a space should do more than meet expectations. It should inspire
+            possibilities, enrich everyday experiences and create a lasting sense of belonging.
+            Guided by thoughtful design, purposeful innovation and an unwavering commitment to
+            quality, we create spaces that bring greater meaning to the way people live.
           </motion.p>
         </motion.div>
       </motion.div>

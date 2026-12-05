@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { useState } from "react";
+import { useState } from 'react';
 
 type NeighbourhoodItem = { text: string; distance?: string };
 type NeighbourhoodGroup = { title: string; items: NeighbourhoodItem[] };
@@ -21,17 +21,16 @@ interface ProjectNeighbourhoodProps {
   advantages?: NeighbourhoodGroup[];
 }
 
-const label =
-  "font-secondary text-[8px] font-medium uppercase tracking-[0.2em] md:text-[9px]";
+const label = 'font-secondary text-[8px] font-medium uppercase tracking-[0.2em] md:text-[9px]';
 
 export default function ProjectNeighbourhood({
-  eyebrow = "THE NEIGHBOURHOOD",
+  eyebrow = 'THE NEIGHBOURHOOD',
   title,
   description,
   locationLabel,
   locationHref,
   mapImage,
-  mapImageAlt = "Project location map",
+  mapImageAlt = 'Project location map',
   mapEmbedUrl,
   quickFacts,
   advantages,
@@ -43,9 +42,7 @@ export default function ProjectNeighbourhood({
   const hasBoth = Boolean(mapImage && mapEmbedUrl);
   const hasAdvantages = groups.length > 0;
 
-  const [view, setView] = useState<"image" | "live">(
-    mapImage ? "image" : "live"
-  );
+  const [view, setView] = useState<'image' | 'live'>(mapImage ? 'image' : 'live');
   const [active, setActive] = useState(0);
 
   const activeGroup = groups[Math.min(active, groups.length - 1)];
@@ -56,12 +53,10 @@ export default function ProjectNeighbourhood({
         {/* HEADER */}
         <div className="grid grid-cols-1 gap-10 md:grid-cols-[1.2fr_0.8fr] md:gap-16 lg:grid-cols-[1.25fr_0.75fr] lg:gap-[80px]">
           <div>
-            {eyebrow && (
-              <p className={`${label} text-[#071a38]/75`}>{eyebrow}</p>
-            )}
+            {eyebrow && <p className={`${label} text-[#071a38]/75`}>{eyebrow}</p>}
 
             {title && (
-              <h2 className="font-primary mt-8 max-w-[720px] whitespace-pre-line text-[42px] font-light leading-[1.02] tracking-[-0.045em] sm:text-[50px] md:mt-9 md:text-[58px] lg:text-[62px]">
+              <h2 className="font-primary mt-8 max-w-[720px] text-[42px] leading-[1.02] font-light tracking-[-0.045em] whitespace-pre-line sm:text-[50px] md:mt-9 md:text-[58px] lg:text-[62px]">
                 {title}
               </h2>
             )}
@@ -69,7 +64,7 @@ export default function ProjectNeighbourhood({
 
           {description && (
             <div className="md:pt-[43px]">
-              <p className="font-secondary max-w-[440px] text-[12px] font-light leading-[1.55] tracking-[0.005em] text-[#071a38]/90 md:text-[13px]">
+              <p className="font-secondary max-w-[440px] text-[12px] leading-[1.55] font-light tracking-[0.005em] text-[#071a38]/90 md:text-[13px]">
                 {description}
               </p>
             </div>
@@ -84,13 +79,11 @@ export default function ProjectNeighbourhood({
                 key={`${fact.value}-${fact.label}`}
                 className="border-t border-[#071a38]/25 pt-4"
               >
-                <dt className="font-primary text-[30px] font-light leading-none tracking-[-0.04em] md:text-[38px]">
+                <dt className="font-primary text-[30px] leading-none font-light tracking-[-0.04em] md:text-[38px]">
                   {fact.value}
                 </dt>
 
-                <dd
-                  className={`${label} mt-3 max-w-[200px] leading-[1.7] text-[#071a38]/70`}
-                >
+                <dd className={`${label} mt-3 max-w-[200px] leading-[1.7] text-[#071a38]/70`}>
                   {fact.label}
                 </dd>
               </div>
@@ -102,16 +95,14 @@ export default function ProjectNeighbourhood({
         {(hasMap || hasAdvantages) && (
           <div
             className={`mt-14 grid grid-cols-1 gap-10 md:mt-20 ${
-              hasMap && hasAdvantages
-                ? "lg:grid-cols-[1.1fr_0.9fr] lg:gap-[64px]"
-                : ""
+              hasMap && hasAdvantages ? 'lg:grid-cols-[1.1fr_0.9fr] lg:gap-[64px]' : ''
             }`}
           >
             {/* MAP PANEL */}
             {hasMap && (
               <div className="flex min-h-[420px] flex-col overflow-hidden border border-[#071a38]/15 bg-[#071a38]/[0.04]">
                 <div className="relative min-h-[360px] flex-1">
-                  {view === "image" && mapImage ? (
+                  {view === 'image' && mapImage ? (
                     <img
                       src={mapImage}
                       alt={mapImageAlt}
@@ -133,12 +124,12 @@ export default function ProjectNeighbourhood({
                     <div
                       role="tablist"
                       aria-label="Map view"
-                      className="absolute left-4 top-4 z-10 flex bg-[#eee8de] shadow-sm"
+                      className="absolute top-4 left-4 z-10 flex bg-[#eee8de] shadow-sm"
                     >
                       {(
                         [
-                          ["image", "LOCATION MAP"],
-                          ["live", "LIVE MAP"],
+                          ['image', 'LOCATION MAP'],
+                          ['live', 'LIVE MAP'],
                         ] as const
                       ).map(([key, text]) => (
                         <button
@@ -149,8 +140,8 @@ export default function ProjectNeighbourhood({
                           onClick={() => setView(key)}
                           className={`${label} px-4 py-3 transition-colors duration-300 ${
                             view === key
-                              ? "bg-[#071a38] text-[#eee8de]"
-                              : "text-[#071a38]/70 hover:text-[#071a38]"
+                              ? 'bg-[#071a38] text-[#eee8de]'
+                              : 'text-[#071a38]/70 hover:text-[#071a38]'
                           }`}
                         >
                           {text}
@@ -190,9 +181,7 @@ export default function ProjectNeighbourhood({
             {/* ADVANTAGES */}
             {hasAdvantages && activeGroup && (
               <div className="flex flex-col">
-                <p className={`${label} text-[#071a38]/75`}>
-                  LOCATION ADVANTAGES
-                </p>
+                <p className={`${label} text-[#071a38]/75`}>LOCATION ADVANTAGES</p>
 
                 {groups.length > 1 ? (
                   <div
@@ -210,10 +199,10 @@ export default function ProjectNeighbourhood({
                           role="tab"
                           aria-selected={selected}
                           onClick={() => setActive(i)}
-                          className={`${label} -mb-px shrink-0 whitespace-nowrap border-b pb-4 transition-colors duration-300 ${
+                          className={`${label} -mb-px shrink-0 border-b pb-4 whitespace-nowrap transition-colors duration-300 ${
                             selected
-                              ? "border-[#071a38] text-[#071a38]"
-                              : "border-transparent text-[#071a38]/55 hover:text-[#071a38]"
+                              ? 'border-[#071a38] text-[#071a38]'
+                              : 'border-transparent text-[#071a38]/55 hover:text-[#071a38]'
                           }`}
                         >
                           {group.title}
@@ -233,14 +222,12 @@ export default function ProjectNeighbourhood({
                       key={item.text}
                       className="flex items-baseline justify-between gap-6 border-b border-[#071a38]/12 py-4"
                     >
-                      <span className="font-secondary text-[12px] font-light leading-[1.65] text-[#071a38]/90 md:text-[13px]">
+                      <span className="font-secondary text-[12px] leading-[1.65] font-light text-[#071a38]/90 md:text-[13px]">
                         {item.text}
                       </span>
 
                       {item.distance && (
-                        <span
-                          className={`${label} shrink-0 whitespace-nowrap tabular-nums`}
-                        >
+                        <span className={`${label} shrink-0 whitespace-nowrap tabular-nums`}>
                           {item.distance}
                         </span>
                       )}
@@ -266,11 +253,7 @@ export default function ProjectNeighbourhood({
         {/* TEXT-ONLY FALLBACK */}
         {!hasMap && !hasAdvantages && (locationLabel || locationHref) && (
           <div className="mt-16 flex flex-col gap-7 md:mt-24 md:flex-row md:items-end md:justify-between">
-            {locationLabel && (
-              <p className={`${label} text-[#071a38]/70`}>
-                {locationLabel}
-              </p>
-            )}
+            {locationLabel && <p className={`${label} text-[#071a38]/70`}>{locationLabel}</p>}
 
             {locationHref && (
               <a

@@ -51,14 +51,11 @@ interface ProjectCollectionProps {
   };
 }
 
-export default function ProjectCollection({
-  data,
-}: ProjectCollectionProps) {
+export default function ProjectCollection({ data }: ProjectCollectionProps) {
   const shouldReduceMotion = useReducedMotion();
 
   const [activeTab, setActiveTab] = useState<Tab>('ALL');
-  const [selectedStatus, setSelectedStatus] =
-    useState<FilterStatus>('ALL');
+  const [selectedStatus, setSelectedStatus] = useState<FilterStatus>('ALL');
   const [filterOpen, setFilterOpen] = useState(false);
 
   const tabs = useMemo(
@@ -75,11 +72,9 @@ export default function ProjectCollection({
           return data.items.length > 0;
         }
 
-        return data.items.some(
-          (project) => project.status === tab.key
-        );
+        return data.items.some((project) => project.status === tab.key);
       }),
-    [data.tabs, data.items]
+    [data.tabs, data.items],
   );
 
   const filterOptions = useMemo(
@@ -96,21 +91,16 @@ export default function ProjectCollection({
           return data.items.length > 0;
         }
 
-        return data.items.some(
-          (project) => project.status === option.value
-        );
+        return data.items.some((project) => project.status === option.value);
       }),
-    [data.filter, data.items]
+    [data.filter, data.items],
   );
 
   const filteredProjects = useMemo(() => {
     return data.items.filter((project) => {
-      const matchesTab =
-        activeTab === 'ALL' || project.status === activeTab;
+      const matchesTab = activeTab === 'ALL' || project.status === activeTab;
 
-      const matchesFilter =
-        selectedStatus === 'ALL' ||
-        project.status === selectedStatus;
+      const matchesFilter = selectedStatus === 'ALL' || project.status === selectedStatus;
 
       return matchesTab && matchesFilter;
     });
@@ -144,11 +134,7 @@ export default function ProjectCollection({
       <div className="relative mx-auto w-full max-w-[1680px]">
         {/* Introduction */}
         <motion.header
-          initial={
-            shouldReduceMotion
-              ? false
-              : { opacity: 0, y: 35 }
-          }
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 35 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.9, ease }}
@@ -177,11 +163,7 @@ export default function ProjectCollection({
 
         {/* Controls */}
         <motion.div
-          initial={
-            shouldReduceMotion
-              ? false
-              : { opacity: 0, y: 25 }
-          }
+          initial={shouldReduceMotion ? false : { opacity: 0, y: 25 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.2 }}
           transition={{ duration: 0.8, delay: 0.15, ease }}
@@ -196,9 +178,7 @@ export default function ProjectCollection({
               open={filterOpen}
               onToggle={() => setFilterOpen((open) => !open)}
               onChange={handleFilterChange}
-              activeLabel={
-                tabs.find((tab) => tab.key === activeTab)?.label
-              }
+              activeLabel={tabs.find((tab) => tab.key === activeTab)?.label}
               shouldReduceMotion={shouldReduceMotion}
             />
           </div>

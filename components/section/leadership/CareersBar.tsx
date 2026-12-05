@@ -1,5 +1,5 @@
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
 
 type Props = { text: string; label: string; href: string };
 
@@ -10,7 +10,7 @@ export default function CareersBar({ text, label, href }: Props) {
         <p className="font-serif text-2xl text-[#1b2150] sm:text-3xl">{text}</p>
         <Link
           href={href}
-          className="inline-flex w-fit items-center gap-3 bg-[#b9825a] px-5 py-3 text-[11px] font-medium uppercase tracking-widest text-white transition hover:bg-[#a37049]"
+          className="inline-flex w-fit items-center gap-3 bg-[#b9825a] px-5 py-3 text-[11px] font-medium tracking-widest text-white uppercase transition hover:bg-[#a37049]"
         >
           {label}
           <ArrowUpRight className="h-4 w-4" aria-hidden />

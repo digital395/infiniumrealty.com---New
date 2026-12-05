@@ -1,5 +1,5 @@
 export const AboutData = {
-     hero: {
+  hero: {
     title: 'About Us',
 
     breadcrumb: [
@@ -14,7 +14,7 @@ export const AboutData = {
     ],
   },
 
-   contact: {
+  contact: {
     eyebrow: 'GET IN TOUCH',
 
     heading: {

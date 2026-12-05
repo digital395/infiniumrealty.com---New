@@ -38,10 +38,7 @@ export default function BlogSection() {
 
   // Get the 3 latest blog posts
   const latestPosts = [...octoberBlogDetails]
-    .sort(
-      (a, b) =>
-        new Date(b.date).getTime() - new Date(a.date).getTime()
-    )
+    .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
     .slice(0, 3);
 
   return (
@@ -92,20 +89,15 @@ export default function BlogSection() {
             <span className="h-px w-9 bg-[#c7955d]" />
           </div>
 
-          <h2 className="font-primary text-[32px] leading-[1.2] font-medium tracking-[-0.8px] text-[#46362c] sm:text-[40px] lg:text-[48px]">
+          <h2 className="text-[32px] leading-[1.2] font-medium tracking-[-0.8px] text-[#46362c] sm:text-[40px] lg:text-[48px]">
             Stay Informed With Our
             <br className="hidden sm:block" />
-
-            <span className="text-[#bd8b55]">
-              {' '}
-              Latest Blog Posts
-            </span>
+            <span className="text-[#bd8b55]"> Latest Blog Posts</span>
           </h2>
 
           <p className="mx-auto mt-5 max-w-155 text-[14px] leading-[1.9] text-[#81746a] sm:text-[16px]">
-            Explore fresh perspectives, inspiring ideas and insights
-            from the world of refined living and exceptional
-            experiences.
+            Explore fresh perspectives, inspiring ideas and insights from the world of refined
+            living and exceptional experiences.
           </p>
         </motion.div>
 
@@ -158,7 +150,7 @@ export default function BlogSection() {
 
                   {/* Number */}
                   {/* <div className="absolute top-5 left-5 flex h-11 w-11 items-center justify-center rounded-xl border border-white/30 bg-[#172044]/90 shadow-lg backdrop-blur-md sm:h-12 sm:w-12">
-                    <span className="font-primary text-[19px] text-white sm:text-[21px]">
+                    <span className="  text-[19px] text-white sm:text-[21px]">
                       {String(index + 1).padStart(2, '0')}
                     </span>
                   </div> */}
@@ -180,19 +172,15 @@ export default function BlogSection() {
                     {post.title}
                   </h3>
 
-                
                   {/* Date + Read More */}
                   <div className="mt-6 flex items-center justify-between border-t border-[#eee5dc] pt-5">
                     <div className="flex flex-col">
                       <span className="text-[11px] font-medium tracking-wide text-[#a39488]">
-                        {new Date(post.date).toLocaleDateString(
-                          'en-IN',
-                          {
-                            day: '2-digit',
-                            month: 'short',
-                            year: 'numeric',
-                          }
-                        )}
+                        {new Date(post.date).toLocaleDateString('en-IN', {
+                          day: '2-digit',
+                          month: 'short',
+                          year: 'numeric',
+                        })}
                       </span>
 
                       <span className="mt-1 text-[13px] font-semibold tracking-wide text-[#8a7563] transition-colors duration-300 group-hover:text-[#bd8b55] sm:text-[14px]">
@@ -201,10 +189,7 @@ export default function BlogSection() {
                     </div>
 
                     <span className="flex h-10 w-10 items-center justify-center rounded-full border border-[#e9ded3] bg-white text-[#bd8b55] transition-all duration-300 group-hover:rotate-45 group-hover:border-[#bd8b55] group-hover:bg-[#bd8b55] group-hover:text-white">
-                      <ArrowUpRight
-                        size={19}
-                        strokeWidth={1.7}
-                      />
+                      <ArrowUpRight size={19} strokeWidth={1.7} />
                     </span>
                   </div>
                 </div>

@@ -1,8 +1,8 @@
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { CardBody, CardContainer, CardItem } from "@/components/ui/3d-card";
-import PlaceholderImage from "@/components/common/PlaceholderImage";
-import type { BlogCardData } from "@/data/blogs/types";
+import Link from 'next/link';
+import { ArrowUpRight } from 'lucide-react';
+import { CardBody, CardContainer, CardItem } from '@/components/ui/3d-card';
+import PlaceholderImage from '@/components/common/PlaceholderImage';
+import type { BlogCardData } from '@/data/blogs/types';
 
 type Props = { post: BlogCardData };
 
@@ -25,7 +25,7 @@ export default function BlogCard({ post }: Props) {
             </div>
           </CardItem>
 
-          <div className="flex flex-1 flex-col px-5 pb-5 pt-5 sm:px-6">
+          <div className="flex flex-1 flex-col px-5 pt-5 pb-5 sm:px-6">
             <CardItem
               as="h3"
               translateZ={30}

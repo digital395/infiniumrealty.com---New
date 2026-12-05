@@ -1,8 +1,8 @@
-"use client";
+'use client';
 
-import { useEffect, useState } from "react";
-import Image from "next/image";
-import Link from "next/link";
+import { useEffect, useState } from 'react';
+import Image from 'next/image';
+import Link from 'next/link';
 
 type PromoOffer = {
   tagline: string;
@@ -22,21 +22,20 @@ type PromoOverlayProps = {
 
 const defaultOffers: PromoOffer[] = [
   {
-    tagline:
-      "Spacious villas and apartments designed around light, greenery and open space.",
-    brand: "Infinium Harmony",
-    subtitle: "3 & 4 BHK villas and 3 BHK apartments.",
-    location: "Off Avinashi Road, opp. Reeds World School, Coimbatore",
-    imageSrc: "/images/home/overview/harmony.webp",
-    href: "/projects/infinium-harmony",
+    tagline: 'Spacious villas and apartments designed around light, greenery and open space.',
+    brand: 'Infinium Harmony',
+    subtitle: '3 & 4 BHK villas and 3 BHK apartments.',
+    location: 'Off Avinashi Road, opp. Reeds World School, Coimbatore',
+    imageSrc: '/images/home/overview/harmony.webp',
+    href: '/projects/infinium-harmony',
   },
   {
-    tagline: "Mediterranean-style luxury villas in the heart of the city.",
-    brand: "Infinium Central 16",
-    subtitle: "Premium 4 BHK villas.",
-    location: "Ramanathapuram, Coimbatore",
-    imageSrc: "/images/home/overview/central16.webp",
-    href: "/projects/4bhk-villas-for-sale-coimbatore-central-16",
+    tagline: 'Mediterranean-style luxury villas in the heart of the city.',
+    brand: 'Infinium Central 16',
+    subtitle: 'Premium 4 BHK villas.',
+    location: 'Ramanathapuram, Coimbatore',
+    imageSrc: '/images/home/overview/central16.webp',
+    href: '/projects/4bhk-villas-for-sale-coimbatore-central-16',
   },
 ];
 
@@ -77,12 +76,12 @@ export default function PromoOverlay({
   if (!currentOffer) return null;
 
   return (
-    <div className="fixed bottom-3 left-3 z-50 flex flex-col items-start font-secondary sm:bottom-5 sm:left-5">
+    <div className="font-secondary fixed bottom-3 left-3 z-50 flex flex-col items-start sm:bottom-5 sm:left-5">
       <div
         className={`relative w-[200px] origin-bottom-left transition-all duration-300 ease-out sm:w-[220px] ${
           open
-            ? "pointer-events-auto translate-y-0 scale-100 opacity-100"
-            : "pointer-events-none translate-y-3 scale-95 opacity-0"
+            ? 'pointer-events-auto translate-y-0 scale-100 opacity-100'
+            : 'pointer-events-none translate-y-3 scale-95 opacity-0'
         }`}
         role="dialog"
         aria-label="Promotion"
@@ -95,7 +94,7 @@ export default function PromoOverlay({
           type="button"
           onClick={() => setOpen(false)}
           aria-label="Close promotion"
-          className="absolute -right-2 -top-2 z-20 flex size-6 items-center justify-center rounded-full bg-brand-navy text-white shadow-md ring-1 ring-border transition hover:scale-110 hover:bg-brand-gold"
+          className="bg-brand-navy ring-border hover:bg-brand-gold absolute -top-2 -right-2 z-20 flex size-6 items-center justify-center rounded-full text-white shadow-md ring-1 transition hover:scale-110"
         >
           <svg
             viewBox="0 0 24 24"
@@ -112,18 +111,16 @@ export default function PromoOverlay({
         {/* Promo card */}
         <div
           className={`transition-all duration-250 ease-out ${
-            animating
-              ? "translate-x-4 scale-95 opacity-0"
-              : "translate-x-0 scale-100 opacity-100"
+            animating ? 'translate-x-4 scale-95 opacity-0' : 'translate-x-0 scale-100 opacity-100'
           }`}
         >
           <Link
             href={currentOffer.href}
-            className="block overflow-hidden rounded-lg border border-border border-t-2 border-t-brand-gold bg-background text-center text-foreground shadow-xl transition-transform duration-200 hover:scale-[1.02]"
+            className="border-border border-t-brand-gold bg-background text-foreground block overflow-hidden rounded-lg border border-t-2 text-center shadow-xl transition-transform duration-200 hover:scale-[1.02]"
           >
-            <div className="px-3 pb-3 pt-3">
+            <div className="px-3 pt-3 pb-3">
               {/* Offer text */}
-              <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-brand-gold">
+              <p className="text-brand-gold text-[10px] font-semibold tracking-[0.25em] uppercase">
                 Offer Ongoing
               </p>
 
@@ -139,20 +136,20 @@ export default function PromoOverlay({
               </div>
 
               {/* Brand */}
-              <h3 className="mt-2 font-primary text-xl leading-tight text-brand-navy">
+              <h3 className="font-primary text-brand-navy mt-2 text-xl leading-tight">
                 {currentOffer.brand}
               </h3>
 
               {/* Subtitle */}
-              <p className="mt-1 text-[11px] font-medium leading-snug text-brand-blue">
+              <p className="text-brand-blue mt-1 text-[11px] leading-snug font-medium">
                 {currentOffer.subtitle}
               </p>
 
               {/* Location */}
-              <div className="mt-2 flex items-center justify-center gap-1 text-[10px] text-text-secondary">
+              <div className="text-text-secondary mt-2 flex items-center justify-center gap-1 text-[10px]">
                 <svg
                   viewBox="0 0 24 24"
-                  className="size-3 shrink-0 text-brand-gold"
+                  className="text-brand-gold size-3 shrink-0"
                   fill="currentColor"
                 >
                   <path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
@@ -182,8 +179,8 @@ export default function PromoOverlay({
                 }}
                 className={`h-1.5 rounded-full transition-all duration-300 ${
                   index === currentIndex
-                    ? "w-4 bg-brand-gold"
-                    : "w-1.5 bg-border hover:bg-brand-gold/60"
+                    ? 'bg-brand-gold w-4'
+                    : 'bg-border hover:bg-brand-gold/60 w-1.5'
                 }`}
               />
             ))}

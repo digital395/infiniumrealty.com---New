@@ -24,11 +24,7 @@ export default function ProjectCard({
   return (
     <motion.article
       layout
-      initial={
-        shouldReduceMotion
-          ? false
-          : { opacity: 0, y: 45 }
-      }
+      initial={shouldReduceMotion ? false : { opacity: 0, y: 45 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.12 }}
       transition={{
@@ -38,11 +34,7 @@ export default function ProjectCard({
       }}
       className="group"
     >
-      <Link
-        href={project.href}
-        className="block"
-        aria-label={project.title}
-      >
+      <Link href={project.href} className="block" aria-label={project.title}>
         <motion.div
           whileHover={
             shouldReduceMotion
@@ -56,15 +48,9 @@ export default function ProjectCard({
         >
           <motion.div
             className="absolute inset-0"
-            initial={
-              shouldReduceMotion ? false : { scale: 1.03 }
-            }
-            whileInView={
-              shouldReduceMotion ? undefined : { scale: 1 }
-            }
-            whileHover={
-              shouldReduceMotion ? undefined : { scale: 1.065 }
-            }
+            initial={shouldReduceMotion ? false : { scale: 1.03 }}
+            whileInView={shouldReduceMotion ? undefined : { scale: 1 }}
+            whileHover={shouldReduceMotion ? undefined : { scale: 1.065 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 1.2, ease }}
           >
@@ -81,17 +67,13 @@ export default function ProjectCard({
           <motion.div
             aria-hidden
             className="pointer-events-none absolute inset-y-0 -left-[120%] z-10 w-[70%] skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/20 to-transparent"
-            whileHover={
-              shouldReduceMotion
-                ? undefined
-                : { x: '320%' }
-            }
+            whileHover={shouldReduceMotion ? undefined : { x: '320%' }}
             transition={{ duration: 0.9, ease }}
           />
 
           {/* Overlay */}
           <motion.div
-            className="pointer-events-none absolute inset-0 bg-brand-navy/[0.02]"
+            className="bg-brand-navy/[0.02] pointer-events-none absolute inset-0"
             whileHover={{
               backgroundColor: 'rgba(23,29,75,0.12)',
             }}
@@ -108,11 +90,7 @@ export default function ProjectCard({
 
           {/* Property Type */}
           <motion.div
-            initial={
-              shouldReduceMotion
-                ? false
-                : { opacity: 0, y: -14, scale: 0.96 }
-            }
+            initial={shouldReduceMotion ? false : { opacity: 0, y: -14, scale: 0.96 }}
             whileInView={{
               opacity: 1,
               y: 0,
@@ -142,9 +120,7 @@ export default function ProjectCard({
             transition={{ duration: 0.4, ease }}
             className="bg-background text-brand-navy absolute right-5 bottom-5 flex h-11 w-11 items-center justify-center rounded-full shadow-lg sm:right-6 sm:bottom-6"
           >
-            <span className="text-brand-gold text-[17px]">
-              →
-            </span>
+            <span className="text-brand-gold text-[17px]">→</span>
           </motion.div>
         </motion.div>
       </Link>
@@ -159,14 +135,9 @@ export default function ProjectCard({
           </p>
         </div>
 
-        <Link
-          href={project.href}
-          className="inline-block"
-        >
+        <Link href={project.href} className="inline-block">
           <motion.h3
-            whileHover={
-              shouldReduceMotion ? undefined : { x: 4 }
-            }
+            whileHover={shouldReduceMotion ? undefined : { x: 4 }}
             transition={{ duration: 0.3, ease }}
             className="font-primary text-brand-navy mt-2.5 text-[32px] leading-[1] font-normal tracking-[-0.7px] sm:text-[36px] lg:text-[40px] xl:text-[44px]"
           >

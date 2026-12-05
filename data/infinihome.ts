@@ -1,11 +1,11 @@
 export const InfiniHomeData = {
   hero: {
-  title: 'Infinihome',
-  breadcrumb: [
-    { label: 'Home', href: '/' },
-    { label: 'Infinihome', href: '/infinihome' },
-  ],
-},
+    title: 'Infinihome',
+    breadcrumb: [
+      { label: 'Home', href: '/' },
+      { label: 'Infinihome', href: '/infinihome' },
+    ],
+  },
   about: {
     eyebrow: 'The Infinihome Philosophy',
 
@@ -65,7 +65,7 @@ export const InfiniHomeData = {
       },
     ],
   },
-    contact: {
+  contact: {
     eyebrow: 'GET IN TOUCH',
 
     heading: {

@@ -1,6 +1,6 @@
-"use client";
+'use client';
 
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from 'react';
 
 type VantaEffect = { destroy: () => void; resize?: () => void };
 
@@ -15,7 +15,7 @@ interface VantaCloudsProps {
  * The CSS gradient on the wrapper is the fallback while WebGL loads
  * or when WebGL is unavailable.
  */
-export default function VantaClouds({ children, className = "" }: VantaCloudsProps) {
+export default function VantaClouds({ children, className = '' }: VantaCloudsProps) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -24,8 +24,8 @@ export default function VantaClouds({ children, className = "" }: VantaCloudsPro
 
     (async () => {
       try {
-        const THREE = await import("three");
-        const mod: any = await import("vanta/dist/vanta.clouds2.min");
+        const THREE = await import('three');
+        const mod: any = await import('vanta/dist/vanta.clouds2.min');
         const CLOUDS2 = mod.default ?? mod;
         if (cancelled || !ref.current) return;
 
@@ -45,11 +45,11 @@ export default function VantaClouds({ children, className = "" }: VantaCloudsPro
           cloudColor: 0xadc1de,
           lightColor: 0xffffff,
           speed: 1,
-          texturePath: "/noise.png",
+          texturePath: '/noise.png',
         }) as VantaEffect;
       } catch (err) {
         // WebGL unsupported etc. — the CSS gradient fallback stays visible.
-        console.warn("Vanta clouds2 failed to start", err);
+        console.warn('Vanta clouds2 failed to start', err);
       }
     })();
 

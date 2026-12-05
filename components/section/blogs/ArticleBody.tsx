@@ -1,14 +1,14 @@
-import PlaceholderImage from "@/components/common/PlaceholderImage";
-import { blogCategories, type BlogPost } from "@/data/blogs/types";
+import PlaceholderImage from '@/components/common/PlaceholderImage';
+import { blogCategories, type BlogPost } from '@/data/blogs/types';
 
 export default function ArticleBody({ post }: { post: BlogPost }) {
   const categoryLabel = blogCategories.find((c) => c.id === post.category)?.label;
 
   return (
-    <article className="bg-[#f4ebe4] px-4 pb-12 pt-10 md:pb-20 md:pt-16">
+    <article className="bg-[#f4ebe4] px-4 pt-10 pb-12 md:pt-16 md:pb-20">
       <div className="mx-auto max-w-4xl">
         <header>
-          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] uppercase tracking-widest text-[#1b2150]">
+          <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] tracking-widest text-[#1b2150] uppercase">
             <span className="flex items-center gap-3">
               <span className="h-px w-5 bg-[#1b2150]" /> {categoryLabel}
             </span>

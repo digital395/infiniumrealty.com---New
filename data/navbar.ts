@@ -107,7 +107,7 @@ export const navbarData = {
         },
       ],
     },
- {
+    {
       label: 'NRI',
       href: '/nri',
     },

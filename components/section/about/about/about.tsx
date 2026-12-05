@@ -37,8 +37,7 @@ export default function LivingApproach() {
   const shouldReduceMotion = useReducedMotion();
   const [activeTab, setActiveTab] = useState('aspirational');
 
-  const activeContent =
-    tabs.find((tab) => tab.id === activeTab) ?? tabs[0];
+  const activeContent = tabs.find((tab) => tab.id === activeTab) ?? tabs[0];
 
   return (
     <section className="w-full bg-white px-3 py-5 sm:px-5 sm:py-8 lg:px-[0.55vw] lg:py-[0.55vw]">

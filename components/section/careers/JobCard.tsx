@@ -1,9 +1,9 @@
-"use client";
+'use client';
 
-import { useState } from "react";
-import { Folder, Heart, MapPin } from "lucide-react";
-import { cn } from "@/lib/utils";
-import type { Job } from "@/data/careers";
+import { useState } from 'react';
+import { Folder, Heart, MapPin } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import type { Job } from '@/data/careers';
 
 export default function JobCard({ title, location, category, description, url }: Job) {
   const [saved, setSaved] = useState(false);
@@ -15,18 +15,18 @@ export default function JobCard({ title, location, category, description, url }:
         aria-pressed={saved}
         aria-label={saved ? `Unsave ${title}` : `Save ${title}`}
         onClick={() => setSaved((v) => !v)}
-        className="absolute right-4 top-4 z-10 flex h-8 w-8 items-center justify-center text-neutral-500 transition hover:text-[#b9825a]"
+        className="absolute top-4 right-4 z-10 flex h-8 w-8 items-center justify-center text-neutral-500 transition hover:text-[#b9825a]"
       >
-        <Heart className={cn("h-4 w-4", saved && "fill-[#b9825a] text-[#b9825a]")} />
+        <Heart className={cn('h-4 w-4', saved && 'fill-[#b9825a] text-[#b9825a]')} />
       </button>
 
-      <h3 className="pr-8 text-sm font-semibold leading-snug text-[#1b2150]">
+      <h3 className="pr-8 text-sm leading-snug font-semibold text-[#1b2150]">
         {/* the stretched link makes the whole card clickable without nesting the heart button inside an <a> */}
         <a
           href={url}
           target="_blank"
           rel="noopener noreferrer"
-          className="transition-colors after:absolute after:inset-0 group-hover:text-[#1d6fb8]"
+          className="transition-colors group-hover:text-[#1d6fb8] after:absolute after:inset-0"
         >
           {title}
         </a>

@@ -100,7 +100,7 @@ export default function OurVision() {
               ease,
             }}
           >
-            <h2 className="font-primary text-[28px] leading-[1.12] font-normal tracking-[-0.4px] text-[#26304b] sm:text-[34px] md:text-[40px] lg:text-[42px] xl:text-[46px]">
+            <h2 className="text-[28px] leading-[1.12] font-normal tracking-[-0.4px] text-[#26304b] sm:text-[34px] md:text-[40px] lg:text-[42px] xl:text-[46px]">
               To create value for all our customers and stakeholders, across our passionate journey
               of delivering vibrant living spaces, thereby enriching people's lifestyles at every
               given opportunity.
@@ -187,7 +187,7 @@ function VisionCard({
 
         {/* Title */}
         <h3
-          className={`font-primary mt-3 text-[20px] leading-none font-normal text-[#465066] sm:text-[21px] lg:text-[22px] ${index === 2 ? 'text-[#18213f]' : ''} `}
+          className={`mt-3 text-[20px] leading-none font-normal text-[#465066] sm:text-[21px] lg:text-[22px] ${index === 2 ? 'text-[#18213f]' : ''} `}
         >
           {item.title}
         </h3>

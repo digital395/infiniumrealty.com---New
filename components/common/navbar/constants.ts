@@ -1,4 +1,4 @@
-export const navText = "text-[#173c70]";
+export const navText = 'text-[#173c70]';
 
 export const navLinkClass = `
   group relative flex items-center whitespace-nowrap py-3

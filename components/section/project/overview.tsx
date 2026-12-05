@@ -57,43 +57,43 @@ export default function ProjectCollection({ data }: ProjectCollectionProps) {
   const [filterOpen, setFilterOpen] = useState(false);
   const [selectedStatus, setSelectedStatus] = useState<FilterStatus>('ALL');
 
-const [projectOpen, setProjectOpen] = useState(false);
-const [selectedProject, setSelectedProject] = useState<Tab>('ALL');
-const tabs = [
-  { key: 'ALL' as const, label: data.tabs.all },
-  { key: 'ONGOING' as const, label: data.tabs.ongoing },
-  { key: 'UPCOMING' as const, label: data.tabs.upcoming },
-  { key: 'COMPLETED' as const, label: data.tabs.completed },
-].filter((tab) => {
-  // Hide if label is empty
-  if (!tab.label?.trim()) return false;
+  const [projectOpen, setProjectOpen] = useState(false);
+  const [selectedProject, setSelectedProject] = useState<Tab>('ALL');
+  const tabs = [
+    { key: 'ALL' as const, label: data.tabs.all },
+    { key: 'ONGOING' as const, label: data.tabs.ongoing },
+    { key: 'UPCOMING' as const, label: data.tabs.upcoming },
+    { key: 'COMPLETED' as const, label: data.tabs.completed },
+  ].filter((tab) => {
+    // Hide if label is empty
+    if (!tab.label?.trim()) return false;
 
-  // Always show ALL if there are projects
-  if (tab.key === 'ALL') {
-    return data.items.length > 0;
-  }
+    // Always show ALL if there are projects
+    if (tab.key === 'ALL') {
+      return data.items.length > 0;
+    }
 
-  // Hide status if there are no projects with that status
-  return data.items.some((project) => project.status === tab.key);
-});
+    // Hide status if there are no projects with that status
+    return data.items.some((project) => project.status === tab.key);
+  });
 
-const filterOptions = [
-  { value: 'ALL' as const, label: data.filter.all },
-  { value: 'ONGOING' as const, label: data.filter.ongoing },
-  { value: 'UPCOMING' as const, label: data.filter.upcoming },
-  { value: 'COMPLETED' as const, label: data.filter.completed },
-].filter((option) => {
-  // Hide if label is empty
-  if (!option.label?.trim()) return false;
+  const filterOptions = [
+    { value: 'ALL' as const, label: data.filter.all },
+    { value: 'ONGOING' as const, label: data.filter.ongoing },
+    { value: 'UPCOMING' as const, label: data.filter.upcoming },
+    { value: 'COMPLETED' as const, label: data.filter.completed },
+  ].filter((option) => {
+    // Hide if label is empty
+    if (!option.label?.trim()) return false;
 
-  // Always show ALL if there are projects
-  if (option.value === 'ALL') {
-    return data.items.length > 0;
-  }
+    // Always show ALL if there are projects
+    if (option.value === 'ALL') {
+      return data.items.length > 0;
+    }
 
-  // Hide filter if there are no projects with that status
-  return data.items.some((project) => project.status === option.value);
-});
+    // Hide filter if there are no projects with that status
+    return data.items.some((project) => project.status === option.value);
+  });
 
   const filteredProjects = useMemo(() => {
     return data.items.filter((project) => {
@@ -236,336 +236,306 @@ const filterOptions = [
         {/* =======================================================
             FILTER / TABS
         ======================================================= */}
-<motion.div
-  initial={
-    shouldReduceMotion
-      ? false
-      : {
-          opacity: 0,
-          y: 25,
-        }
-  }
-  whileInView={{
-    opacity: 1,
-    y: 0,
-  }}
-  viewport={{
-    once: true,
-    amount: 0.2,
-  }}
-  transition={{
-    duration: 0.8,
-    delay: 0.15,
-    ease,
-  }}
-  className="mt-10 lg:mt-[3.5vw]"
->
-  {/* ================= MOBILE ================= */}
-<div className="lg:hidden pt-10">
-  <div className="flex items-center justify-between gap-6 py-3">
-    {/* Current Selection */}
-    <div className="min-w-0 flex-1">
-   <motion.div
-  key={activeTab}
-  initial={
-    shouldReduceMotion
-      ? undefined
-      : { opacity: 0, y: 8 }
-  }
-  animate={
-    shouldReduceMotion
-      ? undefined
-      : { opacity: 1, y: 0 }
-  }
-  transition={{
-    duration: 0.4,
-    ease,
-  }}
-  className="flex items-center gap-3"
->
-  {/* Gold accent */}
-  <span className="block h-[2px] w-8 bg-brand-gold" />
-
-  <span className="font-secondary text-brand-navy truncate text-[16px] font-medium tracking-[0.04em] uppercase">
-    {tabs.find((tab) => tab.key === activeTab)?.label ?? 'All Projects'}
-  </span>
-
-  {/* Gold detail */}
-  <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-gold" />
-</motion.div>
-    </div>
-
-    {/* Filter */}
-    <div className="relative shrink-0">
-      <motion.button
-        type="button"
-        onClick={() => setFilterOpen((open) => !open)}
-        aria-expanded={filterOpen}
-        whileTap={
-          shouldReduceMotion
-            ? undefined
-            : { scale: 0.96 }
-        }
-        className={`
-          font-secondary
-          relative flex h-[44px] items-center gap-3
-          overflow-hidden
-          px-4
-          text-[9px]
-          font-medium
-          tracking-[0.16em]
-          uppercase
-          transition-all duration-300
-          ${
-            filterOpen
-              ? 'bg-brand-navy text-white'
-              : 'bg-[#f7f4f1] text-brand-navy hover:bg-[#eee9e4]'
+        <motion.div
+          initial={
+            shouldReduceMotion
+              ? false
+              : {
+                  opacity: 0,
+                  y: 25,
+                }
           }
-        `}
-      >
-        {/* Gold accent */}
-        <span
-          className={`
-            absolute bottom-0 left-0 h-[2px] bg-brand-gold
-            transition-all duration-300
-            ${filterOpen ? 'w-full' : 'w-0'}
-          `}
-        />
-
-        <span>{data.filter.label}</span>
-
-        <motion.span
-          animate={{
-            rotate: filterOpen ? 180 : 0,
+          whileInView={{
+            opacity: 1,
+            y: 0,
+          }}
+          viewport={{
+            once: true,
+            amount: 0.2,
           }}
           transition={{
-            duration: 0.3,
+            duration: 0.8,
+            delay: 0.15,
             ease,
           }}
-          className="flex h-5 w-5 items-center justify-center text-[11px] text-brand-gold"
+          className="mt-10 lg:mt-[3.5vw]"
         >
-          ↓
-        </motion.span>
-      </motion.button>
+          {/* ================= MOBILE ================= */}
+          <div className="pt-10 lg:hidden">
+            <div className="flex items-center justify-between gap-6 py-3">
+              {/* Current Selection */}
+              <div className="min-w-0 flex-1">
+                <motion.div
+                  key={activeTab}
+                  initial={shouldReduceMotion ? undefined : { opacity: 0, y: 8 }}
+                  animate={shouldReduceMotion ? undefined : { opacity: 1, y: 0 }}
+                  transition={{
+                    duration: 0.4,
+                    ease,
+                  }}
+                  className="flex items-center gap-3"
+                >
+                  {/* Gold accent */}
+                  <span className="bg-brand-gold block h-[2px] w-8" />
 
-      <AnimatePresence>
-        {filterOpen && (
-          <motion.div
-            initial={{
-              opacity: 0,
-              y: -8,
-              scale: 0.96,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-              scale: 1,
-            }}
-            exit={{
-              opacity: 0,
-              y: -8,
-              scale: 0.96,
-            }}
-            transition={{
-              duration: 0.22,
-              ease,
-            }}
-            className="bg-background absolute right-0 z-50 mt-3 w-[185px] origin-top-right overflow-hidden border border-[#ded6cf] p-1.5 shadow-[0_18px_45px_rgba(23,29,75,0.16)]"
-          >
-            {/* Dropdown header */}
-            <div className="px-3 pb-2 pt-2">
-              <span className="font-secondary text-[8px] font-medium tracking-[0.18em] text-brand-gold uppercase">
-                Filter By
-              </span>
+                  <span className="font-secondary text-brand-navy truncate text-[16px] font-medium tracking-[0.04em] uppercase">
+                    {tabs.find((tab) => tab.key === activeTab)?.label ?? 'All Projects'}
+                  </span>
+
+                  {/* Gold detail */}
+                  <span className="bg-brand-gold h-1.5 w-1.5 shrink-0 rounded-full" />
+                </motion.div>
+              </div>
+
+              {/* Filter */}
+              <div className="relative shrink-0">
+                <motion.button
+                  type="button"
+                  onClick={() => setFilterOpen((open) => !open)}
+                  aria-expanded={filterOpen}
+                  whileTap={shouldReduceMotion ? undefined : { scale: 0.96 }}
+                  className={`font-secondary relative flex h-[44px] items-center gap-3 overflow-hidden px-4 text-[9px] font-medium tracking-[0.16em] uppercase transition-all duration-300 ${
+                    filterOpen
+                      ? 'bg-brand-navy text-white'
+                      : 'text-brand-navy bg-[#f7f4f1] hover:bg-[#eee9e4]'
+                  } `}
+                >
+                  {/* Gold accent */}
+                  <span
+                    className={`bg-brand-gold absolute bottom-0 left-0 h-[2px] transition-all duration-300 ${filterOpen ? 'w-full' : 'w-0'} `}
+                  />
+
+                  <span>{data.filter.label}</span>
+
+                  <motion.span
+                    animate={{
+                      rotate: filterOpen ? 180 : 0,
+                    }}
+                    transition={{
+                      duration: 0.3,
+                      ease,
+                    }}
+                    className="text-brand-gold flex h-5 w-5 items-center justify-center text-[11px]"
+                  >
+                    ↓
+                  </motion.span>
+                </motion.button>
+
+                <AnimatePresence>
+                  {filterOpen && (
+                    <motion.div
+                      initial={{
+                        opacity: 0,
+                        y: -8,
+                        scale: 0.96,
+                      }}
+                      animate={{
+                        opacity: 1,
+                        y: 0,
+                        scale: 1,
+                      }}
+                      exit={{
+                        opacity: 0,
+                        y: -8,
+                        scale: 0.96,
+                      }}
+                      transition={{
+                        duration: 0.22,
+                        ease,
+                      }}
+                      className="bg-background absolute right-0 z-50 mt-3 w-[185px] origin-top-right overflow-hidden border border-[#ded6cf] p-1.5 shadow-[0_18px_45px_rgba(23,29,75,0.16)]"
+                    >
+                      {/* Dropdown header */}
+                      <div className="px-3 pt-2 pb-2">
+                        <span className="font-secondary text-brand-gold text-[8px] font-medium tracking-[0.18em] uppercase">
+                          Filter By
+                        </span>
+                      </div>
+
+                      <div className="h-px bg-[#eee8e3]" />
+
+                      {filterOptions.map((option, index) => (
+                        <motion.div
+                          key={option.value}
+                          initial={{
+                            opacity: 0,
+                            x: -8,
+                          }}
+                          animate={{
+                            opacity: 1,
+                            x: 0,
+                          }}
+                          transition={{
+                            delay: index * 0.04,
+                            duration: 0.2,
+                            ease,
+                          }}
+                        >
+                          <FilterOption
+                            label={option.label}
+                            active={selectedStatus === option.value}
+                            onClick={() => {
+                              handleFilterChange(option.value);
+                              setFilterOpen(false);
+                            }}
+                          />
+                        </motion.div>
+                      ))}
+                    </motion.div>
+                  )}
+                </AnimatePresence>
+              </div>
+            </div>
+          </div>
+
+          {/* ================= DESKTOP ================= */}
+          <div className="hidden lg:flex lg:items-center lg:justify-between lg:gap-4">
+            {/* Tabs */}
+            <div className="w-auto">
+              <div className="flex min-w-max border border-[#d6ccc5]">
+                {tabs.map((tab) => {
+                  const isActive = activeTab === tab.key;
+
+                  return (
+                    <motion.button
+                      key={tab.key}
+                      type="button"
+                      onClick={() => handleTabChange(tab.key)}
+                      whileHover={
+                        shouldReduceMotion
+                          ? undefined
+                          : {
+                              y: -2,
+                            }
+                      }
+                      whileTap={
+                        shouldReduceMotion
+                          ? undefined
+                          : {
+                              scale: 0.98,
+                            }
+                      }
+                      className={`font-secondary relative h-[54px] min-w-[175px] overflow-hidden border-r border-[#d6ccc5] px-6 text-[11px] font-medium tracking-[0.09em] uppercase transition-all duration-500 last:border-r-0 ${
+                        isActive
+                          ? 'bg-brand-navy text-white'
+                          : 'text-brand-navy bg-[#eee5de]/70 hover:bg-white'
+                      }`}
+                    >
+                      {isActive && (
+                        <motion.span
+                          layoutId="project-active-tab"
+                          className="bg-brand-navy absolute inset-0"
+                          transition={{
+                            duration: 0.45,
+                            ease,
+                          }}
+                        />
+                      )}
+
+                      {isActive && (
+                        <motion.span
+                          layoutId="project-active-line"
+                          className="bg-brand-gold absolute bottom-0 left-0 z-20 h-[3px] w-full"
+                          transition={{
+                            duration: 0.45,
+                            ease,
+                          }}
+                        />
+                      )}
+
+                      <span className="relative z-10">{tab.label}</span>
+                    </motion.button>
+                  );
+                })}
+              </div>
             </div>
 
-            <div className="h-px bg-[#eee8e3]" />
-
-            {filterOptions.map((option, index) => (
-              <motion.div
-                key={option.value}
-                initial={{
-                  opacity: 0,
-                  x: -8,
-                }}
-                animate={{
-                  opacity: 1,
-                  x: 0,
-                }}
-                transition={{
-                  delay: index * 0.04,
-                  duration: 0.2,
-                  ease,
-                }}
+            {/* Desktop Filter */}
+            <div className="relative">
+              <motion.button
+                type="button"
+                onClick={() => setFilterOpen((open) => !open)}
+                aria-expanded={filterOpen}
+                whileHover={
+                  shouldReduceMotion
+                    ? undefined
+                    : {
+                        y: -2,
+                      }
+                }
+                className="group border-brand-navy/25 font-secondary text-brand-navy hover:border-brand-navy hover:bg-brand-navy flex h-[54px] w-[190px] items-center justify-between gap-8 border bg-transparent px-7 text-[11px] font-medium tracking-[0.14em] uppercase transition-all duration-300 hover:text-white"
               >
-                <FilterOption
-                  label={option.label}
-                  active={selectedStatus === option.value}
-                  onClick={() => {
-                    handleFilterChange(option.value);
-                    setFilterOpen(false);
-                  }}
-                />
-              </motion.div>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </div>
-  </div>
-</div>
+                <span>{data.filter.label}</span>
 
-  {/* ================= DESKTOP ================= */}
-  <div className="hidden lg:flex lg:items-center lg:justify-between lg:gap-4">
-    {/* Tabs */}
-    <div className="w-auto">
-      <div className="flex min-w-max border border-[#d6ccc5]">
-        {tabs.map((tab) => {
-          const isActive = activeTab === tab.key;
-
-          return (
-            <motion.button
-              key={tab.key}
-              type="button"
-              onClick={() => handleTabChange(tab.key)}
-              whileHover={
-                shouldReduceMotion
-                  ? undefined
-                  : {
-                      y: -2,
-                    }
-              }
-              whileTap={
-                shouldReduceMotion
-                  ? undefined
-                  : {
-                      scale: 0.98,
-                    }
-              }
-              className={`font-secondary relative h-[54px] min-w-[175px] overflow-hidden border-r border-[#d6ccc5] px-6 text-[11px] font-medium tracking-[0.09em] uppercase transition-all duration-500 last:border-r-0 ${
-                isActive
-                  ? 'bg-brand-navy text-white'
-                  : 'bg-[#eee5de]/70 text-brand-navy hover:bg-white'
-              }`}
-            >
-              {isActive && (
                 <motion.span
-                  layoutId="project-active-tab"
-                  className="bg-brand-navy absolute inset-0"
+                  animate={{
+                    rotate: filterOpen ? 180 : 0,
+                  }}
                   transition={{
-                    duration: 0.45,
+                    duration: 0.35,
                     ease,
                   }}
-                />
-              )}
+                  className="text-brand-gold text-[14px]"
+                >
+                  ↓
+                </motion.span>
+              </motion.button>
 
-              {isActive && (
-                <motion.span
-                  layoutId="project-active-line"
-                  className="bg-brand-gold absolute bottom-0 left-0 z-20 h-[3px] w-full"
-                  transition={{
-                    duration: 0.45,
-                    ease,
-                  }}
-                />
-              )}
-
-              <span className="relative z-10">
-                {tab.label}
-              </span>
-            </motion.button>
-          );
-        })}
-      </div>
-    </div>
-
-    {/* Desktop Filter */}
-    <div className="relative">
-      <motion.button
-        type="button"
-        onClick={() => setFilterOpen((open) => !open)}
-        aria-expanded={filterOpen}
-        whileHover={
-          shouldReduceMotion
-            ? undefined
-            : {
-                y: -2,
-              }
-        }
-        className="group border-brand-navy/25 font-secondary text-brand-navy hover:border-brand-navy hover:bg-brand-navy flex h-[54px] w-[190px] items-center justify-between gap-8 border bg-transparent px-7 text-[11px] font-medium tracking-[0.14em] uppercase transition-all duration-300 hover:text-white"
-      >
-        <span>{data.filter.label}</span>
-
-        <motion.span
-          animate={{
-            rotate: filterOpen ? 180 : 0,
-          }}
-          transition={{
-            duration: 0.35,
-            ease,
-          }}
-          className="text-brand-gold text-[14px]"
-        >
-          ↓
-        </motion.span>
-      </motion.button>
-
-      <AnimatePresence>
-        {filterOpen && (
-          <motion.div
-            initial={{
-              opacity: 0,
-              y: -10,
-              scaleY: 0.96,
-            }}
-            animate={{
-              opacity: 1,
-              y: 0,
-              scaleY: 1,
-            }}
-            exit={{
-              opacity: 0,
-              y: -10,
-              scaleY: 0.96,
-            }}
-            transition={{
-              duration: 0.25,
-              ease,
-            }}
-            className="bg-background absolute right-0 z-40 mt-3 w-[190px] origin-top border border-[#d6ccc5] p-2 shadow-[0_25px_70px_rgba(23,29,75,0.14)]"
-          >
-            {filterOptions.map((option, index) => (
-              <motion.div
-                key={option.value}
-                initial={{
-                  opacity: 0,
-                  x: -8,
-                }}
-                animate={{
-                  opacity: 1,
-                  x: 0,
-                }}
-                transition={{
-                  delay: index * 0.045,
-                  duration: 0.25,
-                  ease,
-                }}
-              >
-                <FilterOption
-                  label={option.label}
-                  active={selectedStatus === option.value}
-                  onClick={() => handleFilterChange(option.value)}
-                />
-              </motion.div>
-            ))}
-                          </motion.div>
-
-        )}
-      </AnimatePresence>
-    </div>
-  </div>
-</motion.div>
-{/* ================= MOBILE ================= */}
+              <AnimatePresence>
+                {filterOpen && (
+                  <motion.div
+                    initial={{
+                      opacity: 0,
+                      y: -10,
+                      scaleY: 0.96,
+                    }}
+                    animate={{
+                      opacity: 1,
+                      y: 0,
+                      scaleY: 1,
+                    }}
+                    exit={{
+                      opacity: 0,
+                      y: -10,
+                      scaleY: 0.96,
+                    }}
+                    transition={{
+                      duration: 0.25,
+                      ease,
+                    }}
+                    className="bg-background absolute right-0 z-40 mt-3 w-[190px] origin-top border border-[#d6ccc5] p-2 shadow-[0_25px_70px_rgba(23,29,75,0.14)]"
+                  >
+                    {filterOptions.map((option, index) => (
+                      <motion.div
+                        key={option.value}
+                        initial={{
+                          opacity: 0,
+                          x: -8,
+                        }}
+                        animate={{
+                          opacity: 1,
+                          x: 0,
+                        }}
+                        transition={{
+                          delay: index * 0.045,
+                          duration: 0.25,
+                          ease,
+                        }}
+                      >
+                        <FilterOption
+                          label={option.label}
+                          active={selectedStatus === option.value}
+                          onClick={() => handleFilterChange(option.value)}
+                        />
+                      </motion.div>
+                    ))}
+                  </motion.div>
+                )}
+              </AnimatePresence>
+            </div>
+          </div>
+        </motion.div>
+        {/* ================= MOBILE ================= */}
 
         {/* =======================================================
             PROJECT GRID
@@ -711,40 +681,41 @@ function ProjectCard({
 
       <Link href={project.href} className="block" aria-label={project.title}>
         <motion.div
-         whileHover={
-  shouldReduceMotion
-    ? undefined
-    : {
-        y: -6,
-        transition: {
-          duration: 0.45,
-          ease,
-        },
-      }
-}
-className="relative aspect-[1.48/1] overflow-hidden bg-[#ddd3ca] shadow-[0_8px_30px_rgba(23,29,75,0.06)] transition-shadow duration-700 group-hover:shadow-[0_30px_80px_rgba(23,29,75,0.14)]"        >
+          whileHover={
+            shouldReduceMotion
+              ? undefined
+              : {
+                  y: -6,
+                  transition: {
+                    duration: 0.45,
+                    ease,
+                  },
+                }
+          }
+          className="relative aspect-[1.48/1] overflow-hidden bg-[#ddd3ca] shadow-[0_8px_30px_rgba(23,29,75,0.06)] transition-shadow duration-700 group-hover:shadow-[0_30px_80px_rgba(23,29,75,0.14)]"
+        >
           {/* Image */}
 
-        <motion.div
-  className="absolute inset-0"
-  initial={shouldReduceMotion ? false : { scale: 1.03 }}
-  whileInView={shouldReduceMotion ? undefined : { scale: 1 }}
-  whileHover={
-    shouldReduceMotion
-      ? undefined
-      : {
-          scale: 1.065,
-        }
-  }
-  viewport={{
-    once: true,
-    amount: 0.2,
-  }}
-  transition={{
-    duration: 1.2,
-    ease,
-  }}
->
+          <motion.div
+            className="absolute inset-0"
+            initial={shouldReduceMotion ? false : { scale: 1.03 }}
+            whileInView={shouldReduceMotion ? undefined : { scale: 1 }}
+            whileHover={
+              shouldReduceMotion
+                ? undefined
+                : {
+                    scale: 1.065,
+                  }
+            }
+            viewport={{
+              once: true,
+              amount: 0.2,
+            }}
+            transition={{
+              duration: 1.2,
+              ease,
+            }}
+          >
             <Image
               src={project.image}
               alt={project.title}
@@ -753,22 +724,22 @@ className="relative aspect-[1.48/1] overflow-hidden bg-[#ddd3ca] shadow-[0_8px_3
               className="object-cover object-center"
             />
           </motion.div>
-<motion.div
-  aria-hidden="true"
-  className="pointer-events-none absolute inset-y-0 -left-[120%] z-10 w-[70%] skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/20 to-transparent"
-  initial={{ x: 0 }}
-  whileHover={
-    shouldReduceMotion
-      ? undefined
-      : {
-          x: '320%',
-        }
-  }
-  transition={{
-    duration: 0.9,
-    ease,
-  }}
-/>
+          <motion.div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-y-0 -left-[120%] z-10 w-[70%] skew-x-[-18deg] bg-gradient-to-r from-transparent via-white/20 to-transparent"
+            initial={{ x: 0 }}
+            whileHover={
+              shouldReduceMotion
+                ? undefined
+                : {
+                    x: '320%',
+                  }
+            }
+            transition={{
+              duration: 0.9,
+              ease,
+            }}
+          />
           {/* Navy overlay */}
 
           <motion.div
@@ -804,28 +775,28 @@ className="relative aspect-[1.48/1] overflow-hidden bg-[#ddd3ca] shadow-[0_8px_3
           {/* Property Type */}
 
           <motion.div
-           initial={
-  shouldReduceMotion
-    ? false
-    : {
-        opacity: 0,
-        y: -14,
-        scale: 0.96,
-      }
-}
-           whileInView={{
-  opacity: 1,
-  y: 0,
-  scale: 1,
-}}
+            initial={
+              shouldReduceMotion
+                ? false
+                : {
+                    opacity: 0,
+                    y: -14,
+                    scale: 0.96,
+                  }
+            }
+            whileInView={{
+              opacity: 1,
+              y: 0,
+              scale: 1,
+            }}
             viewport={{
               once: true,
             }}
-           transition={{
-  duration: 0.6,
-  delay: 0.15 + index * 0.08,
-  ease,
-}}
+            transition={{
+              duration: 0.6,
+              delay: 0.15 + index * 0.08,
+              ease,
+            }}
             className="bg-background/95 absolute top-5 left-5 px-4 py-2.5 backdrop-blur-md sm:top-6 sm:left-6"
           >
             <div className="flex items-center gap-2.5">
@@ -863,8 +834,9 @@ className="relative aspect-[1.48/1] overflow-hidden bg-[#ddd3ca] shadow-[0_8px_3
           INFORMATION
       ========================================================= */}
 
-<div className="pt-5 sm:pt-6 lg:pt-7">        {/* Location */}
-
+      <div className="pt-5 sm:pt-6 lg:pt-7">
+        {' '}
+        {/* Location */}
         <div className="flex items-center gap-3">
           <span className="bg-brand-gold h-px w-5" />
 
@@ -872,9 +844,7 @@ className="relative aspect-[1.48/1] overflow-hidden bg-[#ddd3ca] shadow-[0_8px_3
             {project.location}
           </p>
         </div>
-
         {/* Title */}
-
         <Link href={project.href} className="inline-block">
           <motion.h3
             whileHover={
@@ -893,21 +863,15 @@ className="relative aspect-[1.48/1] overflow-hidden bg-[#ddd3ca] shadow-[0_8px_3
             {project.title}
           </motion.h3>
         </Link>
-
         {/* Specification */}
-
         <p className="font-secondary mt-3 text-[10px] font-medium tracking-[0.08em] text-[#5e6470] uppercase sm:text-[11px] lg:text-[12px]">
           {project.specification}
         </p>
-
         {/* Description */}
-
         <p className="font-secondary text-text-secondary mt-4 max-w-[590px] text-[12px] leading-[1.8] sm:text-[13px] lg:mt-6 lg:text-[14px] xl:text-[15px]">
           {project.description}
         </p>
-
         {/* Link */}
-
         <Link
           href={project.href}
           className="group/link font-secondary text-brand-navy mt-5 inline-flex items-center gap-3 text-[9px] font-medium tracking-[0.15em] uppercase sm:mt-8 sm:text-[10px]"
@@ -918,11 +882,9 @@ className="relative aspect-[1.48/1] overflow-hidden bg-[#ddd3ca] shadow-[0_8px_3
             <span className="bg-brand-gold absolute -bottom-1 left-0 h-px w-full origin-left scale-x-0 transition-transform duration-400 group-hover/link:scale-x-100" />
           </span>
 
-         <motion.span
-  className="text-brand-gold text-[16px] transition-transform duration-300 group-hover/link:translate-x-1.5"
->
-  →
-</motion.span>
+          <motion.span className="text-brand-gold text-[16px] transition-transform duration-300 group-hover/link:translate-x-1.5">
+            →
+          </motion.span>
         </Link>
       </div>
     </motion.article>

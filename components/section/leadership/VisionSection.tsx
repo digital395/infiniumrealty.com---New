@@ -1,5 +1,5 @@
-import PlaceholderImage from "@/components/common/PlaceholderImage";
-import type { Value } from "@/data/leadership";
+import PlaceholderImage from '@/components/common/PlaceholderImage';
+import type { Value } from '@/data/leadership';
 
 type Props = { label: string; statement: string; values: Value[] };
 
@@ -8,7 +8,7 @@ export default function VisionSection({ label, statement, values }: Props) {
     <section className="bg-[#f4ebe4] px-4 py-14 md:py-24">
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-6 lg:grid-cols-[1fr_3fr] lg:gap-10">
-          <p className="text-[11px] uppercase tracking-widest text-[#1b2150]">{label}</p>
+          <p className="text-[11px] tracking-widest text-[#1b2150] uppercase">{label}</p>
           <p className="font-serif text-2xl leading-snug text-[#1b2150] sm:text-3xl lg:text-4xl">
             {statement}
           </p>
@@ -29,7 +29,7 @@ export default function VisionSection({ label, statement, values }: Props) {
 
               <div className="mt-6 border-t border-[#1b2150]/70 pt-4">
                 <span className="text-[11px] tracking-widest text-[#b9825a]">
-                  {String(i + 1).padStart(2, "0")}
+                  {String(i + 1).padStart(2, '0')}
                 </span>
                 <h3 className="mt-3 font-serif text-2xl text-[#1b2150]">{v.title}</h3>
                 <p className="mt-2 text-sm text-neutral-500">{v.description}</p>

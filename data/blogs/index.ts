@@ -1,51 +1,46 @@
-import { blogListingContent, type BlogListItem } from "../blog";
-import { classifyTitle } from "./categories";
-import { augustBlogs } from "./augustBlogDetails";
-import { julyBlogDetails } from "./julyBlogDetails";
-import { octoberBlogDetails } from "./octoberBlogDetails";
-import { septemberBlogDetails } from "./septemberBlogDetails";
-import {
-  blogCategories,
-  type BlogCardData,
-  type BlogCategory,
-  type BlogPost,
-} from "./types";
+import { blogListingContent, type BlogListItem } from '../blog';
+import { classifyTitle } from './categories';
+import { augustBlogs } from './augustBlogDetails';
+import { julyBlogDetails } from './julyBlogDetails';
+import { octoberBlogDetails } from './octoberBlogDetails';
+import { septemberBlogDetails } from './septemberBlogDetails';
+import { blogCategories, type BlogCardData, type BlogCategory, type BlogPost } from './types';
 
 export { blogCategories };
 export type { BlogCardData, BlogCategory, BlogPost };
 
-export const SITE_URL = "https://infiniumrealty.com";
+export const SITE_URL = 'https://infiniumrealty.com';
 
 // Flip to false once the real files are in /public/images/blogs/...
 const USE_PLACEHOLDER_IMAGES = false;
 const img = (src?: string) => (USE_PLACEHOLDER_IMAGES ? undefined : src);
 
 export const blogsPageContent = {
-  title: "Blogs",
- hero: {
   title: 'Blogs',
-  breadcrumb: [
-    { label: 'Home', href: '/' },
-    { label: 'Blogs', href: '/blogs' },
-  ],
-},
+  hero: {
+    title: 'Blogs',
+    breadcrumb: [
+      { label: 'Home', href: '/' },
+      { label: 'Blogs', href: '/blogs' },
+    ],
+  },
   intro: {
-    label: "Our Story",
-    heading: ["A considered approach.", "A richer way to live."],
+    label: 'Our Story',
+    heading: ['A considered approach.', 'A richer way to live.'],
   },
   toolbar: {
-    searchLabel: "Search articles by title",
-    searchPlaceholder: "Search blogs...",
-    allLabel: "All",
-    emptyText: "No articles match your search.",
-    clearLabel: "Clear filters",
-    loadMoreLabel: "Load more",
+    searchLabel: 'Search articles by title',
+    searchPlaceholder: 'Search blogs...',
+    allLabel: 'All',
+    emptyText: 'No articles match your search.',
+    clearLabel: 'Clear filters',
+    loadMoreLabel: 'Load more',
     pageSize: 9,
   },
   seo: {
-    title: "Blogs | Infinium Realty",
+    title: 'Blogs | Infinium Realty',
     description:
-      "Insights on Coimbatore real estate, home design, construction and property investment from the Infinium team.",
+      'Insights on Coimbatore real estate, home design, construction and property investment from the Infinium team.',
   },
 };
 
@@ -53,12 +48,12 @@ export const blogsPageContent = {
 
 // Listing slug -> slug used inside the detail files, where the two differ
 const detailSlugAlias: Record<string, string> = {
-  "premium-homes-in-coimbatore-guide": "our-luxury-apartments-in-coimbatore",
-  "luxury-apartments-in-coimbatore-guide": "our-luxury-apartments-in-coimbatore-july-10",
-  "buying-a-home-in-coimbatore-guide": "buying-a-home-in-coimbatore-ultimate-buyers-guide",
-  "natural-ventilation-in-modern-homes-guide": "natural-ventilation-in-modern-homes",
-  "real-estate-investment-in-coimbatore-guide": "real-estate-investment-in-coimbatore",
-  "smart-home-energy-efficient-blueprint": "smart-home-energy-efficient-blueprint-2026",
+  'premium-homes-in-coimbatore-guide': 'our-luxury-apartments-in-coimbatore',
+  'luxury-apartments-in-coimbatore-guide': 'our-luxury-apartments-in-coimbatore-july-10',
+  'buying-a-home-in-coimbatore-guide': 'buying-a-home-in-coimbatore-ultimate-buyers-guide',
+  'natural-ventilation-in-modern-homes-guide': 'natural-ventilation-in-modern-homes',
+  'real-estate-investment-in-coimbatore-guide': 'real-estate-investment-in-coimbatore',
+  'smart-home-energy-efficient-blueprint': 'smart-home-energy-efficient-blueprint-2026',
 };
 
 type RawDetail = {
@@ -83,8 +78,18 @@ addDetails(octoberBlogDetails);
 addDetails(septemberBlogDetails);
 
 const MONTHS = [
-  "january", "february", "march", "april", "may", "june",
-  "july", "august", "september", "october", "november", "december",
+  'january',
+  'february',
+  'march',
+  'april',
+  'may',
+  'june',
+  'july',
+  'august',
+  'september',
+  'october',
+  'november',
+  'december',
 ];
 
 function toIsoDate(display: string): string | undefined {
@@ -92,20 +97,20 @@ function toIsoDate(display: string): string | undefined {
   if (!m) return undefined;
   const month = MONTHS.indexOf(m[2].toLowerCase());
   if (month < 0) return undefined;
-  return `${m[3]}-${String(month + 1).padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+  return `${m[3]}-${String(month + 1).padStart(2, '0')}-${m[1].padStart(2, '0')}`;
 }
 
-const slugFromUrl = (url: string) => url.split("/").filter(Boolean).pop() ?? url;
+const slugFromUrl = (url: string) => url.split('/').filter(Boolean).pop() ?? url;
 
 function categoryFor(item: BlogListItem): BlogCategory {
   if (item.category) return item.category; // an explicit category always wins
 
   const result = classifyTitle(item.title);
-  if (process.env.NODE_ENV === "development" && result.reason !== "keyword") {
+  if (process.env.NODE_ENV === 'development' && result.reason !== 'keyword') {
     console.warn(
-      `[blogs] ${result.reason === "tie" ? "Tie" : "No keyword match"} for "${item.title}" -> ${result.category}. ` +
+      `[blogs] ${result.reason === 'tie' ? 'Tie' : 'No keyword match'} for "${item.title}" -> ${result.category}. ` +
         `Scores: ${JSON.stringify(result.scores)}. Add keywords in data/blogs/categories.ts ` +
-        `or set category on the listing item.`
+        `or set category on the listing item.`,
     );
   }
   return result.category;
@@ -137,10 +142,24 @@ const posts: BlogPost[] = blogListingContent
       },
     };
   })
-  .sort((a, b) => (b.isoDate ?? "").localeCompare(a.isoDate ?? ""));
+  .sort((a, b) => (b.isoDate ?? '').localeCompare(a.isoDate ?? ''));
 
-const toCard = ({ slug, title, description, date, isoDate, category, cardImage }: BlogPost): BlogCardData => ({
-  slug, title, description, date, isoDate, category, cardImage,
+const toCard = ({
+  slug,
+  title,
+  description,
+  date,
+  isoDate,
+  category,
+  cardImage,
+}: BlogPost): BlogCardData => ({
+  slug,
+  title,
+  description,
+  date,
+  isoDate,
+  category,
+  cardImage,
 });
 
 export const getAllPosts = () => posts;

@@ -1,17 +1,17 @@
-import { AnimatePresence, motion } from "framer-motion";
-import { useState } from "react";
-import Link from "next/link";
-import Image from "next/image";
-import type { NavItem } from "@/data/navbar";
-import { navbarData } from "@/data/navbar";
-import ArrowIcon from "./ArrowIcon";
-import EnquiryButton from "./EnquiryButton";
-import FeaturedCard from "./FeaturedCard";
-import MenuIcon from "./MenuIcon";
-import MobileNavigationItem from "./MobileNavigationItem";
-import SearchBox from "./SearchBox";
-import SmartLink from "./SmartLink";
-import { drawerVariants, itemVariants, menuVariants } from "./animation";
+import { AnimatePresence, motion } from 'framer-motion';
+import { useState } from 'react';
+import Link from 'next/link';
+import Image from 'next/image';
+import type { NavItem } from '@/data/navbar';
+import { navbarData } from '@/data/navbar';
+import ArrowIcon from './ArrowIcon';
+import EnquiryButton from './EnquiryButton';
+import FeaturedCard from './FeaturedCard';
+import MenuIcon from './MenuIcon';
+import MobileNavigationItem from './MobileNavigationItem';
+import SearchBox from './SearchBox';
+import SmartLink from './SmartLink';
+import { drawerVariants, itemVariants, menuVariants } from './animation';
 
 type Props = {
   open: boolean;
@@ -36,7 +36,7 @@ export default function MenuOverlay({
   onMouseEnter,
   onMouseLeave,
 }: Props) {
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState('');
 
   const handleSearch = (query: string) => {
     setSearchQuery(query);
@@ -59,16 +59,16 @@ export default function MenuOverlay({
           />
 
           <motion.div
-  key="desktop-menu"
-  variants={menuVariants}
-  initial={shouldReduceMotion ? false : "hidden"}
-  animate="visible"
-  exit="exit"
-  onMouseEnter={onMouseEnter}
-  onMouseLeave={onMouseLeave}
-  className="fixed top-[70px] right-[2%] z-[120] hidden max-h-[calc(100dvh-100px)] w-[980px] max-w-[calc(100vw-40px)] overflow-y-auto overscroll-contain bg-[#142f59] shadow-2xl shadow-black/30 xl:w-[1040px] lg:block"
->
-            <div className="h-1 w-full bg-gradient-to-r from-brand-gold via-[#e8bd88] to-brand-gold" />
+            key="desktop-menu"
+            variants={menuVariants}
+            initial={shouldReduceMotion ? false : 'hidden'}
+            animate="visible"
+            exit="exit"
+            onMouseEnter={onMouseEnter}
+            onMouseLeave={onMouseLeave}
+            className="fixed top-[70px] right-[2%] z-[120] hidden max-h-[calc(100dvh-100px)] w-[980px] max-w-[calc(100vw-40px)] overflow-y-auto overscroll-contain bg-[#142f59] shadow-2xl shadow-black/30 lg:block xl:w-[1040px]"
+          >
+            <div className="from-brand-gold to-brand-gold h-1 w-full bg-gradient-to-r via-[#e8bd88]" />
 
             <div className="px-8 py-7 xl:px-10 xl:py-8">
               <motion.div variants={itemVariants} className="w-full">
@@ -83,9 +83,10 @@ export default function MenuOverlay({
                 >
                   {(() => {
                     const query = searchQuery.toLowerCase().trim();
-                    const navigationResults = [...(navbarData.navigation || []), ...(navbarData.menuNavigation || [])].filter((item) =>
-                      item.label.toLowerCase().includes(query),
-                    );
+                    const navigationResults = [
+                      ...(navbarData.navigation || []),
+                      ...(navbarData.menuNavigation || []),
+                    ].filter((item) => item.label.toLowerCase().includes(query));
                     const projectResults = (navbarData.featuredProjects || []).filter((project) =>
                       project.label.toLowerCase().includes(query),
                     );
@@ -95,8 +96,12 @@ export default function MenuOverlay({
                       return (
                         <div className="flex min-h-[90px] items-center justify-center">
                           <div className="text-center">
-                            <p className="text-[14px] font-medium text-white/80">No results found</p>
-                            <p className="mt-1 text-[11px] text-white/40">Try searching for another page or project.</p>
+                            <p className="text-[14px] font-medium text-white/80">
+                              No results found
+                            </p>
+                            <p className="mt-1 text-[11px] text-white/40">
+                              Try searching for another page or project.
+                            </p>
                           </div>
                         </div>
                       );
@@ -107,8 +112,10 @@ export default function MenuOverlay({
                         {navigationResults.length > 0 && (
                           <div>
                             <div className="mb-2 flex items-center gap-2">
-                              <span className="h-[2px] w-4 bg-brand-gold" />
-                              <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-gold">Pages</span>
+                              <span className="bg-brand-gold h-[2px] w-4" />
+                              <span className="text-brand-gold text-[11px] font-semibold tracking-[0.12em] uppercase">
+                                Pages
+                              </span>
                             </div>
                             <div className="flex flex-col">
                               {navigationResults.map((item) => (
@@ -129,8 +136,10 @@ export default function MenuOverlay({
                         {projectResults.length > 0 && (
                           <div>
                             <div className="mb-2 flex items-center gap-2">
-                              <span className="h-[2px] w-4 bg-brand-gold" />
-                              <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-brand-gold">Projects</span>
+                              <span className="bg-brand-gold h-[2px] w-4" />
+                              <span className="text-brand-gold text-[11px] font-semibold tracking-[0.12em] uppercase">
+                                Projects
+                              </span>
                             </div>
                             <div className="flex flex-col">
                               {projectResults.map((project) => (
@@ -151,8 +160,10 @@ export default function MenuOverlay({
                 <div className="mt-8 grid grid-cols-[0.85fr_1.15fr] gap-10">
                   <div className="flex flex-col">
                     <motion.div variants={itemVariants} className="mb-4 flex items-center gap-3">
-                      <span className="h-[2px] w-5 bg-brand-gold" />
-                      <h2 className="text-[14px] font-semibold uppercase tracking-[0.12em] text-brand-gold">Quick Links</h2>
+                      <span className="bg-brand-gold h-[2px] w-5" />
+                      <h2 className="text-brand-gold text-[14px] font-semibold tracking-[0.12em] uppercase">
+                        Quick Links
+                      </h2>
                     </motion.div>
 
                     <nav aria-label="More pages" className="flex flex-col">
@@ -161,7 +172,7 @@ export default function MenuOverlay({
                           <SmartLink
                             href={item.href}
                             onClick={onClose}
-                            className="group flex items-center justify-between border-b border-white/10 py-3 text-[18px] font-semibold leading-tight text-white transition-all duration-300 hover:pl-2 hover:text-[#e8bd88]"
+                            className="group flex items-center justify-between border-b border-white/10 py-3 text-[18px] leading-tight font-semibold text-white transition-all duration-300 hover:pl-2 hover:text-[#e8bd88]"
                           >
                             <span>{item.label}</span>
                             <ArrowIcon className="text-brand-gold opacity-0 transition-all duration-300 group-hover:translate-x-1 group-hover:opacity-100" />
@@ -176,12 +187,21 @@ export default function MenuOverlay({
                   </div>
 
                   <div>
-                    <motion.div variants={itemVariants} className="mb-5 flex items-center justify-between">
+                    <motion.div
+                      variants={itemVariants}
+                      className="mb-5 flex items-center justify-between"
+                    >
                       <div className="flex items-center gap-3">
-                        <span className="h-[2px] w-5 bg-brand-gold" />
-                        <h2 className="text-[16px] font-semibold text-brand-gold">Featured Projects</h2>
+                        <span className="bg-brand-gold h-[2px] w-5" />
+                        <h2 className="text-brand-gold text-[16px] font-semibold">
+                          Featured Projects
+                        </h2>
                       </div>
-                      <SmartLink href="/projects" onClick={onClose} className="text-[14px] font-semibold text-white transition-colors hover:text-[#e8bd88]">
+                      <SmartLink
+                        href="/projects"
+                        onClick={onClose}
+                        className="text-[14px] font-semibold text-white transition-colors hover:text-[#e8bd88]"
+                      >
                         View all
                       </SmartLink>
                     </motion.div>
@@ -203,13 +223,18 @@ export default function MenuOverlay({
             key="mobile-menu"
             aria-label="Menu"
             variants={drawerVariants}
-            initial={shouldReduceMotion ? false : "hidden"}
+            initial={shouldReduceMotion ? false : 'hidden'}
             animate="visible"
             exit="exit"
             className="fixed inset-y-0 right-0 z-[120] flex h-dvh w-[90%] max-w-[380px] flex-col bg-[#142f59] shadow-[-20px_0_60px_rgba(11,28,58,0.45)] lg:hidden"
           >
             <div className="flex h-[76px] shrink-0 items-center justify-between border-b border-[#173c70]/10 bg-white px-5">
-              <Link href={navbarData.logo.href} aria-label={navbarData.logo.alt} onClick={onClose} className="w-[120px]">
+              <Link
+                href={navbarData.logo.href}
+                aria-label={navbarData.logo.alt}
+                onClick={onClose}
+                className="w-[120px]"
+              >
                 <Image
                   src={navbarData.logo.src}
                   alt={navbarData.logo.alt}
@@ -223,13 +248,13 @@ export default function MenuOverlay({
                 type="button"
                 aria-label={navbarData.accessibility.closeMenu}
                 onClick={onClose}
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-brand-navy text-brand-navy transition-all duration-300 hover:border-brand-gold hover:bg-brand-gold hover:text-white"
+                className="border-brand-navy text-brand-navy hover:border-brand-gold hover:bg-brand-gold flex h-11 w-11 items-center justify-center rounded-full border transition-all duration-300 hover:text-white"
               >
                 <MenuIcon open />
               </button>
             </div>
 
-            <div className="h-1 w-full shrink-0 bg-gradient-to-r from-brand-gold via-[#e8bd88] to-brand-gold" />
+            <div className="from-brand-gold to-brand-gold h-1 w-full shrink-0 bg-gradient-to-r via-[#e8bd88]" />
 
             <div className="flex-1 overflow-y-auto overscroll-contain px-5 pt-4 pb-8">
               <motion.div variants={itemVariants} className="mb-3">
@@ -263,15 +288,19 @@ export default function MenuOverlay({
               <motion.div variants={itemVariants} className="mt-7">
                 <div className="mb-3 flex items-center justify-between">
                   <div className="flex items-center gap-3">
-                    <span className="h-0.5 w-5 bg-brand-gold" />
-                    <h2 className="text-[16px] font-semibold text-brand-gold">Featured projects</h2>
+                    <span className="bg-brand-gold h-0.5 w-5" />
+                    <h2 className="text-brand-gold text-[16px] font-semibold">Featured projects</h2>
                   </div>
-                  <SmartLink href="/projects" onClick={onClose} className="text-[14px] font-semibold text-white">
+                  <SmartLink
+                    href="/projects"
+                    onClick={onClose}
+                    className="text-[14px] font-semibold text-white"
+                  >
                     View all
                   </SmartLink>
                 </div>
 
-                <div className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                <div className="-mx-5 flex snap-x snap-mandatory [scrollbar-width:none] gap-3 overflow-x-auto px-5 pb-2 [&::-webkit-scrollbar]:hidden">
                   {navbarData.featuredProjects.map((project) => (
                     <div key={project.label} className="w-[72%] shrink-0 snap-start">
                       <FeaturedCard project={project} onClose={onClose} size="sm" />

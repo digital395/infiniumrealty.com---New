@@ -126,133 +126,136 @@ export default function HeroCoreTransition({ children }: { children: ReactNode }
       tl.to(zoom, { scale: 1, duration: 2.6, ease: 'power2.out' }, 0);
       tl.to(heroBox, { scale: 1.15, duration: 2.6, ease: 'power1.in' }, 0);
 
- 
-const CLOUD_VISIBLE = 2.3;
-const WORD_START = 2.7;
-const WORD_DURATION = 1.3;
+      const CLOUD_VISIBLE = 2.3;
+      const WORD_START = 2.7;
+      const WORD_DURATION = 1.3;
 
-const CLOUD_FADE_START = 4.5;
-const CLOUD_FADE_DURATION = 1.5;
+      const CLOUD_FADE_START = 4.5;
+      const CLOUD_FADE_DURATION = 1.5;
 
-const WORD_EXIT_START = 6.2;
-const WORD_EXIT_DURATION = 0.8;
+      const WORD_EXIT_START = 6.2;
+      const WORD_EXIT_DURATION = 0.8;
 
+      // ------------------------------------------------------------
+      // WORDS APPEAR ABOVE THE CLOUDS
+      // ------------------------------------------------------------
+      //
+      // Clouds remain completely untouched here.
+      // Text is already z-[50], so it renders above the clouds.
+      //
 
-// ------------------------------------------------------------
-// WORDS APPEAR ABOVE THE CLOUDS
-// ------------------------------------------------------------
-//
-// Clouds remain completely untouched here.
-// Text is already z-[50], so it renders above the clouds.
-//
+      tl.to(
+        content,
+        {
+          opacity: 1,
+          scale: 1,
+          filter: 'blur(0px)',
+          duration: WORD_DURATION,
+          ease: 'power3.out',
+        },
+        WORD_START,
+      );
 
-tl.to(
-  content,
-  {
-    opacity: 1,
-    scale: 1,
-    filter: 'blur(0px)',
-    duration: WORD_DURATION,
-    ease: 'power3.out',
-  },
-  WORD_START,
-);
+      // Individual lines appear together.
+      // Don't animate them separately with opacity if the parent
+      // already controls opacity.
 
+      tl.set(
+        lines,
+        {
+          opacity: 1,
+          y: 0,
+        },
+        WORD_START,
+      );
 
-// Individual lines appear together.
-// Don't animate them separately with opacity if the parent
-// already controls opacity.
+      // ------------------------------------------------------------
+      // HOLD
+      // ------------------------------------------------------------
+      //
+      // Words remain clearly visible.
+      // Clouds remain clearly visible BEHIND the words.
+      //
+      const FADE_START = 5.2;
+      const FADE_DURATION = 1.0;
 
-tl.set(
-  lines,
-  {
-    opacity: 1,
-    y: 0,
-  },
-  WORD_START,
-);
+      // Clouds fade out
+      tl.to(
+        clouds,
+        {
+          opacity: 0,
+          scale: 0.7,
+          duration: FADE_DURATION,
+          ease: 'power2.inOut',
+          stagger: {
+            amount: 0.1,
+            from: 'center',
+          },
+        },
+        FADE_START,
+      );
 
+      // Words fade out at EXACTLY the same time
+      tl.to(
+        content,
+        {
+          opacity: 0,
+          scale: 0.8,
+          filter: 'blur(10px)',
+          duration: FADE_DURATION,
+          ease: 'power2.inOut',
+        },
+        FADE_START,
+      );
 
-// ------------------------------------------------------------
-// HOLD
-// ------------------------------------------------------------
-//
-// Words remain clearly visible.
-// Clouds remain clearly visible BEHIND the words.
-//
-const FADE_START = 5.2;
-const FADE_DURATION = 1.0;
+      // PHASE 5: immediately after words + clouds finish fading
+      const LINE_START = FADE_START + FADE_DURATION;
 
-// Clouds fade out
-tl.to(clouds, {
-  opacity: 0,
-  scale: 0.7,
-  duration: FADE_DURATION,
-  ease: "power2.inOut",
-  stagger: {
-    amount: 0.1,
-    from: "center",
-  },
-}, FADE_START);
+      // 5a: thin line draws out from the center
+      tl.to(
+        box,
+        {
+          w: () => layer.offsetWidth,
+          duration: 1.0,
+          ease: 'power2.out',
+          onUpdate: applyBox,
+        },
+        LINE_START,
+      );
 
-// Words fade out at EXACTLY the same time
-tl.to(content, {
-  opacity: 0,
-  scale: 0.8,
-  filter: "blur(10px)",
-  duration: FADE_DURATION,
-  ease: "power2.inOut",
-}, FADE_START);
-      
+      // 5b: line opens vertically to reveal the full screen
+      tl.to(
+        box,
+        {
+          h: () => layer.offsetHeight,
+          r: 0,
+          duration: 1.8,
+          ease: 'power3.inOut',
+          onUpdate: applyBox,
+        },
+        LINE_START + 1.0,
+      );
 
-    // PHASE 5: immediately after words + clouds finish fading
-const LINE_START = FADE_START + FADE_DURATION;
+      tl.to(
+        inner,
+        {
+          scale: 1,
+          duration: 1.8,
+          ease: 'power2.out',
+        },
+        LINE_START + 1.0,
+      );
 
-// 5a: thin line draws out from the center
-tl.to(
-  box,
-  {
-    w: () => layer.offsetWidth,
-    duration: 1.0,
-    ease: 'power2.out',
-    onUpdate: applyBox,
-  },
-  LINE_START,
-);
-
-// 5b: line opens vertically to reveal the full screen
-tl.to(
-  box,
-  {
-    h: () => layer.offsetHeight,
-    r: 0,
-    duration: 1.8,
-    ease: 'power3.inOut',
-    onUpdate: applyBox,
-  },
-  LINE_START + 1.0,
-);
-
-tl.to(
-  inner,
-  {
-    scale: 1,
-    duration: 1.8,
-    ease: 'power2.out',
-  },
-  LINE_START + 1.0,
-);
-
-// PHASE 6: scroll through the Projects section
-tl.to(
-  inner,
-  {
-    y: () => -overflow(),
-    duration: 1.6,
-    ease: 'none',
-  },
-  LINE_START + 2.8,
-);
+      // PHASE 6: scroll through the Projects section
+      tl.to(
+        inner,
+        {
+          y: () => -overflow(),
+          duration: 1.6,
+          ease: 'none',
+        },
+        LINE_START + 2.8,
+      );
       requestAnimationFrame(() => ScrollTrigger.refresh());
     }, wrap);
 

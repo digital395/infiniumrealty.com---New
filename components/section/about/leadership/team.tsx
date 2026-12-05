@@ -84,7 +84,7 @@ export default function PeopleBehindInfinium() {
           </div>
 
           {/* Heading */}
-          <h2 className="font-primary mt-2 max-w-[680px] text-[38px] leading-[1.08] font-normal tracking-[-0.8px] text-[#17223d] sm:text-[46px] md:text-[52px] lg:text-[56px]">
+          <h2 className="mt-2 max-w-[680px] text-[38px] leading-[1.08] font-normal tracking-[-0.8px] text-[#17223d] sm:text-[46px] md:text-[52px] lg:text-[56px]">
             Shared vision.
             <br />
             Individual perspectives.
@@ -137,7 +137,7 @@ export default function PeopleBehindInfinium() {
           className="mt-8 flex flex-col gap-5 border-t border-[#8f8b89] pt-5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 lg:mt-7"
         >
           {/* CTA Text */}
-          <h3 className="font-primary text-[25px] leading-none font-normal tracking-[-0.3px] text-[#4c4c52] sm:text-[28px] lg:text-[27px]">
+          <h3 className="text-[25px] leading-none font-normal tracking-[-0.3px] text-[#4c4c52] sm:text-[28px] lg:text-[27px]">
             Build something meaningful with us.
           </h3>
 
@@ -219,7 +219,7 @@ function TeamCard({
       {/* --------------------------------
           NAME
       --------------------------------- */}
-      <h3 className="font-primary mt-5 text-[21px] leading-none font-normal tracking-[-0.2px] text-[#253049] sm:text-[23px] lg:text-[22px]">
+      <h3 className="mt-5 text-[21px] leading-none font-normal tracking-[-0.2px] text-[#253049] sm:text-[23px] lg:text-[22px]">
         {member.name}
       </h3>
 

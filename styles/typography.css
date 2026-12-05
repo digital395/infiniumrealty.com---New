@@ -126,10 +126,10 @@
   font-display: swap;
 }
 
-@font-face {
+/* @font-face {
   font-family: 'Top Luxury';
   src: url('/font/top-luxury.ttf') format('truetype');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
-}
+} */

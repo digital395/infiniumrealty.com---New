@@ -1,11 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import {
-  motion,
-  AnimatePresence,
-  useReducedMotion,
-} from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 
 const VIDEO_ID = 'n-E18wJGFNE';
 
@@ -28,36 +24,23 @@ export default function VideoSection() {
   return (
     <section className="bg-white px-5 py-14 sm:px-8 sm:py-16 lg:px-12 lg:py-20">
       <div className="mx-auto max-w-[1440px]">
-
         {/* Heading */}
-       {/* Heading */}
-<div className="mx-auto mb-8 max-w-[800px] text-center sm:mb-10 lg:mb-12">
-  <div className="mb-3 flex items-center justify-center gap-3">
-    <span className="h-px w-5 bg-[#bb8753]" />
+        {/* Heading */}
+        <div className="mx-auto mb-8 max-w-[800px] text-center sm:mb-10 lg:mb-12">
+          <div className="mb-3 flex items-center justify-center gap-3">
+            <span className="h-px w-5 bg-[#bb8753]" />
 
-    <span className="text-[10px] font-medium uppercase tracking-[0.18em] text-[#bb8753] sm:text-[11px]">
-      Discover Infinium
-    </span>
+            <span className="text-[10px] font-medium tracking-[0.18em] text-[#bb8753] uppercase sm:text-[11px]">
+              Discover Infinium
+            </span>
 
-    <span className="h-px w-5 bg-[#bb8753]" />
-  </div>
+            <span className="h-px w-5 bg-[#bb8753]" />
+          </div>
 
-  <h2
-    className="
-      font-primary
-      text-[36px]
-      font-normal
-      leading-[1.08]
-      tracking-[-0.025em]
-      text-[#27344b]
-      sm:text-[44px]
-      lg:text-[52px]
-    "
-  >
-    Experience the Infinium Difference
-  </h2>
-
-</div>
+          <h2 className="font-primary text-[36px] leading-[1.08] font-normal tracking-[-0.025em] text-[#27344b] sm:text-[44px] lg:text-[52px]">
+            Experience the Infinium Difference
+          </h2>
+        </div>
 
         {/* Video */}
         <motion.div
@@ -85,15 +68,7 @@ export default function VideoSection() {
             duration: 0.8,
             ease,
           }}
-          className="
-            relative
-            mx-auto
-            aspect-video
-            w-full
-            max-w-[1280px]
-            overflow-hidden
-            bg-black
-          "
+          className="relative mx-auto aspect-video w-full max-w-[1280px] overflow-hidden bg-black"
         >
           <AnimatePresence mode="wait">
             {!isPlaying ? (
@@ -104,49 +79,18 @@ export default function VideoSection() {
                 aria-label="Play video"
                 className="group absolute inset-0 h-full w-full"
               >
-             <motion.img
-  src="/images/home/video/thumbnail.jpg"
-  alt="Infinium Realty video thumbnail"
-  className="absolute inset-0 h-full w-full object-cover"
-/>
+                <motion.img
+                  src="/images/home/video/thumbnail.jpg"
+                  alt="Infinium Realty video thumbnail"
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
 
                 <div className="absolute inset-0 bg-black/40 transition-colors duration-300 group-hover:bg-black/30" />
 
                 <motion.span
-                  whileHover={
-                    shouldReduceMotion
-                      ? undefined
-                      : { scale: 1.08 }
-                  }
-                  whileTap={
-                    shouldReduceMotion
-                      ? undefined
-                      : { scale: 0.94 }
-                  }
-                  className="
-                    absolute
-                    top-1/2
-                    left-1/2
-                    flex
-                    h-16
-                    w-16
-                    -translate-x-1/2
-                    -translate-y-1/2
-                    items-center
-                    justify-center
-                    rounded-full
-                    border
-                    border-white/70
-                    bg-white/20
-                    text-white
-                    backdrop-blur-md
-                    transition-colors
-                    duration-300
-                    group-hover:bg-white
-                    group-hover:text-[#49382d]
-                    sm:h-20
-                    sm:w-20
-                  "
+                  whileHover={shouldReduceMotion ? undefined : { scale: 1.08 }}
+                  whileTap={shouldReduceMotion ? undefined : { scale: 0.94 }}
+                  className="absolute top-1/2 left-1/2 flex h-16 w-16 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full border border-white/70 bg-white/20 text-white backdrop-blur-md transition-colors duration-300 group-hover:bg-white group-hover:text-[#49382d] sm:h-20 sm:w-20"
                 >
                   <svg
                     viewBox="0 0 24 24"

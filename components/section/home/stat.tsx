@@ -114,10 +114,7 @@ function AnimatedNumber({
   }, [isInView, value, decimals, reduceMotion, count]);
 
   return (
-    <motion.span
-      ref={ref}
-      className="inline-block tabular-nums"
-    >
+    <motion.span ref={ref} className="inline-block tabular-nums">
       {formattedValue}
     </motion.span>
   );
@@ -155,21 +152,13 @@ export default function StatsSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 opacity-[0.08]"
         style={{
-          backgroundImage:
-            'radial-gradient(circle, #ffffff 0.7px, transparent 0.8px)',
+          backgroundImage: 'radial-gradient(circle, #ffffff 0.7px, transparent 0.8px)',
           backgroundSize: '22px 22px',
         }}
       />
 
       {/* Content */}
-      <div
-        className="
-          relative z-10 mx-auto w-full max-w-360
-          px-5 py-10
-          sm:px-8 sm:py-12
-          lg:px-[6%] lg:py-18
-        "
-      >
+      <div className="relative z-10 mx-auto w-full max-w-360 px-5 py-10 sm:px-8 sm:py-12 lg:px-[6%] lg:py-18">
         <motion.div
           variants={containerVariants}
           initial={shouldReduceMotion ? false : 'hidden'}
@@ -178,12 +167,7 @@ export default function StatsSection() {
             once: true,
             amount: 0.2,
           }}
-          className="
-            grid grid-cols-2
-            gap-y-8
-            sm:gap-y-10
-            lg:grid-cols-4 lg:gap-y-0
-          "
+          className="grid grid-cols-2 gap-y-8 sm:gap-y-10 lg:grid-cols-4 lg:gap-y-0"
         >
           {stats.map((stat, index) => (
             <motion.div
@@ -200,24 +184,9 @@ export default function StatsSection() {
                       },
                     }
               }
-              className={`
-                group relative flex flex-col
-                items-center justify-center
-                px-2 text-center
-                sm:px-4
-                lg:px-6
-
-                ${index % 2 === 0 ? 'border-r border-white/20' : ''}
-
-                ${
-                  index < 2
-                    ? 'border-b border-white/20 pb-7 sm:pb-9 lg:border-b-0 lg:pb-0'
-                    : ''
-                }
-
-                ${index === 1 ? 'lg:border-r' : ''}
-                ${index === 2 ? 'lg:border-r' : ''}
-              `}
+              className={`group relative flex flex-col items-center justify-center px-2 text-center sm:px-4 lg:px-6 ${index % 2 === 0 ? 'border-r border-white/20' : ''} ${
+                index < 2 ? 'border-b border-white/20 pb-7 sm:pb-9 lg:border-b-0 lg:pb-0' : ''
+              } ${index === 1 ? 'lg:border-r' : ''} ${index === 2 ? 'lg:border-r' : ''} `}
             >
               {/* Number */}
               <motion.div
@@ -246,18 +215,7 @@ export default function StatsSection() {
                   delay: 0.1,
                   ease,
                 }}
-                className="
-                  relative font-primary
-                  text-[34px] leading-none
-                  tracking-[-1px] text-white
-                  transition-colors duration-500
-                  group-hover:text-[#f1d4a7]
-
-                  sm:text-[42px]
-                  md:text-[46px]
-                  lg:text-[48px]
-                  xl:text-[54px]
-                "
+                className="font-primary relative text-[34px] leading-none tracking-[-1px] text-white transition-colors duration-500 group-hover:text-[#f1d4a7] sm:text-[42px] md:text-[46px] lg:text-[48px] xl:text-[54px]"
               >
                 <AnimatedNumber
                   value={stat.value}
@@ -288,16 +246,12 @@ export default function StatsSection() {
                 transition={{
                   width: {
                     duration: 0.7,
-                    delay: shouldReduceMotion
-                      ? 0
-                      : 0.45 + index * 0.1,
+                    delay: shouldReduceMotion ? 0 : 0.45 + index * 0.1,
                     ease,
                   },
                   opacity: {
                     duration: 0.3,
-                    delay: shouldReduceMotion
-                      ? 0
-                      : 0.4 + index * 0.1,
+                    delay: shouldReduceMotion ? 0 : 0.4 + index * 0.1,
                   },
                 }}
                 className="mt-3 h-px bg-[#d9b783]"
@@ -323,24 +277,10 @@ export default function StatsSection() {
                 }}
                 transition={{
                   duration: 0.5,
-                  delay: shouldReduceMotion
-                    ? 0
-                    : 0.55 + index * 0.1,
+                  delay: shouldReduceMotion ? 0 : 0.55 + index * 0.1,
                   ease,
                 }}
-                className="
-                  mt-2.5 font-primary
-                  text-[10px] leading-snug
-                  tracking-[0.04em]
-                  text-white/85
-                  transition-colors duration-300
-                  group-hover:text-white
-
-                  sm:mt-3
-                  sm:text-[12px]
-                  md:text-[13px]
-                  lg:text-[14px]
-                "
+                className="font-primary mt-2.5 text-[10px] leading-snug tracking-[0.04em] text-white/85 transition-colors duration-300 group-hover:text-white sm:mt-3 sm:text-[12px] md:text-[13px] lg:text-[14px]"
               >
                 {stat.label}
               </motion.div>

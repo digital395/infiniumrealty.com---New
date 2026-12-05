@@ -1,4 +1,4 @@
-import PlaceholderImage from "@/components/common/PlaceholderImage";
+import PlaceholderImage from '@/components/common/PlaceholderImage';
 
 type Props = {
   name: string;
@@ -13,26 +13,16 @@ const initialsOf = (name: string) =>
     .filter(Boolean)
     .slice(0, 2)
     .map((word) => word[0])
-    .join("")
+    .join('')
     .toUpperCase();
 
-export default function TestimonialCard({
-  name,
-  location,
-  quote,
-  avatar,
-}: Props) {
+export default function TestimonialCard({ name, location, quote, avatar }: Props) {
   return (
     <figure className="relative flex w-[280px] shrink-0 cursor-pointer flex-col overflow-hidden rounded-xl border border-black/10 bg-[#d1b87a] p-5 shadow-sm transition-colors duration-300 hover:bg-[#dfc994] sm:w-[320px] sm:p-6">
       <figcaption className="flex items-center gap-3 border-b border-black/20 pb-4">
         <div className="relative h-10 w-10 shrink-0 overflow-hidden rounded-full bg-gradient-to-br from-[#1b2150] to-[#b9825a] ring-2 ring-white/50">
           {avatar ? (
-            <PlaceholderImage
-              src={avatar}
-              alt={`${name} profile`}
-              label=""
-              sizes="40px"
-            />
+            <PlaceholderImage src={avatar} alt={`${name} profile`} label="" sizes="40px" />
           ) : (
             <span
               aria-hidden="true"

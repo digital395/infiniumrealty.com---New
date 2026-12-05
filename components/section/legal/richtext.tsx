@@ -5,8 +5,7 @@ import { Fragment, type ReactNode } from 'react';
 const TOKEN = /(\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g;
 
 function renderLink(label: string, href: string, key: string): ReactNode {
-  const cls =
-    'text-brand-blue underline underline-offset-4 hover:text-brand-gold break-words';
+  const cls = 'text-brand-blue underline underline-offset-4 hover:text-brand-gold break-words';
 
   if (href.startsWith('/')) {
     return (
@@ -35,7 +34,7 @@ function renderLine(line: string, lineKey: string): ReactNode[] {
 
     if (part.startsWith('**') && part.endsWith('**')) {
       return (
-        <strong key={key} className="font-semibold text-brand-navy">
+        <strong key={key} className="text-brand-navy font-semibold">
           {part.slice(2, -2)}
         </strong>
       );

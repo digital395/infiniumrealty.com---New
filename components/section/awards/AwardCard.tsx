@@ -1,6 +1,6 @@
-import Image from "next/image";
-import PlaceholderImage from "@/components/common/PlaceholderImage";
-import { awardFrameSrc, type Award } from "@/data/awards";
+import Image from 'next/image';
+import PlaceholderImage from '@/components/common/PlaceholderImage';
+import { awardFrameSrc, type Award } from '@/data/awards';
 
 function Logo({ src, alt }: { src?: string; alt: string }) {
   return (
@@ -40,9 +40,13 @@ export default function AwardCard({ title, description, image, logoTop, logoBott
         {logoTop && <Logo {...logoTop} />}
 
         <div>
-          <h3 className="font-serif text-xl font-semibold leading-snug sm:text-2xl lg:text-3xl">{title}</h3>
+          <h3 className="font-serif text-xl leading-snug font-semibold sm:text-2xl lg:text-3xl">
+            {title}
+          </h3>
           {description && (
-            <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-white/80">{description}</p>
+            <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-white/80">
+              {description}
+            </p>
           )}
         </div>
 

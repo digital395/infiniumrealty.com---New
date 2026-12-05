@@ -72,7 +72,7 @@ export default function PageHero({ data }: PageHeroProps) {
           {/* Page title */}
           <motion.h1
             variants={titleVariants}
-            className="text-5xl font-bold tracking-tight text-brand-navy sm:text-7xl md:text-8xl"
+            className="text-brand-navy text-5xl font-bold tracking-tight sm:text-7xl md:text-8xl"
           >
             {data.title}
           </motion.h1>
@@ -84,7 +84,7 @@ export default function PageHero({ data }: PageHeroProps) {
               aria-label="Breadcrumb"
               className="mt-4 sm:mt-6"
             >
-              <ol className="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-base font-medium text-brand-navy sm:text-lg md:text-xl">
+              <ol className="text-brand-navy flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-base font-medium sm:text-lg md:text-xl">
                 {data.breadcrumb.map((item, index) => (
                   <motion.li
                     key={`${item.href}-${item.label}`}
@@ -95,7 +95,7 @@ export default function PageHero({ data }: PageHeroProps) {
                     {index > 0 && (
                       <span
                         aria-hidden="true"
-                        className="text-2xl font-black leading-none text-brand-navy sm:text-3xl"
+                        className="text-brand-navy text-2xl leading-none font-black sm:text-3xl"
                       >
                         ›
                       </span>
@@ -103,12 +103,8 @@ export default function PageHero({ data }: PageHeroProps) {
 
                     <Link
                       href={item.href}
-                      aria-current={
-                        index === data.breadcrumb.length - 1
-                          ? 'page'
-                          : undefined
-                      }
-                      className="text-brand-navy transition-colors duration-300 hover:text-brand-gold hover:underline"
+                      aria-current={index === data.breadcrumb.length - 1 ? 'page' : undefined}
+                      className="text-brand-navy hover:text-brand-gold transition-colors duration-300 hover:underline"
                     >
                       {item.label}
                     </Link>
