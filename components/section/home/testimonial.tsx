@@ -88,12 +88,12 @@ export default function OriginCollective({
       aria-labelledby="origin-collective-title"
       className="
         relative w-full overflow-hidden
-        bg-[#f5f1eb]
+        bg-white
         py-16 sm:py-20 lg:py-28
       "
     >
       {/* Decorative background */}
-      <div
+      {/* <div
         aria-hidden
         className="
           pointer-events-none absolute
@@ -103,9 +103,9 @@ export default function OriginCollective({
           bg-[#d8c8b8]/20
           blur-3xl
         "
-      />
+      /> */}
 
-      <div
+      {/* <div
         aria-hidden
         className="
           pointer-events-none absolute
@@ -115,7 +115,7 @@ export default function OriginCollective({
           bg-[#d7d0d4]/25
           blur-3xl
         "
-      />
+      /> */}
 
       {/* ---------------------------------------------------------------- */}
       {/* Header                                                           */}

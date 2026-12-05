@@ -92,7 +92,7 @@ export default function BlogSection() {
             <span className="h-px w-9 bg-[#c7955d]" />
           </div>
 
-          <h2 className="font-serif text-[32px] leading-[1.2] font-medium tracking-[-0.8px] text-[#46362c] sm:text-[40px] lg:text-[48px]">
+          <h2 className="font-primary text-[32px] leading-[1.2] font-medium tracking-[-0.8px] text-[#46362c] sm:text-[40px] lg:text-[48px]">
             Stay Informed With Our
             <br className="hidden sm:block" />
 
@@ -157,16 +157,16 @@ export default function BlogSection() {
                   <div className="absolute inset-0 bg-linear-to-t from-[#211811]/45 via-transparent to-transparent opacity-70 transition-opacity duration-500 group-hover:opacity-90" />
 
                   {/* Number */}
-                  <div className="absolute top-5 left-5 flex h-11 w-11 items-center justify-center rounded-xl border border-white/30 bg-[#172044]/90 shadow-lg backdrop-blur-md sm:h-12 sm:w-12">
-                    <span className="font-serif text-[19px] text-white sm:text-[21px]">
+                  {/* <div className="absolute top-5 left-5 flex h-11 w-11 items-center justify-center rounded-xl border border-white/30 bg-[#172044]/90 shadow-lg backdrop-blur-md sm:h-12 sm:w-12">
+                    <span className="font-primary text-[19px] text-white sm:text-[21px]">
                       {String(index + 1).padStart(2, '0')}
                     </span>
-                  </div>
+                  </div> */}
 
                   {/* Category */}
-                  <span className="absolute bottom-5 left-5 rounded-full border border-white/30 bg-white/15 px-4 py-2 text-[10px] font-semibold tracking-[0.16em] text-white uppercase backdrop-blur-md sm:text-[11px]">
+                  {/* <span className="absolute bottom-5 left-5 rounded-full border border-white/30 bg-white/15 px-4 py-2 text-[10px] font-semibold tracking-[0.16em] text-white uppercase backdrop-blur-md sm:text-[11px]">
                     {post.seo.keywords[0] || 'LIFESTYLE'}
-                  </span>
+                  </span> */}
 
                   {/* Hover Arrow */}
                   <span className="absolute top-5 right-5 flex h-10 w-10 translate-y-2 items-center justify-center rounded-full bg-white text-[#bd8b55] opacity-0 shadow-lg transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">

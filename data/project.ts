@@ -3,6 +3,23 @@ export type ProjectHome = {
   area: string;
 };
 
+export type NeighbourhoodItem = {
+  /** Place name, or a full sentence when the source gives one */
+  text: string;
+  /** Optional distance / drive time, shown on the right */
+  distance?: string;
+};
+
+export type NeighbourhoodGroup = {
+  title: string;
+  items: NeighbourhoodItem[];
+};
+
+export type NeighbourhoodFact = {
+  value: string;
+  label: string;
+};
+
 export type Project = {
   slug: string;
 
@@ -52,12 +69,24 @@ export type Project = {
     }[];
   };
 
-  neighbourhood?: {
+ neighbourhood?: {
     eyebrow?: string;
     title?: string;
     description?: string;
     locationLabel?: string;
+    /** Google Maps link (opens in a new tab) */
     locationHref?: string;
+
+    /** Location map image from the project page */
+    mapImage?: string;
+    mapImageAlt?: string;
+    /** Google Maps embed URL (iframe src) */
+    mapEmbedUrl?: string;
+
+    /** Headline distances, shown as a strip above the map */
+    quickFacts?: NeighbourhoodFact[];
+    /** Location advantages, grouped (schools, hospitals, connectivity...) */
+    advantages?: NeighbourhoodGroup[];
   };
 };
 
@@ -154,13 +183,46 @@ export const projects: Project[] = [
       ],
     },
 
-    neighbourhood: {
+   neighbourhood: {
       eyebrow: 'THE NEIGHBOURHOOD',
       title: 'Off Avinashi Road,\nopposite Reeds World School',
       description:
         'Convenient access to Coimbatore International Airport, the Kalapatti IT corridor, reputed schools, colleges, malls and multi-speciality hospitals.',
       locationLabel: 'COIMBATORE, TAMIL NADU',
-      locationHref: 'https://maps.google.com/?q=Infinium+Harmony,+Coimbatore',
+      locationHref:
+        'https://www.google.com/maps/search/?api=1&query=Infinium+Harmony+Coimbatore',
+      // Source: infiniumrealty.com/images/projects/harmony/map.webp
+      mapImage: '/images/project/harmony/location/map.webp',
+      mapImageAlt: 'Location map of Infinium Harmony, off Avinashi Road, Coimbatore',
+      mapEmbedUrl:
+        'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3721.8204562968735!2d77.0534824!3d11.071648800000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba8f9c1b0dc8787%3A0xee465f0e785c86!2sInfinium%20Harmony!5e1!3m2!1sen!2sin!4v1793438234202!5m2!1sen!2sin',
+      quickFacts: [
+        { value: '250 m', label: 'REEDS WORLD SCHOOL (CBSE)' },
+        { value: '500 m', label: 'AMRITA VIDYALAYAM (CBSE)' },
+      ],
+      advantages: [
+        {
+          title: 'Top Schools',
+          items: [
+            { text: 'Reeds World School (CBSE)', distance: '250 m' },
+            { text: 'Amrita Vidyalayam (CBSE)', distance: '500 m' },
+            { text: 'The NGP School (CBSE)', distance: '2.5 km' },
+            { text: 'Anan International School (CBSE)', distance: '3 km' },
+            { text: 'Chandramari International School (CBSE)', distance: '3.5 km' },
+          ],
+        },
+        {
+          title: 'Around the Community',
+          items: [
+            {
+              text: 'Convenient access to Coimbatore International Airport, the Kalapatti IT corridor and key city destinations.',
+            },
+            {
+              text: 'Close to reputed schools, colleges, IT, malls, multi-speciality hospitals and major destinations.',
+            },
+          ],
+        },
+      ],
     },
   },
 
@@ -228,7 +290,29 @@ export const projects: Project[] = [
       description:
         'A residential address on Sathy Road, with apartments in the Signature and Executive towers.',
       locationLabel: 'COIMBATORE, TAMIL NADU',
-      locationHref: 'https://maps.google.com/?q=Ganapathy,+Coimbatore',
+      locationHref:
+        'https://www.google.com/maps/search/?api=1&query=Infinium+Altitude+Ganapathy+Coimbatore',
+      // Source: infiniumrealty.com/images/projects/altitude/Shot_04_RK Mills.jpg
+      mapImage: '/images/project/altitude/location/location.jpg',
+      mapImageAlt: 'Infinium Altitude location, Ganapathy, Sathy Road, Coimbatore',
+      mapEmbedUrl:
+        'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3767.9656141240225!2d76.9914787!3d11.0514481!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba85947553add09%3A0x5b746d547b34e069!2sInfinium%20Altitude!5e1!3m2!1sen!2sin!4v1770877882446!5m2!1sen!2sin',
+      quickFacts: [
+        { value: '5 km', label: 'DRIVE TO SCHOOLS, COLLEGES & HOSPITALS' },
+      ],
+      advantages: [
+        {
+          title: 'Schools · 5 km drive',
+          items: [
+            { text: 'The Camford International School' },
+            { text: 'K’sirs International School' },
+            { text: 'C.M.S Matriculation Higher Secondary School' },
+            { text: 'Narayana eTechno School' },
+            { text: 'Lisieux CMS School' },
+            { text: 'Sri Chaitanya Techno School' },
+          ],
+        },
+      ],
     },
   },
 
@@ -289,13 +373,64 @@ export const projects: Project[] = [
       ],
     },
 
-    neighbourhood: {
+   neighbourhood: {
       eyebrow: 'THE NEIGHBOURHOOD',
       title: 'Saravanampatti,\nnear CHIL IT Park',
       description:
         'About 2 km from CHIL IT Park off Sathy Main Road, close to KGiSL, KCT Tech Park, reputed schools, hospitals and Prozone Mall.',
       locationLabel: 'COIMBATORE, TAMIL NADU',
-      locationHref: 'https://maps.google.com/?q=Infinium+Lotus+Meadows,+Coimbatore',
+      locationHref:
+        'https://www.google.com/maps/search/?api=1&query=Infinium+Lotus+Meadows+Coimbatore',
+      // Source: infiniumrealty.com/images/projects/lotus-meadows/location.jpg
+      mapImage: '/images/project/lotusmeadows/location/location.jpg',
+      mapImageAlt: 'Location map of Infinium Lotus Meadows, Saravanampatti, Coimbatore',
+      mapEmbedUrl:
+        'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3915.207211762496!2d76.9827986!3d11.0979289!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba8f7cd489f7353%3A0xc4b4439b9a84db70!2sInfinium%20Lotus%20Meadows!5e0!3m2!1sen!2sin!4v1752144951133!5m2!1sen!2sin',
+      quickFacts: [
+        { value: '2 km', label: 'CHIL IT PARK, OFF SATHY MAIN ROAD' },
+        { value: '3.7 km', label: 'KGISL, KCT TECH PARK & ADITHYA TECH PARK' },
+        { value: '4 km', label: 'PROPOSED SARAVANAMPATTI METRO STATION' },
+        { value: '7 km', label: 'PROZONE MALL' },
+      ],
+      advantages: [
+        {
+          title: 'Connectivity',
+          items: [
+            {
+              text: 'Located 2 km from CHIL IT Park off Sathy Main Road, within 3.7 km from KGiSL, KCT Tech Park and Adithya Tech Park.',
+            },
+            {
+              text: 'Access to Sathy Main Road within a 4 km drive and access to Mettupalayam Main Road within 7 km drive.',
+            },
+            { text: '4 km from proposed Saravanampatti Metro Station.' },
+          ],
+        },
+        {
+          title: 'Schools & Colleges',
+          items: [
+            {
+              text: 'Coimbatore’s reputed schools and colleges including Lisieux CMI Public School, Camford International School, K’sirs School, KCT College, KGiSL, SNS & PPG Institutions.',
+            },
+          ],
+        },
+        {
+          title: 'Hospitals',
+          items: [
+            {
+              text: 'Coimbatore’s reputed hospitals including KG Eye Hospital, Vimal Jyothi Hospital, Kumaran Hospital Center, Lotus Eye Hospital, KG Specialty Medical Centre, Surya Hospital.',
+            },
+          ],
+        },
+        {
+          title: 'Shopping & Dining',
+          items: [
+            { text: 'Prozone Mall within 7 km drive.' },
+            {
+              text: 'Close proximity to various educational institutions, hospitals, malls, and restaurants.',
+            },
+          ],
+        },
+      ],
     },
   },
 
@@ -359,7 +494,56 @@ export const projects: Project[] = [
       description:
         'Two minutes off Trichy Road, within five minutes of Singanallur and Ramanathapuram junctions, and ten minutes from the Race Course.',
       locationLabel: 'COIMBATORE, TAMIL NADU',
-      locationHref: 'https://maps.google.com/?q=Infinium+Central+16,+Ramanathapuram,+Coimbatore',
+      locationHref:
+        'https://www.google.com/maps/search/?api=1&query=Infinium+Central+16+Ramanathapuram+Coimbatore',
+      // Source: infiniumrealty.com/images/projects/central-16/location-map.jpg
+      // The source page has no Google Maps embed for this project.
+      mapImage: '/images/project/central16/location/location-map.jpg',
+      mapImageAlt: 'Location map of Infinium Central 16, Ramanathapuram, Coimbatore',
+      quickFacts: [
+        { value: '2 min', label: 'OFF TRICHY ROAD' },
+        { value: '5 min', label: 'SINGANALLUR & RAMANATHAPURAM JUNCTIONS' },
+        { value: '10 min', label: 'RACE COURSE & CBE RAILWAY STATION' },
+        { value: '20 min', label: 'COIMBATORE INTERNATIONAL AIRPORT' },
+      ],
+      advantages: [
+        {
+          title: 'Connectivity',
+          items: [
+            {
+              text: 'Located 2 mins off Trichy Road, within 5 mins drive from Singanallur Junction, Ramanathapuram Junction & 10 mins to Race Course.',
+            },
+            {
+              text: 'Access to important highways including Salem-Kochi Highway and Ukkadam Pollachi bypass within 10 to 15 minutes.',
+            },
+            { text: '10 minutes to CBE railway station and 20 minutes to International Airport.' },
+          ],
+        },
+        {
+          title: 'Schools',
+          items: [
+            {
+              text: 'Coimbatore’s reputed schools including Alvernia, Carmel Garden, SSVM, BVM Global, Perks, St. Francis, St. Joseph’s and many more within 5 to 10 minutes.',
+            },
+          ],
+        },
+        {
+          title: 'Hospitals',
+          items: [
+            {
+              text: 'Coimbatore’s reputed hospitals including Gem Hospital, Kidney Centre, PSG Hospitals, Child Trust Hospital and many more within 10 to 15 minutes.',
+            },
+          ],
+        },
+        {
+          title: 'Around the Villas',
+          items: [
+            {
+              text: 'Close proximity to various schools, hospitals, Coimbatore Smart City Lakes and restaurants.',
+            },
+          ],
+        },
+      ],
     },
   },
 
@@ -419,13 +603,60 @@ export const projects: Project[] = [
       ],
     },
 
-    neighbourhood: {
+     neighbourhood: {
       eyebrow: 'THE NEIGHBOURHOOD',
       title: 'Peelamedu, two minutes\nfrom Tidel Park',
       description:
         'Off Avinashi Road, within five minutes of KMCH, Broadway Cinemas and Coimbatore International Airport, with reputed colleges and hospitals nearby.',
       locationLabel: 'COIMBATORE, TAMIL NADU',
-      locationHref: 'https://maps.google.com/?q=Infinium+Crimson+Crest,+Coimbatore',
+      locationHref:
+        'https://www.google.com/maps/search/?api=1&query=Infinium+Crimson+Crest+Coimbatore',
+      // Source: infiniumrealty.com/images/projects/crimson/location-map1.jpg
+      mapImage: '/images/project/crimson/location/location-map1.jpg',
+      mapImageAlt: 'Location map of Infinium Crimson Crest, Peelamedu, Coimbatore',
+      // Note: this embed is the source site's own and opens zoomed out.
+      mapEmbedUrl:
+        'https://www.google.com/maps/embed?pb=!1m16!1m10!1m3!1d162183.54753095208!2d77.0105945890616!3d11.048029633321022!2m1!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba8576b9c4aa98d%3A0x92d615b702370f8b!2sInfinium%20Crimson%20Crest!5e0!3m2!1sen!2sin!4v1726565804778!5m2!1sen!2sin',
+      quickFacts: [
+        { value: '2 min', label: 'TIDEL PARK, OFF AVINASHI ROAD' },
+        { value: '5 min', label: 'KMCH, BROADWAY CINEMAS & AIRPORT' },
+        { value: '5–10 min', label: 'SCHOOLS, COLLEGES, HOSPITALS & MALLS' },
+      ],
+      advantages: [
+        {
+          title: 'Connectivity',
+          items: [
+            {
+              text: 'Located 2 mins from TIDEL Park off Avinashi Road, within 5 mins from KMCH, Broadway Cinemas and Coimbatore International Airport.',
+            },
+          ],
+        },
+        {
+          title: 'Schools & Colleges',
+          items: [
+            {
+              text: 'Coimbatore’s reputed schools and colleges including Suguna Pips, Chandrakanthi Public School, Vidya Niketan School, RAK’s Pallikkodam, Rathinam International Public School, PSG Public School, PSG College of Art & Science, PSG College of Technology, PSGR Krishnammal, Coimbatore Institute of Technology, GRD School of Commerce, Coimbatore Medical College and many more within 5-to-10-minute drive.',
+            },
+          ],
+        },
+        {
+          title: 'Hospitals',
+          items: [
+            {
+              text: 'Coimbatore’s reputed hospitals including KMCH, Aravind Eye Hospital, PSG Hospitals, Royal Care and many more within 5-to-10-minute drive.',
+            },
+          ],
+        },
+        {
+          title: 'Shopping & Entertainment',
+          items: [
+            { text: 'Broadway Megaplex and Fun Republic Mall within 5-to-10-minute drive.' },
+            {
+              text: 'Close proximity to various colleges, hospitals, malls and restaurants.',
+            },
+          ],
+        },
+      ],
     },
   },
 
@@ -484,13 +715,60 @@ export const projects: Project[] = [
       ],
     },
 
-    neighbourhood: {
+      neighbourhood: {
       eyebrow: 'THE NEIGHBOURHOOD',
       title: 'Goldwins, two minutes\noff Avinashi Road',
       description:
         'Within five minutes of KMCH and Broadway Cinemas, ten minutes from the airport and Tidel Park, with quick access to the Salem-Kochi Highway.',
       locationLabel: 'COIMBATORE, TAMIL NADU',
-      locationHref: 'https://maps.google.com/?q=Infinium+Sky+9,+Coimbatore',
+      locationHref:
+        'https://www.google.com/maps/search/?api=1&query=Infinium+Sky+9+Coimbatore',
+      // Source: infiniumrealty.com/images/projects/sky-9/location-map.jpg
+      mapImage: '/images/project/sky9/location/location-map.jpg',
+      mapImageAlt: 'Location map of Infinium Sky 9, Goldwins, Coimbatore',
+      mapEmbedUrl:
+        'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d978.3237124292845!2d77.046514!3d11.050663!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba8571c21462815%3A0x7f2af0386b1de04f!2sInfinium%20Sky%209!5e0!3m2!1sen!2sin!4v1730957435713!5m2!1sen!2sin',
+      quickFacts: [
+        { value: '2 min', label: 'OFF AVINASHI ROAD' },
+        { value: '5 min', label: 'KMCH, BROADWAY CINEMAS & SALEM-KOCHI HIGHWAY' },
+        { value: '10 min', label: 'COIMBATORE INTERNATIONAL AIRPORT & TIDEL PARK' },
+      ],
+      advantages: [
+        {
+          title: 'Connectivity',
+          items: [
+            {
+              text: 'Located 2 mins off Avinashi Road, within 5 mins from KMCH, Broadway Cinemas, 10 mins drive from Coimbatore International Airport & TIDEL Park.',
+            },
+            { text: 'Access to Salem-Kochi Highway within 5 mins drive.' },
+          ],
+        },
+        {
+          title: 'Schools & Colleges',
+          items: [
+            {
+              text: 'Coimbatore’s reputed schools and colleges including Suguna Pips, Chandrakanthi Public School, RAK’s Pallikkodam, Rathinam International Public School, PSG College of Arts & Science, Coimbatore Institute of Technology, GRD School of Commerce, Coimbatore Medical College and many more within 5 to 10 mins drive.',
+            },
+          ],
+        },
+        {
+          title: 'Hospitals',
+          items: [
+            {
+              text: 'Coimbatore’s reputed hospitals including KMCH, Aravind Eye Hospital, PSG Hospitals, Royal Care and many more within 5 to 10 mins drive.',
+            },
+          ],
+        },
+        {
+          title: 'Shopping & Entertainment',
+          items: [
+            { text: 'Broadway Cinemas and Fun Republic Mall within 5 to 10 mins drive.' },
+            {
+              text: 'Close proximity to various colleges, hospitals, malls and restaurants.',
+            },
+          ],
+        },
+      ],
     },
   },
 ];
