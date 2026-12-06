@@ -1,10 +1,10 @@
 export const HomeData = {
   hero: [
-    // {
-    //   type: 'video',
-    //   desktop: '/videos/hero.mp4',
-    // mobile: '/images/home/hero/video.mp4',
-    // },
+    {
+      type: 'video',
+      desktop: '/videos/hero.mp4',
+    mobile: '/images/home/hero/video.mp4',
+    },
     {
       type: 'animation',
       backgroundDesktop: '/images/home/hero/bg.webp',
