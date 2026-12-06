@@ -18,7 +18,7 @@ export default function ProjectsPage() {
       <NriIntro />
       <Nriwhy />
       <Nriprocess />
-      <Nridocuments />
+      {/* <Nridocuments /> */}
       <NriFaq />
       <ContactSection data={contact} />
     </>
