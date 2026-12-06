@@ -13,6 +13,7 @@ type Props = {
   onOpen: () => void;
   onClose: () => void;
   duration?: number;
+  light?: boolean;
 };
 
 export default function DesktopDropdown({
@@ -22,23 +23,29 @@ export default function DesktopDropdown({
   onOpen,
   onClose,
   duration,
+  light = false,
 }: Props) {
   return (
-    // Same positioning behavior as DesktopMegaMenu
     <div className="flex items-center gap-1" onMouseEnter={onOpen}>
       <div>
         <button
           type="button"
           onClick={onToggle}
           aria-expanded={open}
-          className={`${navLinkClass} gap-2`}
+          className={`
+            ${navLinkClass}
+            relative gap-2
+            ${light ? 'text-white' : 'text-brand-navy'}
+            hover:text-brand-gold
+            transition-colors duration-300
+          `}
         >
           {item.label}
 
           <ChevronIcon open={open} />
 
           <motion.span
-            className="absolute bottom-1 left-0 h-0.5 bg-[#c18a45]"
+            className="absolute bottom-1 left-0 h-0.5 bg-brand-gold"
             animate={{ width: open ? '100%' : '0%' }}
             transition={{ duration: 0.25 }}
           />

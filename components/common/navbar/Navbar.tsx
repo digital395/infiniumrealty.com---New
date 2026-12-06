@@ -99,11 +99,18 @@ export default function Navbar() {
     };
   }, [menuOpen]);
 
-  const menuButtonClass = `
-    items-center justify-center border border-brand-navy/30 text-brand-navy
-    transition-all duration-300
-    hover:border-brand-gold hover:bg-brand-gold hover:text-white
-  `;
+const menuButtonClass = `
+  items-center justify-center
+  border transition-all duration-300
+  ${
+    !isScrolled && !menuOpen
+      ? 'border-white/30 text-white'
+      : 'border-brand-navy/30 text-brand-navy'
+  }
+  hover:border-brand-gold
+  hover:bg-brand-gold
+  hover:text-white
+`;
 
   return (
     <>
@@ -156,6 +163,8 @@ export default function Navbar() {
                       onOpen={hoverItem}
                       onClose={closeMenus}
                       duration={duration}
+                        light={!isScrolled && !menuOpen}
+
                     />
                   </div>
                 ))}
@@ -163,38 +172,54 @@ export default function Navbar() {
             </nav>
 
             {/* Menu */}
-            <div ref={menuAreaRef} className="ml-6 flex shrink-0 items-center">
-              <button
-                type="button"
-                aria-label={
-                  menuOpen ? navbarData.accessibility.closeMenu : navbarData.accessibility.openMenu
-                }
-                aria-expanded={menuOpen}
-                onClick={toggleMenu}
-                onMouseEnter={() => {
-                  if (!menuOpen) {
-                    setMenuOpen(true);
-                    setOpenItem(null);
-                  }
-                }}
-                className={`${menuButtonClass} hidden h-[40px] gap-3 bg-white/10 px-4 text-[12px] tracking-wide lg:flex`}
-              >
-                <span>MENU</span>
-                <MenuIcon open={menuOpen} />
-              </button>
+           {/* Desktop Menu */}
+<div ref={menuAreaRef} className="ml-6 flex shrink-0 items-center">
+  <button
+    type="button"
+    aria-label={
+      menuOpen
+        ? navbarData.accessibility.closeMenu
+        : navbarData.accessibility.openMenu
+    }
+    aria-expanded={menuOpen}
+    onClick={toggleMenu}
+    onMouseEnter={() => {
+      if (!menuOpen) {
+        setMenuOpen(true);
+        setOpenItem(null);
+      }
+    }}
+    className={`
+      ${menuButtonClass}
+      hidden h-[40px] gap-3
+      bg-white/10 px-4 text-[14px] font-bold tracking-wide
+      lg:flex
+    `}
+  >
+    <span>MENU</span>
+    <MenuIcon open={menuOpen} />
+  </button>
 
-              <button
-                type="button"
-                aria-label={
-                  menuOpen ? navbarData.accessibility.closeMenu : navbarData.accessibility.openMenu
-                }
-                aria-expanded={menuOpen}
-                onClick={toggleMenu}
-                className={`${menuButtonClass} flex h-11 w-11 rounded-full bg-transparent lg:hidden`}
-              >
-                <MenuIcon open={menuOpen} />
-              </button>
-            </div>
+  {/* Mobile Menu */}
+  <button
+    type="button"
+    aria-label={
+      menuOpen
+        ? navbarData.accessibility.closeMenu
+        : navbarData.accessibility.openMenu
+    }
+    aria-expanded={menuOpen}
+    onClick={toggleMenu}
+    className={`
+      ${menuButtonClass}
+      flex h-11 w-11 rounded-full
+      bg-transparent
+      lg:hidden
+    `}
+  >
+    <MenuIcon open={menuOpen} />
+  </button>
+</div>
           </div>
         </div>
       </header>

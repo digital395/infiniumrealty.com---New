@@ -3,8 +3,8 @@
 import { useLayoutEffect, useRef, type ReactNode } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import Hero from './hero';
-import Core, { CLOUD_LAYERS } from './core';
+import Hero from './hero/hero';
+import Core from './core';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -22,54 +22,50 @@ export default function HeroCoreTransition({ children }: { children: ReactNode }
     if (!wrap || !heroBox || !layer || !inner) return;
 
     const ctx = gsap.context(() => {
-      const core = wrap.querySelector<HTMLElement>('.core-reveal');
-      const zoom = wrap.querySelector<HTMLElement>('.core-zoom');
-      const content = wrap.querySelector<HTMLElement>('.core-content');
-      const clouds = gsap.utils.toArray<HTMLElement>('.white-cloud', wrap);
-      const lines = gsap.utils.toArray<HTMLElement>('.core-line', wrap);
-      if (!core || !zoom || !content) return;
+      const q = <T extends Element>(sel: string) => wrap.querySelector<T>(sel);
+      const qa = <T extends Element>(sel: string) => gsap.utils.toArray<T>(sel, wrap);
 
-      const cy = () => heroBox.offsetHeight / 2;
+      const core = q<HTMLElement>('.core-reveal');
+      const edge = q<HTMLElement>('.core-edge');
+      const zoom = q<HTMLElement>('.core-zoom');
+      const glow = q<HTMLElement>('.core-glow');
+      const frame = q<HTMLElement>('.core-frame');
+      const infinity = q<HTMLElement>('.core-infinity');
+      const sky = q<HTMLElement>('.core-sky');
+      const content = q<HTMLElement>('.core-content');
+      const horizon = q<SVGLineElement>('.core-horizon');
+      const flT = q<HTMLElement>('.core-fl-t');
+      const flR = q<HTMLElement>('.core-fl-r');
+      const flB = q<HTMLElement>('.core-fl-b');
+      const flL = q<HTMLElement>('.core-fl-l');
+      const ticks = qa<HTMLElement>('.core-tick');
+      const loops = qa<SVGPathElement>('.core-loop');
+      const comets = qa<SVGGElement>('.core-comet-wrap');
+      const back = qa<SVGGElement>('.core-back');
+      const towers = qa<SVGGElement>('.core-tower');
+      const lit = qa<SVGGElement>('.core-lit');
+      const chars = qa<HTMLElement>('.core-char');
+      const rules = qa<HTMLElement>('.core-rule');
+      const mark = qa<SVGSVGElement>('.core-rule-mark');
+
+      if (
+        !core || !edge || !zoom || !glow || !frame || !infinity || !sky || !content ||
+        !horizon || !flT || !flR || !flB || !flL
+      ) {
+        return;
+      }
+
       const overflow = () => Math.max(0, inner.offsetHeight - layer.offsetHeight);
 
-      // ---------- SOFT FEATHERED REVEAL FOR CORE ----------
-      const SOFT_END = 2.3;
-      const soft = { s: 0 };
-      const GLOWS = [[0, 0, 1]];
-
-      const setMask = (value: string) => {
-        core.style.setProperty('mask-image', value);
-        core.style.setProperty('-webkit-mask-image', value);
+      // ---------- CURTAIN: the core rises from the bottom edge, led by a gold line ----------
+      const curtain = { p: 100 };
+      const applyCurtain = () => {
+        const v = `polygon(0 ${curtain.p}%, 100% ${curtain.p}%, 100% 100%, 0 100%)`;
+        core.style.setProperty('clip-path', v);
+        core.style.setProperty('-webkit-clip-path', v);
+        edge.style.top = `${curtain.p}%`;
       };
-
-      const applySoft = () => {
-        const s = soft.s;
-        if (s >= SOFT_END - 0.01) {
-          setMask('none');
-          return;
-        }
-        const vw = core.offsetWidth;
-        const vh = core.offsetHeight;
-        const cyp = cy();
-        const far = Math.hypot(vw / 2, Math.max(cyp, vh - cyp));
-        const R = s * far;
-
-        const layers = GLOWS.map(([dx, dy, mult]) => {
-          const x = vw / 2 + dx * vw;
-          const y = cyp + dy * vh;
-          const r = R * mult;
-          return (
-            `radial-gradient(circle at ${x}px ${y}px, ` +
-            `#000 0px, #000 ${r * 0.35}px, ` +
-            `rgba(0,0,0,0.75) ${r * 0.5}px, ` +
-            `rgba(0,0,0,0.4) ${r * 0.68}px, ` +
-            `rgba(0,0,0,0.15) ${r * 0.85}px, ` +
-            `transparent ${r}px)`
-          );
-        });
-        setMask(layers.join(','));
-      };
-      applySoft();
+      applyCurtain();
 
       // ---------- CENTER LINE REVEAL FOR PROJECTS ----------
       const LINE_H = 2;
@@ -84,24 +80,26 @@ export default function HeroCoreTransition({ children }: { children: ReactNode }
       applyBox();
 
       // ---------- INITIAL STATES ----------
-      gsap.set(clouds, {
-        xPercent: -50,
-        yPercent: -50,
-        x: 0,
-        y: 0,
-        scale: 1,
-        opacity: (i) => CLOUD_LAYERS[i]?.opacity ?? 1,
-        force3D: true,
-      });
-      gsap.set(content, {
-        opacity: 0,
-        scale: 0.35,
-        y: 0,
-        filter: 'blur(18px)',
-        transformOrigin: '50% 50%',
-      });
-      gsap.set(lines, { opacity: 0, y: 0 });
-      gsap.set(zoom, { scale: 1.7, transformOrigin: '50% 50%', force3D: true });
+      gsap.set(edge, { opacity: 1 });
+      gsap.set(glow, { opacity: 0 });
+      gsap.set(flT, { scaleX: 0, transformOrigin: '0% 50%' });
+      gsap.set(flR, { scaleY: 0, transformOrigin: '50% 0%' });
+      gsap.set(flB, { scaleX: 0, transformOrigin: '100% 50%' });
+      gsap.set(flL, { scaleY: 0, transformOrigin: '50% 100%' });
+      gsap.set(ticks, { opacity: 0 });
+      gsap.set(loops, { strokeDashoffset: 1 });
+      gsap.set(infinity, { opacity: 1, scale: 1, transformOrigin: '50% 50%' });
+      gsap.set(comets, { opacity: 0 });
+      gsap.set(back, { opacity: 0 });
+      gsap.set(towers, { scaleY: 0, transformOrigin: '50% 100%' });
+      gsap.set(lit, { opacity: 0 });
+      gsap.set(horizon, { scaleX: 0, transformOrigin: '50% 50%' });
+      gsap.set(chars, { opacity: 0, y: 30, filter: 'blur(10px)' });
+      rules.forEach((r, i) =>
+        gsap.set(r, { scaleX: 0, transformOrigin: i === 0 ? '100% 50%' : '0% 50%' }),
+      );
+      gsap.set(mark, { opacity: 0, scale: 0.6, transformOrigin: '50% 50%' });
+      gsap.set(zoom, { scale: 1.12, transformOrigin: '50% 50%', force3D: true });
       gsap.set(inner, {
         scale: 1.7,
         y: 0,
@@ -113,7 +111,7 @@ export default function HeroCoreTransition({ children }: { children: ReactNode }
         scrollTrigger: {
           trigger: wrap,
           start: 'top top',
-          end: '+=6200',
+          end: '+=7200',
           scrub: 0.8,
           pin: true,
           anticipatePin: 1,
@@ -121,141 +119,96 @@ export default function HeroCoreTransition({ children }: { children: ReactNode }
         },
       });
 
-      // PHASE 1: Core fades in from the hero center, zooming out
-      tl.to(soft, { s: SOFT_END, duration: 2.6, ease: 'power1.inOut', onUpdate: applySoft }, 0);
-      tl.to(zoom, { scale: 1, duration: 2.6, ease: 'power2.out' }, 0);
-      tl.to(heroBox, { scale: 1.15, duration: 2.6, ease: 'power1.in' }, 0);
+      // PHASE 1 — the curtain rises over the hero
+      tl.to(curtain, { p: 0, duration: 2.4, ease: 'power2.inOut', onUpdate: applyCurtain }, 0);
+      tl.to(edge, { opacity: 0, duration: 0.4, ease: 'power1.out' }, 2.1);
+      tl.to(zoom, { scale: 1, duration: 2.4, ease: 'power2.out' }, 0);
+      tl.to(heroBox, { scale: 1.06, y: -120, duration: 2.4, ease: 'power1.in' }, 0);
+      tl.to(glow, { opacity: 1, duration: 2.2, ease: 'power1.out' }, 0.8);
 
-      const CLOUD_VISIBLE = 2.3;
-      const WORD_START = 2.7;
-      const WORD_DURATION = 1.3;
+      // PHASE 2 — frame draws clockwise, the horizon line spreads from the centre
+      tl.to(flT, { scaleX: 1, duration: 1.0, ease: 'power2.inOut' }, 1.2);
+      tl.to(flR, { scaleY: 1, duration: 0.8, ease: 'power2.inOut' }, 1.9);
+      tl.to(flB, { scaleX: 1, duration: 1.0, ease: 'power2.inOut' }, 2.5);
+      tl.to(flL, { scaleY: 1, duration: 0.8, ease: 'power2.inOut' }, 3.2);
+      tl.to(ticks, { opacity: 1, duration: 0.6, stagger: 0.1 }, 3.4);
+      tl.to(horizon, { scaleX: 1, duration: 1.8, ease: 'power2.out' }, 1.4);
 
-      const CLOUD_FADE_START = 4.5;
-      const CLOUD_FADE_DURATION = 1.5;
-
-      const WORD_EXIT_START = 6.2;
-      const WORD_EXIT_DURATION = 0.8;
-
-      // ------------------------------------------------------------
-      // WORDS APPEAR ABOVE THE CLOUDS
-      // ------------------------------------------------------------
-      //
-      // Clouds remain completely untouched here.
-      // Text is already z-[50], so it renders above the clouds.
-      //
-
+      // PHASE 3 — the infinity is engraved outwards from its crossing
       tl.to(
-        content,
-        {
-          opacity: 1,
-          scale: 1,
-          filter: 'blur(0px)',
-          duration: WORD_DURATION,
-          ease: 'power3.out',
-        },
-        WORD_START,
+        loops,
+        { strokeDashoffset: 0, duration: 2.6, ease: 'power2.inOut', stagger: 0.06 },
+        1.0,
       );
 
-      // Individual lines appear together.
-      // Don't animate them separately with opacity if the parent
-      // already controls opacity.
+      // PHASE 4 — the city is built, then lights up
+      tl.to(back, { opacity: 1, duration: 1.8, ease: 'power1.out' }, 1.6);
+      tl.to(
+        towers,
+        {
+          scaleY: 1,
+          duration: 1.6,
+          ease: 'power3.out',
+          stagger: { amount: 1.2, from: 'center' },
+        },
+        1.8,
+      );
+      tl.to(lit, { opacity: 1, duration: 1.2, stagger: 0.05 }, 3.6);
+      tl.to(comets, { opacity: 1, duration: 0.8 }, 4.4);
 
-      tl.set(
-        lines,
+      // PHASE 5 — the words resolve, then the rule and the small infinity
+      const WORD_START = 3.3;
+      tl.to(
+        chars,
         {
           opacity: 1,
           y: 0,
+          filter: 'blur(0px)',
+          duration: 1.1,
+          ease: 'power3.out',
+          stagger: { amount: 1.5, from: 'start' },
         },
         WORD_START,
       );
+      tl.to(rules, { scaleX: 1, duration: 1.0, ease: 'power2.out' }, WORD_START + 1.5);
+      tl.to(mark, { opacity: 1, scale: 1, duration: 0.8, ease: 'back.out(1.6)' }, WORD_START + 1.9);
 
-      // ------------------------------------------------------------
-      // HOLD
-      // ------------------------------------------------------------
-      //
-      // Words remain clearly visible.
-      // Clouds remain clearly visible BEHIND the words.
-      //
-      const FADE_START = 5.2;
+      // PHASE 6 — HOLD (the light keeps travelling the loop)
+      const FADE_START = 6.6;
       const FADE_DURATION = 1.0;
 
-      // Clouds fade out
-      tl.to(
-        clouds,
-        {
-          opacity: 0,
-          scale: 0.7,
-          duration: FADE_DURATION,
-          ease: 'power2.inOut',
-          stagger: {
-            amount: 0.1,
-            from: 'center',
-          },
-        },
-        FADE_START,
-      );
-
-      // Words fade out at EXACTLY the same time
       tl.to(
         content,
-        {
-          opacity: 0,
-          scale: 0.8,
-          filter: 'blur(10px)',
-          duration: FADE_DURATION,
-          ease: 'power2.inOut',
-        },
+        { opacity: 0, y: -24, filter: 'blur(8px)', duration: FADE_DURATION, ease: 'power2.inOut' },
         FADE_START,
       );
+      tl.to(
+        infinity,
+        { opacity: 0, scale: 1.25, duration: FADE_DURATION + 0.3, ease: 'power2.inOut' },
+        FADE_START,
+      );
+      tl.to(sky, { opacity: 0, y: 40, duration: FADE_DURATION, ease: 'power2.inOut' }, FADE_START);
+      tl.to(frame, { opacity: 0, duration: FADE_DURATION, ease: 'power2.inOut' }, FADE_START);
+      tl.to(glow, { opacity: 0, duration: FADE_DURATION, ease: 'power2.inOut' }, FADE_START);
 
-      // PHASE 5: immediately after words + clouds finish fading
+      // PHASE 7 — projects open from a thin center line
       const LINE_START = FADE_START + FADE_DURATION;
 
-      // 5a: thin line draws out from the center
       tl.to(
         box,
-        {
-          w: () => layer.offsetWidth,
-          duration: 1.0,
-          ease: 'power2.out',
-          onUpdate: applyBox,
-        },
+        { w: () => layer.offsetWidth, duration: 1.0, ease: 'power2.out', onUpdate: applyBox },
         LINE_START,
       );
-
-      // 5b: line opens vertically to reveal the full screen
       tl.to(
         box,
-        {
-          h: () => layer.offsetHeight,
-          r: 0,
-          duration: 1.8,
-          ease: 'power3.inOut',
-          onUpdate: applyBox,
-        },
+        { h: () => layer.offsetHeight, r: 0, duration: 1.8, ease: 'power3.inOut', onUpdate: applyBox },
         LINE_START + 1.0,
       );
+      tl.to(inner, { scale: 1, duration: 1.8, ease: 'power2.out' }, LINE_START + 1.0);
 
-      tl.to(
-        inner,
-        {
-          scale: 1,
-          duration: 1.8,
-          ease: 'power2.out',
-        },
-        LINE_START + 1.0,
-      );
+      // PHASE 8 — scroll through the Projects section
+      tl.to(inner, { y: () => -overflow(), duration: 1.6, ease: 'none' }, LINE_START + 2.8);
 
-      // PHASE 6: scroll through the Projects section
-      tl.to(
-        inner,
-        {
-          y: () => -overflow(),
-          duration: 1.6,
-          ease: 'none',
-        },
-        LINE_START + 2.8,
-      );
       requestAnimationFrame(() => ScrollTrigger.refresh());
     }, wrap);
 
@@ -269,7 +222,55 @@ export default function HeroCoreTransition({ children }: { children: ReactNode }
         className="relative will-change-transform"
         style={{ transformOrigin: '50% 50%' }}
       >
-        <Hero />
+        <Hero 
+        slides={[
+          {
+            type: 'video',
+            src: '/videos/hero.mp4',
+          },
+
+          // {
+          //   type: 'banner',
+          //   desktopSrc: '/banners/banner-01-desktop.webp',
+          //   mobileSrc: '/banners/banner-01-mobile.webp',
+          //   alt: 'Summer collection',
+          // },
+
+          // {
+          //   type: 'video',
+          //   src: '/videos/hero-02.mp4',
+          // },
+
+          // {
+          //   type: 'banner',
+          //   desktopSrc: '/banners/banner-02-desktop.webp',
+          //   mobileSrc: '/banners/banner-02-mobile.webp',
+          //   alt: 'New collection',
+          // },
+           {
+            type: 'property',
+
+            backgroundImage: '/images/home/hero/bg.webp',
+            mobileBackgroundImage: '/images/home/hero/phone-bg.webp',
+
+            buildingImage: '/images/home/hero/altitude.webp',
+
+            eyebrow: "THE SKY ISN'T THE LIMIT",
+            title: "T'S THE SETTING",
+
+            configuration: 'PREMIUM',
+            bhk: '2, 3, 3.5 & 4 BHK',
+            apartmentType: 'APARTMENTS',
+
+            location: 'GANAPATHY',
+
+            rera: 'TN/11/Building/0366/2024',
+            reraUrl: 'www.rera.tn.gov.in',
+            reraQr: '/images/property/rera-qr.webp',
+          },
+        ]}
+        
+        />
       </div>
 
       <Core />

@@ -13,6 +13,7 @@ type Props = {
   onOpen: () => void;
   onClose: () => void;
   duration?: number;
+  light?: boolean;
 };
 
 export default function DesktopMegaMenu({
@@ -22,16 +23,41 @@ export default function DesktopMegaMenu({
   onOpen,
   onClose,
   duration,
+  light = false,
 }: Props) {
   return (
     <div className="flex items-center gap-1" onMouseEnter={onOpen}>
       <div className="relative">
-        <SmartLink href={item.href} onClick={onClose} className={navLinkClass}>
+        <SmartLink
+          href={item.href}
+          onClick={onClose}
+          className={`
+            group relative
+            ${navLinkClass}
+            ${light ? 'text-white' : 'text-brand-navy'}
+            hover:text-brand-gold
+            transition-colors duration-300
+          `}
+        >
           {item.label}
+
           <motion.span
-            className="absolute bottom-1 left-0 h-0.5 bg-[#c18a45]"
-            animate={{ width: open ? '100%' : '0%' }}
-            transition={{ duration: 0.25 }}
+            className="
+              absolute bottom-1 left-0
+              h-0.5
+              origin-left
+              rounded-full
+              bg-brand-gold
+            "
+            animate={{
+              width: open ? '100%' : '0%',
+            }}
+            whileHover={{
+              width: '100%',
+            }}
+            transition={{
+              duration: 0.25,
+            }}
           />
         </SmartLink>
       </div>
@@ -41,7 +67,14 @@ export default function DesktopMegaMenu({
         aria-label={`Toggle ${item.label}`}
         aria-expanded={open}
         onClick={onToggle}
-        className={`flex h-8 w-8 items-center justify-center rounded-full ${navText} transition-colors hover:bg-[#c18a45]/10 hover:text-[#c18a45]`}
+        className={`
+          flex h-8 w-8 items-center justify-center
+          rounded-full
+          ${light ? 'text-white' : 'text-brand-navy'}
+          transition-colors
+          hover:bg-brand-gold/10
+          hover:text-brand-gold
+        `}
       >
         <ChevronIcon open={open} />
       </button>
@@ -65,7 +98,10 @@ export default function DesktopMegaMenu({
                 >
                   <div className="mb-4 flex items-center gap-3">
                     <span className="bg-brand-gold h-0.5 w-5" />
-                    <h3 className="text-brand-gold text-[16px] font-semibold">{category.label}</h3>
+
+                    <h3 className="text-brand-gold text-[16px] font-semibold">
+                      {category.label}
+                    </h3>
                   </div>
 
                   <ul className="space-y-3">
@@ -77,6 +113,7 @@ export default function DesktopMegaMenu({
                           className="group flex items-center justify-between gap-2 text-[15px] leading-snug text-white/95 transition-colors hover:text-[#e8bd88]"
                         >
                           <span>{project.label}</span>
+
                           {project.href && (
                             <ArrowIcon className="text-brand-gold shrink-0 opacity-0 transition-all group-hover:translate-x-1 group-hover:opacity-100" />
                           )}
