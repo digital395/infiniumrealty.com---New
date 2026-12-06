@@ -1,7 +1,7 @@
 import ContactSection from '@/components/common/cta';
 import FloatingContactButtons from '@/components/common/floating';
 import BlogSection from '@/components/section/home/blog';
-import Hero from '@/components/section/home/hero';
+// import Hero from '@/components/section/home/hero';
 import VideoSection from '@/components/section/home/video';
 import OriginCollective from '@/components/section/home/testimonial';
 import GroupOfCompanies from '@/components/section/home/company';
@@ -14,12 +14,14 @@ import HeroCoreTransition from '@/components/section/home/coretransition';
 import ProjectsReveal from '@/components/section/home/projectreveal';
 import FaqSection from '@/components/section/home/faq';
 import PromoOverlay from '@/components/common/promo/promoOverlay';
+import Hero from '@/components/common/hero2';
 
 export default function Home() {
   const { contact, testimonial } = HomeData;
 
   return (
     <>
+    {/* <Hero /> */}
       <HeroCoreTransition>
         <ProjectsSection />
       </HeroCoreTransition>
