@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Image from 'next/image';
 import { ChevronLeft, ChevronRight, ArrowUpRight, MapPin } from 'lucide-react';
 
@@ -133,13 +133,30 @@ export default function ProjectsSection() {
 
   const currentProject = filteredProjects[activeIndex];
 
-  const previousProject = () => {
-    setActiveIndex((prev) => (prev === 0 ? filteredProjects.length - 1 : prev - 1));
-  };
+ const previousProject = () => {
+  setActiveIndex((prev) =>
+    prev === 0 ? filteredProjects.length - 1 : prev - 1
+  );
+};
 
-  const nextProject = () => {
-    setActiveIndex((prev) => (prev === filteredProjects.length - 1 ? 0 : prev + 1));
-  };
+const nextProject = () => {
+  setActiveIndex((prev) =>
+    prev === filteredProjects.length - 1 ? 0 : prev + 1
+  );
+};
+
+// Automatic carousel
+useEffect(() => {
+  if (filteredProjects.length <= 1) return;
+
+  const interval = setInterval(() => {
+    setActiveIndex((prev) =>
+      prev === filteredProjects.length - 1 ? 0 : prev + 1
+    );
+  }, 5000);
+
+  return () => clearInterval(interval);
+}, [filteredProjects.length]);
 
   const handleCategoryChange = (category: string) => {
     setActiveCategory(category);
@@ -250,160 +267,133 @@ export default function ProjectsSection() {
               PROJECT SHOWCASE
           ====================================================== */}
 
-          <div className="group/showcase relative mt-3 min-h-[500px] w-full overflow-hidden rounded-[12px] border border-[#27344b]/20 bg-[#27344b] shadow-[0_30px_70px_-30px_rgba(39,52,75,0.55)] sm:aspect-[16/8] sm:min-h-0 md:aspect-[16/7] lg:aspect-[16/6] xl:aspect-[16/5.5]">
-            {/* Inner frame */}
+<div className="group/showcase relative mt-3 w-full overflow-hidden rounded-[12px] border border-[#27344b]/20 bg-[#27344b] shadow-[0_30px_70px_-30px_rgba(39,52,75,0.55)] sm:aspect-[16/8] sm:min-h-0 md:aspect-[16/7] lg:aspect-[16/6] xl:aspect-[16/5.5]">
 
-            <div className="pointer-events-none absolute inset-2 z-10 rounded-[8px] border border-white/15" />
+  {/* =================================================
+      IMAGE
+  ================================================== */}
+  <div className="relative h-[300px] w-full overflow-hidden sm:absolute sm:inset-0 sm:h-full">
 
-            {/* Image */}
+    {/* Inner frame - desktop only */}
+    <div className="pointer-events-none absolute inset-2 z-10 rounded-[8px] border border-white/15" />
 
-            <Image
-              key={currentProject.image}
-              src={currentProject.image}
-              alt={currentProject.name}
-              fill
-              priority
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 1500px"
-              className="object-cover transition-transform duration-[1200ms] ease-out group-hover/showcase:scale-[1.035]"
-            />
+    <Image
+      key={currentProject.image}
+      src={currentProject.image}
+      alt={currentProject.name}
+      fill
+      priority
+      sizes="(max-width: 640px) 100vw, (max-width: 1024px) 100vw, 1500px"
+      className="object-cover transition-transform duration-[1200ms] ease-out group-hover/showcase:scale-[1.035]"
+    />
 
-            {/* Image Overlay */}
+    {/* Image Overlay */}
+    <div className="absolute inset-0 bg-gradient-to-t from-[#27344b]/95 via-[#27344b]/20 to-transparent sm:from-[#27344b]/75 sm:via-[#27344b]/5 lg:bg-gradient-to-r lg:from-[#27344b]/20 lg:via-transparent lg:to-[#27344b]/60" />
 
-            <div className="absolute inset-0 bg-gradient-to-t from-[#27344b]/95 via-[#27344b]/20 to-transparent sm:from-[#27344b]/75 sm:via-[#27344b]/5 lg:bg-gradient-to-r lg:from-[#27344b]/20 lg:via-transparent lg:to-[#27344b]/60" />
+    {/* Subtle gold wash */}
+    <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#bb8753]/10 via-transparent to-transparent" />
 
-            {/* Subtle gold wash */}
+    {/* =================================================
+        STATUS BADGE
+    ================================================== */}
+    <div className="absolute top-4 left-4 z-20 sm:top-6 sm:left-6">
+      <span
+        className={`inline-flex items-center gap-2 border px-3 py-2 text-[8px] font-bold tracking-[0.16em] uppercase shadow-[0_8px_25px_-10px_rgba(0,0,0,0.4)] backdrop-blur-md sm:px-3.5 sm:py-2.5 sm:text-[9px] ${
+          currentProject.status === 'SOLD OUT'
+            ? 'border-white/50 bg-white text-[#27344b]'
+            : currentProject.status === 'UPCOMING'
+              ? 'border-white/20 bg-[#27344b]/95 text-white'
+              : 'border-[#bb8753]/60 bg-[#bb8753]/95 text-white'
+        }`}
+      >
+        {currentProject.status === 'ONGOING' && (
+          <span className="relative flex h-1.5 w-1.5">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-60" />
+            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
+          </span>
+        )}
 
-            <div className="pointer-events-none absolute inset-0 bg-gradient-to-br from-[#bb8753]/10 via-transparent to-transparent" />
+        {currentProject.status}
+      </span>
+    </div>
+  </div>
 
-            {/* =================================================
-                STATUS BADGE
-            ================================================== */}
+  {/* =================================================
+      PROJECT DETAILS CARD
+      Mobile: separate section
+      Desktop: overlay on image
+  ================================================== */}
+<div className="relative z-20 w-full rounded-none border border-white/20 border-t-white/30 bg-white/[0.12] p-3 text-white shadow-[0_20px_55px_-20px_rgba(0,0,0,0.7)] backdrop-blur-2xl sm:absolute sm:right-3 sm:bottom-3 sm:left-auto sm:w-[min(330px,45%)] sm:rounded-[7px] sm:border-white/20 sm:bg-white/[0.12] sm:p-3 md:right-4 md:bottom-4 lg:w-[30%] lg:max-w-[350px]">
+    {/* Gold corner accent */}
+    <span className="absolute top-0 right-0 h-[2px] w-10 bg-[#bb8753]" />
+    <span className="absolute top-0 right-0 h-6 w-px bg-[#bb8753]/50" />
 
-            <div className="absolute top-5 left-5 z-20 sm:top-6 sm:left-6">
-              <span
-                className={`inline-flex items-center gap-2 border px-3.5 py-2.5 text-[8px] font-medium tracking-[0.16em] uppercase shadow-[0_8px_25px_-10px_rgba(0,0,0,0.4)] backdrop-blur-md sm:text-[9px] ${
-                  currentProject.status === 'SOLD OUT'
-                    ? 'border-white/50 bg-white text-[#27344b]'
-                    : currentProject.status === 'UPCOMING'
-                      ? 'border-white/20 bg-[#27344b]/95 text-white'
-                      : 'border-[#bb8753]/60 bg-[#bb8753]/95 text-white'
-                } `}
-              >
-                {currentProject.status === 'ONGOING' && (
-                  <span className="relative flex h-1.5 w-1.5">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white opacity-60" />
-                    <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-white" />
-                  </span>
-                )}
+    {/* Project Name */}
+    <h3 className="text-[15px] font-bold leading-tight tracking-[-0.2px] text-white sm:text-[17px] md:text-[19px] lg:text-[21px]">
+      {currentProject.name}
+    </h3>
 
-                {currentProject.status}
-              </span>
-            </div>
+    {/* Gold Divider */}
+    <div className="mt-1.5 flex items-center gap-1">
+      <div className="h-px w-6 bg-[#bb8753]" />
+      <div className="h-[3px] w-[3px] rounded-full bg-[#bb8753]" />
+    </div>
 
-            {/* =================================================
-                PROJECT DETAILS CARD
-            ================================================== */}
+    {/* Tagline */}
+    <p className="mt-1.5 text-[10px] font-bold leading-snug text-white/90 sm:text-[11px] md:text-xs">
+      {currentProject.tagline}
+    </p>
 
-            <div className="absolute right-3 bottom-3 left-3 z-20 rounded-[10px] border border-white/20 bg-transparent p-4 text-white shadow-[0_25px_70px_-20px_rgba(0,0,0,0.65)] backdrop-blur-xl sm:right-5 sm:bottom-5 sm:left-auto sm:w-[min(450px,53%)] sm:p-5 md:right-6 md:bottom-6 md:p-6 lg:w-[40%] lg:max-w-[520px]">
-              {/* Gold corner accent */}
+    {/* Description */}
+    <p className="mt-1 text-[8px] font-bold leading-snug tracking-wide text-white/70 sm:text-[9px] md:text-[10px]">
+      {currentProject.description}
+    </p>
 
-              <span className="absolute top-0 right-0 h-[2px] w-16 bg-[#bb8753]" />
+    {/* Features */}
+    <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1.5 border-t border-b border-white/10 py-2 text-[8px] font-bold text-white/80 sm:text-[9px] md:text-[10px]">
+      <span className="flex items-center gap-1 font-bold">
+        <MapPin size={10} className="shrink-0 text-[#bb8753]" />
+        {currentProject.location}
+      </span>
 
-              <span className="absolute top-0 right-0 h-10 w-px bg-[#bb8753]/50" />
+      {currentProject.amenities && (
+        <>
+          <span className="h-2.5 w-px bg-white/20" />
+          <span className="font-bold text-white/70">
+            {currentProject.amenities}
+          </span>
+        </>
+      )}
+    </div>
 
-              {/* Small Project Label */}
+    {/* Action Buttons */}
+    <div className="mt-2 grid grid-cols-2 gap-1.5">
+      <a
+        href={currentProject.brochure}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="group/button flex min-h-[32px] items-center justify-center gap-1 border border-[#bb8753] bg-transparent px-1 text-center text-[7px] font-bold tracking-wide text-white uppercase transition-all duration-300 hover:bg-[#bb8753] sm:text-[8px]"
+      >
+        View Brochure
+        <ArrowUpRight
+          size={10}
+          className="transition-transform duration-300 group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5"
+        />
+      </a>
 
-              <div className="mb-2.5 flex items-center gap-2">
-                <span className="h-px w-7 bg-[#bb8753]" />
-
-                <span className="text-[8px] font-medium tracking-[0.2em] text-white/55 uppercase">
-                  Featured Project
-                </span>
-              </div>
-
-              {/* Project Name */}
-
-              <h3 className="text-[22px] leading-[1.05] tracking-[-0.3px] text-white sm:text-[26px] md:text-[29px] lg:text-[31px]">
-                {currentProject.name}
-              </h3>
-
-              {/* Gold Divider */}
-
-              <div className="mt-3 flex items-center gap-2">
-                <div className="h-px w-12 bg-[#bb8753]" />
-
-                <div className="h-1 w-1 rounded-full bg-[#bb8753]" />
-              </div>
-
-              {/* Tagline */}
-
-              <p className="mt-3 text-[13px] leading-relaxed text-white/90 sm:text-sm md:text-base">
-                {currentProject.tagline}
-              </p>
-
-              {/* Description */}
-
-              <p className="mt-1 text-[10px] leading-relaxed tracking-wide text-white/60 sm:text-[11px] md:text-xs">
-                {currentProject.description}
-              </p>
-
-              {/* Features */}
-
-              <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-3 border-t border-b border-white/10 py-3.5 text-[10px] text-white/80 sm:text-[11px] md:text-xs">
-                {/* Location */}
-
-                <span className="flex items-center gap-1.5">
-                  <MapPin size={13} className="shrink-0 text-[#bb8753]" />
-
-                  {currentProject.location}
-                </span>
-
-                {/* Amenities */}
-
-                {currentProject.amenities && (
-                  <>
-                    <span className="h-3 w-px bg-white/20" />
-
-                    <span className="text-white/65">{currentProject.amenities}</span>
-                  </>
-                )}
-              </div>
-
-              {/* =================================================
-                  ACTION BUTTONS
-              ================================================== */}
-
-              <div className="mt-4 grid grid-cols-2 gap-2.5">
-                {/* Brochure */}
-
-                <a
-                  href={currentProject.brochure}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group/button flex min-h-[42px] items-center justify-center gap-1.5 border border-[#bb8753] bg-transparent px-2 text-center text-[9px] font-medium tracking-wide text-white uppercase transition-all duration-300 hover:bg-[#bb8753] hover:shadow-[0_10px_25px_-12px_rgba(187,135,83,0.8)] sm:text-[10px]"
-                >
-                  View Brochure
-                  <ArrowUpRight
-                    size={14}
-                    className="transition-transform duration-300 group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5"
-                  />
-                </a>
-
-                {/* Explore */}
-
-                <a
-                  href={currentProject.link}
-                  className="group/button flex min-h-[42px] items-center justify-center gap-1.5 border border-[#bb8753] bg-[#bb8753] px-2 text-center text-[9px] font-medium tracking-wide text-white uppercase transition-all duration-300 hover:border-white hover:bg-white hover:text-[#27344b] hover:shadow-[0_10px_25px_-12px_rgba(255,255,255,0.5)] sm:text-[10px]"
-                >
-                  Explore Project
-                  <ArrowUpRight
-                    size={14}
-                    className="transition-transform duration-300 group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5"
-                  />
-                </a>
-              </div>
-            </div>
-          </div>
+      <a
+        href={currentProject.link}
+        className="group/button flex min-h-[32px] items-center justify-center gap-1 border border-[#bb8753] bg-[#bb8753] px-1 text-center text-[7px] font-bold tracking-wide text-white uppercase transition-all duration-300 hover:border-white hover:bg-white hover:text-[#27344b] hover:shadow-[0_8px_20px_-12px_rgba(255,255,255,0.5)] sm:text-[8px]"
+      >
+        Explore Project
+        <ArrowUpRight
+          size={10}
+          className="transition-transform duration-300 group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5"
+        />
+      </a>
+    </div>
+  </div>
+</div>
 
           {/* =====================================================
               BOTTOM NAVIGATION

@@ -12,6 +12,16 @@ type PromoOverlayProps = {
   rotateIntervalMs?: number;
 };
 
+/* Only one custom keyframe is needed; everything else uses Tailwind's `spin`. */
+const keyframes = (
+  <style>{`
+    @keyframes promo-sway {
+      0%, 100% { transform: rotate(-1.4deg); }
+      50%      { transform: rotate(1.4deg); }
+    }
+  `}</style>
+);
+
 export default function PromoOverlay({
   offers = promoOffers,
   openDelayMs = 1500,
@@ -25,7 +35,7 @@ export default function PromoOverlay({
 
   const currentOffer = offers[currentIndex];
 
-  // Fade out → change offer → fade in
+  // Flip the tag edge-on → change offer → flip back
   const switchTo = useCallback((next: number) => {
     setAnimating(true);
 
@@ -49,12 +59,7 @@ export default function PromoOverlay({
 
   // Auto rotate
   useEffect(() => {
-    if (
-      !open ||
-      collapsed ||
-      paused ||
-      offers.length <= 1
-    ) {
+    if (!open || collapsed || paused || offers.length <= 1) {
       return;
     }
 
@@ -75,194 +80,222 @@ export default function PromoOverlay({
     }, rotateIntervalMs);
 
     return () => window.clearInterval(timer);
-  }, [
-    open,
-    collapsed,
-    paused,
-    offers.length,
-    rotateIntervalMs,
-    currentIndex,
-    switchTo,
-  ]);
+  }, [open, collapsed, paused, offers.length, rotateIntervalMs, currentIndex, switchTo]);
 
   if (!currentOffer) return null;
 
   /*
-   * Collapsed launcher
+   * Collapsed launcher — a small medallion. "ONGOING OFFERS" runs around it in a
+   * circle, and a gold light orbits the rim the other way.
    */
-if (collapsed) {
-  return (
-    <button
-      type="button"
-      onClick={() => {
-        setCollapsed(false);
-        setOpen(true);
-        setCurrentIndex(0);
-      }}
-      aria-label="View ongoing offers"
-      className="group fixed bottom-4 left-4 z-50 sm:bottom-5 sm:left-5"
-    >
-      {/* Ambient glow */}
-      <span className="absolute inset-0 rounded-2xl bg-brand-gold/20 blur-md transition-all duration-500 group-hover:bg-brand-gold/40 group-hover:blur-lg" />
-
-      {/* Outer rotating accent */}
-      <span className="absolute -inset-1 rounded-2xl border border-brand-gold/20 transition-transform duration-700 group-hover:rotate-6" />
-
-      {/* Main badge */}
-      <span className="relative flex size-14 items-center justify-center overflow-hidden rounded-2xl border border-brand-gold/50 bg-background/95 shadow-[0_8px_30px_rgba(0,0,0,0.18)] backdrop-blur-xl transition-all duration-300 group-hover:scale-110 group-hover:border-brand-gold group-hover:bg-brand-gold sm:size-16">
-        {/* Shine */}
-        <span className="absolute -left-10 top-0 h-full w-8 -skew-x-12 bg-white/20 opacity-0 transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
-
-        {/* Live indicator */}
-        <span className="absolute right-2 top-2 flex size-2">
-          <span className="absolute inline-flex size-full animate-ping rounded-full bg-brand-gold opacity-60 group-hover:bg-background" />
-          <span className="relative inline-flex size-2 rounded-full bg-brand-gold group-hover:bg-background" />
-        </span>
-
-        <span className="relative flex flex-col items-center justify-center leading-none">
-          <span className="text-[7px] font-black tracking-[0.22em] text-brand-gold transition-colors duration-300 group-hover:text-background sm:text-[8px]">
-            ONGOING
-          </span>
-
-          <span className="mt-1 text-[10px] font-black tracking-tight text-brand-navy transition-colors duration-300 group-hover:text-background sm:text-[11px]">
-            OFFERS
-          </span>
-
-          <span className="mt-1.5 flex items-center gap-1 text-[6px] font-semibold uppercase tracking-wider text-brand-navy/50 transition-colors duration-300 group-hover:text-background/70">
-            <span>Tap</span>
-            <span className="transition-transform duration-300 group-hover:translate-x-0.5">
-              →
-            </span>
-          </span>
-        </span>
-      </span>
-    </button>
-  );
-}
-
-  /*
-   * Expanded promo
-   */
-  return (
-    <div className="fixed bottom-3 left-3 z-50 flex flex-col items-start sm:bottom-5 sm:left-5">
-      <div
-        className={`relative w-40 origin-bottom-left transition-all duration-300 ease-out sm:w-48 ${
-          open
-            ? 'pointer-events-auto translate-y-0 scale-100 opacity-100'
-            : 'pointer-events-none translate-y-3 scale-95 opacity-0'
-        }`}
-        role="dialog"
-        aria-label="Promotion"
-        aria-hidden={!open}
-        onMouseEnter={() => setPaused(true)}
-        onMouseLeave={() => setPaused(false)}
-      >
-        {/* Close button */}
+  if (collapsed) {
+    return (
+      <>
+        {keyframes}
         <button
           type="button"
           onClick={() => {
-            setOpen(false);
-            setCollapsed(true);
+            setCollapsed(false);
+            setOpen(true);
+            setCurrentIndex(0);
           }}
-          aria-label="Minimize promotion"
-          className="bg-background/80 text-brand-navy hover:border-brand-gold hover:bg-brand-gold hover:text-background focus:ring-brand-gold/30 absolute -top-1.5 -right-1.5 z-20 flex size-5.5 items-center justify-center rounded-full border border-white/40 shadow-md backdrop-blur-md transition-all duration-200 hover:scale-110 focus:ring-2 focus:outline-none sm:-top-2 sm:-right-2 sm:size-6"
+          aria-label="View ongoing offers"
+          className="group fixed bottom-4 left-4 z-50 size-[72px] rounded-full outline-none focus-visible:ring-2 focus-visible:ring-brand-gold/50 sm:bottom-5 sm:left-5 sm:size-[84px]"
         >
+          {/* Ambient glow */}
+          <span className="bg-brand-gold/20 group-hover:bg-brand-gold/40 absolute inset-1 rounded-full blur-md transition-all duration-500 group-hover:blur-lg" />
+
+          {/* Rim */}
+          <span className="border-brand-gold/25 absolute inset-0 rounded-full border" />
+
+          {/* Orbiting light (turns the opposite way to the text) */}
+          <span className="absolute inset-0 animate-[spin_6s_linear_infinite_reverse] motion-reduce:animate-none">
+            <span className="bg-brand-gold text-brand-gold absolute top-0 left-1/2 size-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full shadow-[0_0_8px_currentColor]" />
+          </span>
+
+          {/* Text running around the circle */}
           <svg
-            viewBox="0 0 24 24"
-            className="size-3 sm:size-3.5"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="3"
-            strokeLinecap="round"
+            viewBox="0 0 100 100"
+            aria-hidden="true"
+            className="absolute inset-[3px] animate-[spin_16s_linear_infinite] transition-transform group-hover:animate-[spin_6s_linear_infinite] motion-reduce:animate-none"
           >
-            <path d="M6 6l12 12M18 6L6 18" />
+            <defs>
+              <path
+                id="promo-ring"
+                d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0"
+              />
+            </defs>
+            <text
+              className="fill-brand-navy"
+              fontSize="8.5"
+              fontWeight="800"
+              textLength="237"
+              lengthAdjust="spacing"
+            >
+              <textPath href="#promo-ring">ONGOING OFFERS • ONGOING OFFERS • </textPath>
+            </text>
           </svg>
+
+          {/* Centre disc */}
+          <span className="border-brand-gold/60 bg-background/95 group-hover:border-brand-gold group-hover:bg-brand-gold absolute inset-[22%] flex items-center justify-center overflow-hidden rounded-full border shadow-[0_8px_24px_rgba(0,0,0,0.16)] backdrop-blur-xl transition-all duration-300 group-hover:scale-110">
+            {/* Shine */}
+            <span className="absolute -left-8 top-0 h-full w-5 -skew-x-12 bg-white/25 opacity-0 transition-all duration-700 group-hover:left-[120%] group-hover:opacity-100" />
+
+            {/* Price-tag glyph */}
+            <svg
+              viewBox="0 0 24 24"
+              className="text-brand-gold group-hover:text-background relative size-5 transition-colors duration-300 sm:size-6"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <path d="M9.57 3H5.25A2.25 2.25 0 0 0 3 5.25v4.32c0 .6.24 1.17.66 1.59l9.58 9.58c.7.7 1.78.87 2.6.33a18.1 18.1 0 0 0 5.23-5.22c.54-.83.37-1.91-.33-2.61L11.16 3.66A2.25 2.25 0 0 0 9.57 3Z" />
+              <path d="M6 6h.01" />
+            </svg>
+          </span>
         </button>
+      </>
+    );
+  }
 
-        {/* Promo card */}
+  /*
+   * Expanded promo — a hanging key tag. It sways gently from its eyelet, a gold
+   * light travels around its edge, and each new offer flips in like a coin.
+   * Tap the eyelet to flip to the next offer.
+   */
+  return (
+    <>
+      {keyframes}
+      <div className="fixed bottom-3 left-3 z-50 flex flex-col items-start sm:bottom-5 sm:left-5">
         <div
-          className={`transition-all duration-250 ease-out ${
-            animating
-              ? 'translate-x-3 scale-95 opacity-0'
-              : 'translate-x-0 scale-100 opacity-100'
+          className={`relative w-40 origin-bottom-left transition-all duration-300 ease-out sm:w-48 ${
+            open
+              ? 'pointer-events-auto translate-y-0 scale-100 opacity-100'
+              : 'pointer-events-none translate-y-3 scale-95 opacity-0'
           }`}
+          role="dialog"
+          aria-label="Promotion"
+          aria-hidden={!open}
+          onMouseEnter={() => setPaused(true)}
+          onMouseLeave={() => setPaused(false)}
         >
-          <Link
-            href={currentOffer.href}
-            className="group bg-background/75 shadow-brand-navy/10 hover:border-brand-gold/50 hover:bg-background/85 hover:shadow-brand-navy/15 relative block overflow-hidden rounded-lg border border-white/40 text-center shadow-lg backdrop-blur-xl transition-all duration-200 hover:-translate-y-0.5 hover:shadow-xl"
+          {/* Close button */}
+          <button
+            type="button"
+            onClick={() => {
+              setOpen(false);
+              setCollapsed(true);
+            }}
+            aria-label="Minimize promotion"
+            className="bg-background/80 text-brand-navy hover:border-brand-gold hover:bg-brand-gold hover:text-background focus:ring-brand-gold/30 absolute -top-1.5 -right-1.5 z-30 flex size-5.5 items-center justify-center rounded-full border border-white/40 shadow-md backdrop-blur-md transition-all duration-200 hover:scale-110 focus:ring-2 focus:outline-none sm:-top-2 sm:-right-2 sm:size-6"
           >
-            {/* Glass highlight */}
-            <div className="to-brand-gold/5 pointer-events-none absolute inset-0 bg-linear-to-br from-white/30 via-transparent" />
+            <svg
+              viewBox="0 0 24 24"
+              className="size-3 sm:size-3.5"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="3"
+              strokeLinecap="round"
+            >
+              <path d="M6 6l12 12M18 6L6 18" />
+            </svg>
+          </button>
 
-            {/* Inner border */}
-            <div className="pointer-events-none absolute inset-0.75 rounded-[5px] border border-white/25" />
-
-            {/* Top accent */}
-            <div className="bg-brand-gold/60 absolute inset-x-0 top-0 h-px" />
-
-            <div className="relative px-2.5 pt-2.5 pb-2.5 sm:px-3 sm:pt-3 sm:pb-3">
-              <p className="font-secondary text-brand-gold text-[8px] font-bold tracking-[0.14em] uppercase sm:text-[9px]">
-                Offer Ongoing
-              </p>
-
-              <div className="relative mx-auto mt-1.5 h-17 w-full sm:mt-2 sm:h-20">
-                <Image
-                  src={currentOffer.imageSrc}
-                  alt={currentOffer.brand}
-                  fill
-                  className="object-contain transition-transform duration-300 group-hover:scale-[1.03]"
-                  sizes="192px"
-                />
-              </div>
-
-              <h3 className="text-brand-navy mt-0.5 text-base leading-tight sm:text-lg">
-                {currentOffer.brand}
-              </h3>
-
-              <p className="font-secondary text-brand-blue mt-0.5 text-[9px] leading-tight font-semibold sm:text-[10px]">
-                {currentOffer.subtitle}
-              </p>
-
-              <div className="font-secondary text-text-secondary mt-2 flex items-center justify-center gap-1 text-[8px] leading-tight font-medium sm:text-[9px]">
-                <svg
-                  viewBox="0 0 24 24"
-                  className="text-brand-gold size-2.5 shrink-0 sm:size-3"
-                  fill="currentColor"
+          {/* Coin-flip between offers */}
+          <div className="[perspective:700px]">
+            <div
+              className={`transition-[transform,opacity] duration-300 ease-out ${
+                animating
+                  ? '[transform:rotateY(88deg)] opacity-0'
+                  : '[transform:rotateY(0deg)] opacity-100'
+              }`}
+            >
+              {/* Sways from the eyelet; pauses while you point at it */}
+              <div className="relative origin-top animate-[promo-sway_7s_ease-in-out_infinite] hover:[animation-play-state:paused] motion-reduce:animate-none">
+                {/* Eyelet — tap for the next offer */}
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (offers.length > 1) switchTo((currentIndex + 1) % offers.length);
+                  }}
+                  aria-label="Show next offer"
+                  className="border-brand-gold/60 bg-background focus-visible:ring-brand-gold/40 absolute top-2 left-1/2 z-20 flex size-5 -translate-x-1/2 items-center justify-center rounded-full border shadow-[inset_0_1px_2px_rgba(0,0,0,0.2)] outline-none transition-transform duration-500 hover:rotate-180 focus-visible:ring-2"
                 >
-                  <path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
-                </svg>
+                  <span className="border-brand-gold/50 bg-brand-gold/10 size-2 rounded-full border" />
+                </button>
 
-                <span className="truncate">
-                  {currentOffer.location}
-                </span>
+                {/* Edge light: a gold comet circles the tag */}
+                <div className="shadow-brand-navy/15 bg-brand-gold/25 relative overflow-hidden rounded-xl p-px shadow-lg">
+                  <span
+                    aria-hidden="true"
+                    className="text-brand-gold pointer-events-none absolute inset-0 m-auto h-[220%] w-[220%] animate-[spin_5s_linear_infinite] bg-[conic-gradient(from_0deg,transparent_0_70%,currentColor_100%)] motion-reduce:animate-none"
+                  />
+
+                  <Link
+                    href={currentOffer.href}
+                    className="group bg-background/95 hover:bg-background relative block overflow-hidden rounded-[11px] text-center backdrop-blur-xl transition-colors duration-200"
+                  >
+                    {/* Glass highlight */}
+                    <div className="to-brand-gold/5 pointer-events-none absolute inset-0 bg-linear-to-br from-white/30 via-transparent" />
+
+                    {/* Inner border */}
+                    <div className="pointer-events-none absolute inset-0.75 rounded-[8px] border border-white/25" />
+
+                    {/* Hover shine */}
+                    <span className="pointer-events-none absolute -left-12 top-0 h-full w-8 -skew-x-12 bg-white/25 opacity-0 transition-all duration-700 group-hover:left-[130%] group-hover:opacity-100" />
+
+                    <div className="relative px-2.5 pt-8 pb-2.5 sm:px-3 sm:pt-9 sm:pb-3">
+                      {/* Label with flanking rules */}
+                      <div className="flex items-center justify-center gap-1.5">
+                        <span className="bg-brand-gold/50 h-px w-3 sm:w-4" />
+                        <p className="font-secondary text-brand-gold text-[8px] font-bold tracking-[0.14em] uppercase sm:text-[9px]">
+                          Offer Ongoing
+                        </p>
+                        <span className="bg-brand-gold/50 h-px w-3 sm:w-4" />
+                      </div>
+
+                      <div className="relative mx-auto mt-1.5 h-17 w-full sm:mt-2 sm:h-20">
+                        <Image
+                          src={currentOffer.imageSrc}
+                          alt={currentOffer.brand}
+                          fill
+                          className="object-contain transition-transform duration-300 group-hover:scale-[1.03]"
+                          sizes="192px"
+                        />
+                      </div>
+
+                      <h3 className="text-brand-navy mt-0.5 text-base leading-tight sm:text-lg">
+                        {currentOffer.brand}
+                      </h3>
+
+                      <p className="font-secondary text-brand-blue mt-0.5 text-[9px] leading-tight font-semibold sm:text-[10px]">
+                        {currentOffer.subtitle}
+                      </p>
+
+                      {/* Tear-off line */}
+                      <div className="border-brand-gold/40 mt-2 border-t border-dashed" />
+
+                      <div className="font-secondary text-text-secondary mt-2 flex items-center justify-center gap-1 text-[8px] leading-tight font-medium sm:text-[9px]">
+                        <svg
+                          viewBox="0 0 24 24"
+                          className="text-brand-gold size-2.5 shrink-0 sm:size-3"
+                          fill="currentColor"
+                        >
+                          <path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" />
+                        </svg>
+
+                        <span className="truncate">{currentOffer.location}</span>
+                      </div>
+                    </div>
+                  </Link>
+                </div>
               </div>
             </div>
-          </Link>
-        </div>
-
-        {/* Rotation dots */}
-        {offers.length > 1 && (
-          <div className="mt-1.5 flex justify-start gap-1 pl-0.5 sm:mt-2 sm:gap-1.5 sm:pl-1">
-            {offers.map((offer, index) => (
-              <button
-                key={offer.brand}
-                type="button"
-                aria-label={`Show offer ${index + 1}`}
-                onClick={() => {
-                  if (index !== currentIndex) {
-                    switchTo(index);
-                  }
-                }}
-                className={`h-1 rounded-full transition-all duration-300 sm:h-1.5 ${
-                  index === currentIndex
-                    ? 'bg-brand-gold w-3.5 sm:w-4'
-                    : 'bg-border/70 hover:bg-brand-gold/60 w-1 sm:w-1.5'
-                }`}
-              />
-            ))}
           </div>
-        )}
+        </div>
       </div>
-    </div>
+    </>
   );
 }
