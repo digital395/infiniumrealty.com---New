@@ -141,44 +141,79 @@ function Chip({ children, className = '' }: { children: ReactNode; className?: s
 
 function PlayButton({ reduceMotion }: { reduceMotion: boolean }) {
   return (
-    <div className="relative flex h-32 w-32 items-center justify-center sm:h-44 sm:w-44">
-      {/* pulse rings */}
+    <div className="relative flex h-20 w-20 items-center justify-center sm:h-44 sm:w-44">
+      {/* pulse rings — desktop/tablet only */}
       {!reduceMotion &&
         [0, 1].map((i) => (
           <motion.span
             key={i}
             aria-hidden
-            className="absolute inset-[22%] rounded-full border border-white/50"
+            className="absolute inset-[22%] hidden rounded-full border border-white/50 sm:block"
             initial={{ scale: 1, opacity: 0.6 }}
             animate={{ scale: 1.9, opacity: 0 }}
-            transition={{ duration: 2.8, repeat: Infinity, delay: i * 1.4, ease: 'easeOut' }}
+            transition={{
+              duration: 2.8,
+              repeat: Infinity,
+              delay: i * 1.4,
+              ease: 'easeOut',
+            }}
           />
         ))}
 
-      {/* rotating text */}
+      {/* rotating text — desktop only */}
       <motion.svg
         viewBox="0 0 200 200"
         aria-hidden
-        className="absolute inset-0 h-full w-full"
+        className="absolute inset-0 hidden h-full w-full sm:block"
         animate={reduceMotion ? undefined : { rotate: 360 }}
-        transition={{ duration: 22, repeat: Infinity, ease: 'linear' }}
+        transition={{
+          duration: 22,
+          repeat: Infinity,
+          ease: 'linear',
+        }}
       >
         <defs>
-          <path id="play-ring" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0" />
+          <path
+            id="play-ring"
+            d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"
+          />
         </defs>
+
         <text
           fill="rgba(255,255,255,0.92)"
           fontSize="12.5"
           letterSpacing="5.2"
           style={{ textTransform: 'uppercase', fontWeight: 500 }}
         >
-          <textPath href="#play-ring">Watch the film • Watch the film • Watch the film •</textPath>
+          <textPath href="#play-ring">
+            Watch the film • Watch the film •
+          </textPath>
         </text>
       </motion.svg>
 
-      {/* glass disc */}
-      <span className="relative flex h-16 w-16 items-center justify-center rounded-full border border-white/50 bg-white/15 text-white shadow-[inset_0_1px_0_rgba(255,255,255,0.6),inset_0_-8px_18px_rgba(255,255,255,0.08),0_18px_50px_rgba(0,0,0,0.35)] backdrop-blur-xl transition-all duration-500 group-hover:scale-110 group-hover:bg-white group-hover:text-[#27344b] sm:h-20 sm:w-20">
-        <svg viewBox="0 0 24 24" fill="currentColor" className="ml-1 h-7 w-7 sm:h-8 sm:w-8" aria-hidden>
+      {/* play disc */}
+      <span
+        className="
+          relative flex h-16 w-16 items-center justify-center
+          rounded-full
+          border border-white/50
+          bg-white/15
+          text-white
+          shadow-[inset_0_1px_0_rgba(255,255,255,0.6),inset_0_-8px_18px_rgba(255,255,255,0.08),0_18px_50px_rgba(0,0,0,0.35)]
+          backdrop-blur-xl
+          transition-all duration-500
+          group-hover:scale-110
+          group-hover:bg-white
+          group-hover:text-[#27344b]
+          sm:h-20 sm:w-20
+        "
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="currentColor"
+          className="ml-1 h-7 w-7 sm:h-8 sm:w-8"
+          aria-hidden
+        >
           <path d="M8 5.5v13l10-6.5-10-6.5Z" />
         </svg>
       </span>
@@ -273,10 +308,19 @@ export default function VideoSection() {
             className="pointer-events-none absolute inset-x-[8%] -bottom-8 h-24 rounded-full bg-[#27344b]/30 blur-3xl"
           />
 
-          <motion.div
-            style={reduceMotion ? undefined : { scale, borderRadius: radius }}
-            className="relative aspect-video w-full overflow-hidden rounded-[20px] bg-black shadow-[0_40px_100px_-30px_rgba(10,20,50,0.55)] ring-1 ring-black/10 will-change-transform"
-          >
+        <motion.div
+  style={reduceMotion ? undefined : { scale, borderRadius: radius }}
+  className="
+    relative aspect-video w-full overflow-hidden
+    rounded-[16px]
+    bg-black
+    shadow-[0_12px_30px_-16px_rgba(10,20,50,0.28)]
+    ring-1 ring-black/10
+    will-change-transform
+    sm:rounded-[20px]
+    sm:shadow-[0_40px_100px_-30px_rgba(10,20,50,0.55)]
+  "
+>
             <AnimatePresence mode="wait">
               {!isPlaying ? (
                 <motion.button
@@ -328,19 +372,23 @@ export default function VideoSection() {
                   </motion.span>
 
                   {/* glass chips */}
-                  <div className="absolute bottom-4 left-4 flex items-center gap-2 sm:bottom-7 sm:left-7">
-                    <Chip>Brand Film</Chip>
-                    <Chip className="hidden sm:block">Infinium Realty</Chip>
-                  </div>
-                  <div className="absolute right-4 bottom-4 sm:right-7 sm:bottom-7">
-                    <Chip className="flex items-center gap-2">
-                      <span className="relative flex h-2 w-2">
-                        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#e6c48f] opacity-70" />
-                        <span className="relative inline-flex h-2 w-2 rounded-full bg-[#e6c48f]" />
-                      </span>
-                      Play
-                    </Chip>
-                  </div>
+                 {/* Desktop-only labels */}
+<div className="hidden sm:block">
+  <div className="absolute bottom-7 left-7 flex items-center gap-2">
+    <Chip>Brand Film</Chip>
+    <Chip>Infinium Realty</Chip>
+  </div>
+
+  <div className="absolute right-7 bottom-7">
+    <Chip className="flex items-center gap-2">
+      <span className="relative flex h-2 w-2">
+        <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#e6c48f] opacity-70" />
+        <span className="relative inline-flex h-2 w-2 rounded-full bg-[#e6c48f]" />
+      </span>
+      Play
+    </Chip>
+  </div>
+</div>
                 </motion.button>
               ) : (
                 <motion.div
