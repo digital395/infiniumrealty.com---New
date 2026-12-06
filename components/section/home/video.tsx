@@ -303,22 +303,21 @@ export default function VideoSection() {
         {/* =====================  VIDEO FRAME  ===================== */}
         <div ref={frameRef} className="relative mx-auto w-full max-w-[1280px]">
           {/* glow under the frame */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute inset-x-[8%] -bottom-8 h-24 rounded-full bg-[#27344b]/30 blur-3xl"
-          />
-
+        <div
+  aria-hidden
+  className="pointer-events-none absolute inset-x-[8%] -bottom-8 h-24 rounded-full bg-[#27344b]/30 blur-3xl"
+/>
         <motion.div
   style={reduceMotion ? undefined : { scale, borderRadius: radius }}
   className="
     relative aspect-video w-full overflow-hidden
     rounded-[16px]
     bg-black
-    shadow-[0_12px_30px_-16px_rgba(10,20,50,0.28)]
+    shadow-[0_8px_24px_-14px_rgba(10,20,50,0.22)]
     ring-1 ring-black/10
     will-change-transform
     sm:rounded-[20px]
-    sm:shadow-[0_40px_100px_-30px_rgba(10,20,50,0.55)]
+    sm:shadow-[0_18px_45px_-22px_rgba(10,20,50,0.28)]
   "
 >
             <AnimatePresence mode="wait">
