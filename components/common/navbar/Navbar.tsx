@@ -33,23 +33,23 @@ export default function Navbar() {
     closeMenus();
     setIsEnquiryOpen(true);
   };
-  useEffect(() => {
-    if (!menuOpen) return;
+  // useEffect(() => {
+  //   if (!menuOpen) return;
 
-    const handleOutsideClick = (event: MouseEvent) => {
-      const target = event.target as Node;
+  //   const handleOutsideClick = (event: MouseEvent) => {
+  //     const target = event.target as Node;
 
-      if (!menuAreaRef.current?.contains(target)) {
-        closeMenus();
-      }
-    };
+  //     if (!menuAreaRef.current?.contains(target)) {
+  //       closeMenus();
+  //     }
+  //   };
 
-    document.addEventListener('mousedown', handleOutsideClick);
+  //   document.addEventListener('mousedown', handleOutsideClick);
 
-    return () => {
-      document.removeEventListener('mousedown', handleOutsideClick);
-    };
-  }, [menuOpen, closeMenus]);
+  //   return () => {
+  //     document.removeEventListener('mousedown', handleOutsideClick);
+  //   };
+  // }, [menuOpen, closeMenus]);
   const closeEnquiry = () => setIsEnquiryOpen(false);
 
   const handleSearch = (query: string) => {
