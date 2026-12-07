@@ -35,8 +35,6 @@ type ContactSectionData = {
 
 type ContactSectionProps = {
   data: ContactSectionData;
-  /** Detail cards to leave out, e.g. ['location', 'email', 'phone'] */
-  hide?: readonly ContactDetail['icon'][];
 };
 
 /* -------------------------------------------
@@ -396,15 +394,8 @@ className="group relative h-full overflow-hidden rounded-xl border border-white/
 
 export default function ContactSection({
   data,
-  hide = [],
 }: ContactSectionProps) {
   const shouldReduceMotion = useReducedMotion() ?? false;
-
-  const showLocation = !hide.includes('location');
-  const showEmail = !hide.includes('email');
-  const showPhone = !hide.includes('phone');
-  const showSidebar = showEmail || showPhone;
-  const hasDetails = showLocation || showSidebar;
 
   const revealProps = shouldReduceMotion
     ? {}
@@ -660,7 +651,6 @@ export default function ContactSection({
               </motion.p>
 
               {/* Divider */}
-              {hasDetails && (
               <motion.span
                 variants={{
                   hidden: {
@@ -678,7 +668,6 @@ export default function ContactSection({
                 }}
                 className="mt-6 block h-px w-full origin-left bg-linear-to-r from-brand-gold/60 via-white/15 to-transparent sm:mt-7"
               />
-              )}
 
               {/* =====================================================
                   CONTACT DETAILS
@@ -688,19 +677,18 @@ export default function ContactSection({
 
 <motion.div
   variants={containerVariants}
-  className="mt-5 flex w-full items-stretch gap-3 sm:mt-6"
+  className="mt-5 flex w-full flex-col gap-3 sm:mt-6 sm:flex-row sm:items-stretch"
 >
   {/* LOCATION */}
-  <div className="min-w-0 flex-[1.4]">
+  <div className="min-w-0 w-full sm:flex-[1.4]">
     <DetailCard
       detail={locationDetail}
       reduce={shouldReduceMotion}
     />
   </div>
-  )}
 
-  {/* EMAIL + CALL — ONE BELOW THE OTHER */}
-  <div className="flex min-w-0 flex-[1.5] flex-col gap-3">
+  {/* EMAIL + CALL */}
+  <div className="flex min-w-0 w-full flex-col gap-3 sm:flex-[1.5]">
     {/* EMAIL */}
     <div className="flex-1">
       <DetailCard
@@ -708,7 +696,6 @@ export default function ContactSection({
         reduce={shouldReduceMotion}
       />
     </div>
-    )}
 
     {/* PHONE / CALL */}
     <div className="flex-1">
@@ -717,11 +704,8 @@ export default function ContactSection({
         reduce={shouldReduceMotion}
       />
     </div>
-    )}
   </div>
-  )}
 </motion.div>
-              )}
             </motion.div>
 
             {/* =====================================================
@@ -760,7 +744,7 @@ export default function ContactSection({
             >
 
               {/* Gold blob */}
-              <motion.div
+              {/* <motion.div
                 aria-hidden
                 className="pointer-events-none absolute -top-24 -right-24 -z-10 h-80 w-80 rounded-full bg-brand-gold/[0.18] blur-3xl"
                 animate={
@@ -776,7 +760,7 @@ export default function ContactSection({
                   repeat: Infinity,
                   ease: 'easeInOut',
                 }}
-              />
+              /> */}
 
               {/* Navy blob */}
               <motion.div
@@ -798,7 +782,7 @@ export default function ContactSection({
               />
 
               {/* Glass card */}
-              <div className="relative overflow-hidden rounded-[22px] border border-white/80 bg-white/60 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-14px_30px_rgba(212,175,55,0.06),0_30px_70px_-30px_rgba(18,35,54,0.45)] backdrop-blur-2xl sm:p-6 xl:p-8">
+              {/* <div className="relative overflow-hidden rounded-[22px] border border-white/80 bg-white/60 p-5 shadow-[inset_0_1px_0_rgba(255,255,255,0.95),inset_0_-14px_30px_rgba(212,175,55,0.06),0_30px_70px_-30px_rgba(18,35,54,0.45)] backdrop-blur-2xl sm:p-6 xl:p-8"> */}
 
                 {/* Gold hairline */}
                 <motion.span
@@ -867,7 +851,7 @@ export default function ContactSection({
                   <ContactForm />
                 </div>
 
-              </div>
+              {/* </div> */}
             </motion.div>
 
           </div>
