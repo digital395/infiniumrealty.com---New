@@ -5,6 +5,8 @@ import BlogsSection from '@/components/section/blogs/BlogsSection';
 import { blogCategories, blogsPageContent as c, getBlogCards } from '@/data/blogs';
 // import PageHero from '@/components/common/inner-hero/main';
 import Hero from '@/components/common/hero';
+import ContactSection from '@/components/common/cta';
+import { InfiniHomeData } from '@/data/infinihome';
 
 // export const metadata: Metadata = {
 //   title: c.seo.title,
@@ -12,6 +14,7 @@ import Hero from '@/components/common/hero';
 // };
 
 export default function BlogsPage() {
+  const { contact} = InfiniHomeData;
   const cards = getBlogCards();
 
   return (
@@ -25,7 +28,7 @@ export default function BlogsPage() {
         categories={blogCategories}
         copy={c.toolbar}
       />
-      <EnquirySection form={<LeadForm source="blogs-page" />} />
+      <ContactSection data={contact} />
     </main>
   );
 }

@@ -7,12 +7,15 @@ import EnquirySection from '@/components/common/EnquirySection';
 import { pageContent as c } from '@/data/testimonials';
 // import PageHero from '@/components/common/inner-hero/main';
 import Hero from '@/components/common/hero';
+import ContactSection from '@/components/common/cta';
+import { InfiniHomeData } from '@/data/infinihome';
 // export const metadata: Metadata = {
 //   title: "Testimonials | Infinium Realty",
 //   description: "Hear from the people who call Infinium home.",
 // };
 
 export default function TestimonialsPage() {
+  const { contact} = InfiniHomeData;
   return (
     <main className="overflow-x-hidden">
       <Hero {...c.hero} />
@@ -25,7 +28,7 @@ export default function TestimonialsPage() {
       />
       <TestimonialsSection {...c.testimonials} />
       {/* <EnquirySection {...c.enquiry} form={<YourExistingEnquiryForm />} /> */}
-      <EnquirySection {...c.enquiry} />
+      <ContactSection data={contact} />
     </main>
   );
 }

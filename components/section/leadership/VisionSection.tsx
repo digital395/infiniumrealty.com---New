@@ -5,10 +5,10 @@ type Props = { label: string; statement: string; values: Value[] };
 
 export default function VisionSection({ label, statement, values }: Props) {
   return (
-    <section className="bg-[#f4ebe4] px-4 py-14 md:py-24">
+    <section className="px-4 py-14 md:py-24">
       <div className="mx-auto max-w-7xl">
         <div className="grid gap-6 lg:grid-cols-[1fr_3fr] lg:gap-10">
-          <p className="text-[11px] tracking-widest text-[#1b2150] uppercase">{label}</p>
+          <h2 className="tracking-widest text-[#1b2150] uppercase">{label}</h2>
           <p className="font-serif text-2xl leading-snug text-[#1b2150] sm:text-3xl lg:text-4xl">
             {statement}
           </p>

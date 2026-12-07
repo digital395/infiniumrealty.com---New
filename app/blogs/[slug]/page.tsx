@@ -14,6 +14,8 @@ import {
 } from '@/data/blogs';
 // import PageHero from '@/components/common/inner-hero/main';
 import Hero from '@/components/common/hero';
+import ContactSection from '@/components/common/cta';
+import { InfiniHomeData } from '@/data/infinihome';
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -49,6 +51,7 @@ export default async function BlogArticlePage({ params }: Props) {
   const { slug } = await params;
   const post = getPostBySlug(slug);
   if (!post) notFound();
+  const { contact} = InfiniHomeData;
 
   // const jsonLd = {
   //   "@context": "https://schema.org",
@@ -67,8 +70,8 @@ export default async function BlogArticlePage({ params }: Props) {
     mobileBackgroundImage: '/images/common/hero.jpg',
     homeLabel: 'Home',
     homeHref: '/',
-    breadcrumb: [
-      { label: 'Home', href: '/' },
+    breadcrumbs: [
+      // { label: 'Home', href: '/' },
       { label: 'Blogs', href: '/blogs' },
       { label: post.title, href: `/blogs/${post.slug}` },
     ],
@@ -95,7 +98,7 @@ export default async function BlogArticlePage({ params }: Props) {
         heading="More from our blog"
         posts={getRelatedPosts(post.slug)}
       />
-      <EnquirySection form={<LeadForm source="blog-article" />} />
+      <ContactSection data={contact} />
     </main>
   );
 }

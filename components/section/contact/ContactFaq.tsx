@@ -6,7 +6,7 @@ export default function ContactFaq() {
   if (!items.length) return null;
 
   return (
-    <section className="bg-[#f4ebe4] px-6 pb-16 md:px-10 md:pb-24">
+    <section className="px-6 pb-16 md:px-10 md:pb-24">
       <div className="mx-auto grid max-w-7xl gap-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,2fr)] lg:gap-16">
         <div>
           <p className="text-[10px] font-medium tracking-[0.25em] text-[#1b2150] uppercase">

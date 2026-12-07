@@ -11,7 +11,7 @@ export default function TeamSection({ label, heading, members }: Props) {
   if (!members.length) return null;
 
   return (
-    <section className="bg-[#f4ebe4] px-4 pt-12 pb-10 md:pt-20">
+    <section className="px-4 pt-12 pb-10 md:pt-20">
       <div className="mx-auto max-w-7xl">
         <p className="mb-2 flex items-center gap-3 text-[11px] tracking-widest text-[#1b2150] uppercase">
           <span className="h-px w-5 bg-[#1b2150]" /> {label}

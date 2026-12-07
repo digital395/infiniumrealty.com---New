@@ -61,7 +61,7 @@ export default function BlogsSection({ label, heading, cards, categories, copy }
   const shown = results.slice(0, visible);
 
   return (
-    <section className="bg-[#f4ebe4] px-4 pt-12 pb-14 md:pt-20 md:pb-20">
+    <section className="px-4 pt-12 pb-14 md:pt-20 md:pb-20">
       <div className="mx-auto max-w-7xl">
         <p className="mb-2 flex items-center gap-3 text-[11px] tracking-widest text-[#1b2150] uppercase">
           <span className="h-px w-5 bg-[#1b2150]" /> {label}

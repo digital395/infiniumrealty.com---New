@@ -7,6 +7,8 @@ import VisionSection from '@/components/section/leadership/VisionSection';
 import { leadershipContent as c } from '@/data/leadership';
 // import PageHero from '@/components/common/inner-hero/main';
 import Hero from '@/components/common/hero';
+import { InfiniHomeData } from '@/data/infinihome';
+import ContactSection from '@/components/common/cta';
 
 // export const metadata: Metadata = {
 //   title: "Leadership | Top Real Estate Company in Coimbatore",
@@ -16,13 +18,14 @@ import Hero from '@/components/common/hero';
 // };
 
 export default function LeadershipPage() {
+  const { contact} = InfiniHomeData;
   return (
     <main className="overflow-x-hidden">
       <Hero {...c.hero} />
       <TeamSection {...c.team} />
       <CareersBar {...c.careers} />
       <VisionSection {...c.vision} />
-      <EnquirySection form={<LeadForm source="leadership-page" />} />
+      <ContactSection data={contact} />
     </main>
   );
 }

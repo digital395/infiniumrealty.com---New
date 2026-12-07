@@ -35,6 +35,8 @@ type ContactSectionData = {
 
 type ContactSectionProps = {
   data: ContactSectionData;
+  /** Detail cards to leave out, e.g. ['location', 'email', 'phone'] */
+  hide?: readonly ContactDetail['icon'][];
 };
 
 /* -------------------------------------------
@@ -394,8 +396,15 @@ className="group relative h-full overflow-hidden rounded-xl border border-white/
 
 export default function ContactSection({
   data,
+  hide = [],
 }: ContactSectionProps) {
   const shouldReduceMotion = useReducedMotion() ?? false;
+
+  const showLocation = !hide.includes('location');
+  const showEmail = !hide.includes('email');
+  const showPhone = !hide.includes('phone');
+  const showSidebar = showEmail || showPhone;
+  const hasDetails = showLocation || showSidebar;
 
   const revealProps = shouldReduceMotion
     ? {}
@@ -651,6 +660,7 @@ export default function ContactSection({
               </motion.p>
 
               {/* Divider */}
+              {hasDetails && (
               <motion.span
                 variants={{
                   hidden: {
@@ -668,6 +678,7 @@ export default function ContactSection({
                 }}
                 className="mt-6 block h-px w-full origin-left bg-linear-to-r from-brand-gold/60 via-white/15 to-transparent sm:mt-7"
               />
+              )}
 
               {/* =====================================================
                   CONTACT DETAILS
@@ -675,6 +686,7 @@ export default function ContactSection({
                   EMAIL + CALL RIGHT
               ===================================================== */}
 
+              {hasDetails && (
         <motion.div
   variants={containerVariants}
   className="mt-5 flex w-full items-stretch gap-3 sm:mt-6"
@@ -684,36 +696,45 @@ export default function ContactSection({
       Automatically matches Email + Call total height
   =================================================== */}
 
+  {showLocation && (
   <div className="min-w-0 flex-[1.4]">
     <DetailCard
       detail={locationDetail}
       reduce={shouldReduceMotion}
     />
   </div>
+  )}
 
   {/* ===================================================
       EMAIL + CALL
       Two equal-height cards
   =================================================== */}
 
+  {showSidebar && (
   <div className="flex min-w-0 flex-[1.5] flex-col gap-3">
     {/* EMAIL */}
+    {showEmail && (
     <div className="min-h-0 flex-1">
       <DetailCard
         detail={emailDetail}
         reduce={shouldReduceMotion}
       />
     </div>
+    )}
 
     {/* CALL */}
+    {showPhone && (
     <div className="min-h-0 flex-1">
       <DetailCard
         detail={phoneDetail}
         reduce={shouldReduceMotion}
       />
     </div>
+    )}
   </div>
+  )}
 </motion.div>
+              )}
             </motion.div>
 
             {/* =====================================================
