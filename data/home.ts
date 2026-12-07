@@ -97,7 +97,7 @@ export const HomeData = {
 
   testimonial: {
     eyebrow: 'Stories Behind Infinium',
-    title: 'THE ORIGIN COLLECTIVE OF INFINIUM',
+    title: 'The Origin Collective of Infinium',
     items: [
       { id: '1', youtubeId: '_prSuuaMaa4', project: 'Sky 9 – Goldwins' },
       { id: '2', youtubeId: 'oh1Wf3oLaIE', project: 'Crimson Crest – Peelamedu' },
