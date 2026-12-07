@@ -153,7 +153,7 @@ export default function ContactForm() {
           type="text"
           required
           autoComplete="name"
-          placeholder="Enter your name"
+          // placeholder="Enter your name"
           value={name}
           onChange={(e) => {
             const value = e.target.value;
@@ -174,7 +174,7 @@ export default function ContactForm() {
           name="email"
           type="email"
           autoComplete="email"
-          placeholder="Enter your email"
+          // placeholder="Enter your email"
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           className={inputClass}
@@ -203,7 +203,7 @@ export default function ContactForm() {
             autoComplete="tel"
             inputMode="numeric"
             maxLength={10}
-            placeholder="Enter phone number"
+            // placeholder="Enter phone number"
             value={phone}
             onChange={(e) => {
               const value = e.target.value.replace(/\D/g, '').slice(0, 10);
