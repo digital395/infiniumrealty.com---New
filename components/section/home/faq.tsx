@@ -1,9 +1,20 @@
 'use client';
 
 import Image from 'next/image';
-import { useState, type ReactNode } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { Plus, X } from 'lucide-react';
+import { useRef, useState, type ReactNode } from 'react';
+import {
+  motion,
+  useMotionTemplate,
+  useMotionValue,
+  useReducedMotion,
+  useSpring,
+  useTransform,
+  type Variants,
+} from 'framer-motion';
+import { ArrowUpRight, Phone, Plus } from 'lucide-react';
+
+const ease = [0.22, 1, 0.36, 1] as const;
+const expoOut = [0.16, 1, 0.3, 1] as const;
 
 const faqs = [
   {
@@ -38,11 +49,18 @@ const faqs = [
   },
 ];
 
-const glassClip: React.CSSProperties = {
+const pad = (n: number) => String(n + 1).padStart(2, '0');
+
+/* ------------------------------------------------------------------ */
+/* Glass text                                                         */
+/* ------------------------------------------------------------------ */
+
+const clip = {
   WebkitBackgroundClip: 'text',
   backgroundClip: 'text',
   WebkitTextFillColor: 'transparent',
-};
+  color: 'transparent',
+} as const;
 
 function GlassText({
   children,
@@ -55,40 +73,38 @@ function GlassText({
 }) {
   return (
     <span className="relative isolate inline-block">
-      {/* Base text */}
       <span
         className="relative inline-block"
         style={{
-          color: '#ffffff',
-          textShadow:
-            '0 1px 0 rgba(255,255,255,0.08), 0 8px 24px rgba(0,0,0,0.12)',
+          ...clip,
+          backgroundImage:
+            'linear-gradient(180deg, rgba(255,255,255,1) 0%, rgba(225,222,248,0.92) 40%, rgba(160,155,214,0.7) 100%)',
+          filter:
+            'drop-shadow(0 1px 0 rgba(255,255,255,0.45)) drop-shadow(0 12px 25px rgba(8,6,40,0.5))',
         }}
       >
         {children}
       </span>
 
-      {/* Animated gold glass shine */}
       {animateShine && (
         <motion.span
-          aria-hidden="true"
+          aria-hidden
           className="pointer-events-none absolute inset-0 inline-block"
           style={{
-            ...glassClip,
+            ...clip,
             backgroundImage:
-              'linear-gradient(105deg, transparent 0%, transparent 38%, rgba(189,139,85,0.08) 42%, rgba(189,139,85,0.65) 47%, rgba(255,226,170,1) 50%, rgba(189,139,85,0.65) 53%, rgba(189,139,85,0.08) 58%, transparent 63%, transparent 100%)',
+              'linear-gradient(105deg, transparent 0%, transparent 38%, rgba(199,149,93,0.15) 43%, rgba(212,173,124,0.95) 48%, rgba(255,230,178,1) 50%, rgba(212,173,124,0.85) 52%, rgba(199,149,93,0.15) 57%, transparent 62%, transparent 100%)',
             backgroundSize: '280% 100%',
             backgroundRepeat: 'no-repeat',
           }}
-          initial={{
-            backgroundPosition: '120% 50%',
-          }}
+          initial={{ backgroundPosition: '120% 50%' }}
           animate={{
             backgroundPosition: ['120% 50%', '-120% 50%'],
           }}
           transition={{
             duration,
             repeat: Infinity,
-            ease: 'easeInOut',
+            ease: 'linear',
           }}
         >
           {children}
@@ -98,425 +114,808 @@ function GlassText({
   );
 }
 
-export default function FaqSection() {
-  const [openIndex, setOpenIndex] = useState<number | null>(0);
-  const shouldReduceMotion = useReducedMotion();
+/* ------------------------------------------------------------------ */
+/* Variants                                                           */
+/* ------------------------------------------------------------------ */
+
+const headerVariants: Variants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.12,
+      delayChildren: 0.03,
+    },
+  },
+};
+
+const fadeUp: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 14,
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: {
+      duration: 0.8,
+      ease,
+    },
+  },
+};
+
+const lineVariants: Variants = {
+  hidden: {
+    y: '110%',
+    opacity: 0,
+    filter: 'blur(10px)',
+  },
+  visible: {
+    y: '0%',
+    opacity: 1,
+    filter: 'blur(0px)',
+    transition: {
+      duration: 1,
+      ease: expoOut,
+    },
+  },
+};
+
+const listVariants: Variants = {
+  hidden: {},
+  visible: {
+    transition: {
+      staggerChildren: 0.07,
+      delayChildren: 0.05,
+    },
+  },
+};
+
+const rowVariants: Variants = {
+  hidden: {
+    opacity: 0,
+    y: 20,
+    filter: 'blur(6px)',
+  },
+  visible: {
+    opacity: 1,
+    y: 0,
+    filter: 'blur(0px)',
+    transition: {
+      duration: 0.75,
+      ease: expoOut,
+    },
+  },
+};
+
+/* ------------------------------------------------------------------ */
+/* FAQ Item                                                           */
+/* ------------------------------------------------------------------ */
+
+function FaqItem({
+  faq,
+  index,
+  isOpen,
+  onToggle,
+  reduce,
+}: {
+  faq: (typeof faqs)[number];
+  index: number;
+  isOpen: boolean;
+  onToggle: () => void;
+  reduce: boolean;
+}) {
+  const mx = useMotionValue(-300);
+  const my = useMotionValue(-300);
+
+  const spotlight = useMotionTemplate`
+    radial-gradient(
+      260px circle at ${mx}px ${my}px,
+      rgba(212,173,124,0.16),
+      transparent 70%
+    )
+  `;
 
   return (
-    <section className="relative overflow-hidden bg-[#292566] text-white">
-      {/* Decorative rings */}
+    <motion.div
+      variants={rowVariants}
+      onMouseMove={(e) => {
+        if (reduce) return;
+
+        const r = e.currentTarget.getBoundingClientRect();
+
+        mx.set(e.clientX - r.left);
+        my.set(e.clientY - r.top);
+      }}
+      onMouseLeave={() => {
+        mx.set(-300);
+        my.set(-300);
+      }}
+      className={`group relative overflow-hidden rounded-2xl border backdrop-blur-xl transition-[background-color,border-color,box-shadow] duration-700 ${
+        isOpen
+          ? 'border-[#c7955d]/40 bg-white/[0.09] shadow-[inset_0_1px_0_rgba(255,255,255,0.25),0_25px_50px_-30px_rgba(0,0,0,0.7)]'
+          : 'border-white/10 bg-white/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.1)] hover:border-white/25 hover:bg-white/[0.07]'
+      }`}
+    >
+      {!reduce && (
+        <motion.div
+          aria-hidden
+          className="pointer-events-none absolute inset-0 opacity-0 transition-opacity duration-500 group-hover:opacity-100"
+          style={{
+            backgroundImage: spotlight,
+          }}
+        />
+      )}
+
+      <span
+        aria-hidden
+        className={`absolute inset-x-[10%] top-0 h-px bg-linear-to-r from-transparent via-[#d4ad7c] to-transparent transition-opacity duration-700 ${
+          isOpen ? 'opacity-100' : 'opacity-0 group-hover:opacity-50'
+        }`}
+      />
+
+      <motion.span
+        aria-hidden
+        initial={false}
+        animate={{
+          scaleY: isOpen ? 1 : 0,
+          opacity: isOpen ? 1 : 0,
+        }}
+        transition={{
+          duration: 0.5,
+          ease: expoOut,
+        }}
+        style={{
+          originY: 0.5,
+        }}
+        className="absolute inset-y-4 left-0 w-[3px] rounded-r-full bg-[#d4ad7c] shadow-[0_0_14px_2px_rgba(212,173,124,0.55)]"
+      />
+
+      <button
+        type="button"
+        onClick={onToggle}
+        aria-expanded={isOpen}
+        aria-controls={`faq-panel-${index}`}
+        id={`faq-trigger-${index}`}
+        className="relative flex w-full items-center gap-4 px-5 py-4.5 text-left focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#d4ad7c] sm:gap-5 sm:px-6 sm:py-5"
+      >
+        <span
+          className={`font-secondary w-7 shrink-0 text-[10px] tracking-[0.2em] tabular-nums transition-colors duration-500 ${
+            isOpen
+              ? 'text-[#d4ad7c]'
+              : 'text-white/40 group-hover:text-white/70'
+          }`}
+        >
+          {pad(index)}
+        </span>
+
+        <span
+          className={`flex-1 text-[16px] leading-[1.35] font-normal tracking-[0.003em] transition-colors duration-500 sm:text-[17px] lg:text-[18px] ${
+            isOpen
+              ? 'text-white'
+              : 'text-white/90 group-hover:text-[#ecd5b6]'
+          }`}
+        >
+          {faq.question}
+        </span>
+
+        <span
+          className={`grid h-8 w-8 shrink-0 place-items-center rounded-full border shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] transition-all duration-500 ${
+            isOpen
+              ? 'border-[#d4ad7c] bg-[#d4ad7c] text-[#292566]'
+              : 'border-white/20 bg-white/10 text-white group-hover:border-[#d4ad7c]/60'
+          }`}
+        >
+          <motion.span
+            animate={{
+              rotate: isOpen ? 135 : 0,
+            }}
+            transition={{
+              duration: 0.45,
+              ease: expoOut,
+            }}
+            className="grid place-items-center"
+          >
+            <Plus size={16} strokeWidth={1.6} />
+          </motion.span>
+        </span>
+      </button>
+
+      <motion.div
+        id={`faq-panel-${index}`}
+        role="region"
+        aria-labelledby={`faq-trigger-${index}`}
+        initial={false}
+        animate={{
+          gridTemplateRows: isOpen ? '1fr' : '0fr',
+        }}
+        transition={{
+          duration: 0.55,
+          ease: expoOut,
+        }}
+        className="grid"
+      >
+        <div className="overflow-hidden">
+          <motion.div
+            initial={false}
+            animate={{
+              opacity: isOpen ? 1 : 0,
+              y: isOpen ? 0 : -8,
+              filter: isOpen ? 'blur(0px)' : 'blur(5px)',
+            }}
+            transition={{
+              duration: 0.5,
+              delay: isOpen ? 0.08 : 0,
+              ease,
+            }}
+            className="flex gap-4 px-5 pb-5 sm:gap-5 sm:px-6 sm:pb-6"
+          >
+            <span className="w-7 shrink-0" aria-hidden />
+
+            <p className="max-w-[600px] pr-2 text-[13px] leading-[1.8] text-white/70 sm:pr-10 sm:text-[14px]">
+              {faq.answer}
+            </p>
+          </motion.div>
+        </div>
+      </motion.div>
+    </motion.div>
+  );
+}
+
+/* ------------------------------------------------------------------ */
+/* Section                                                            */
+/* ------------------------------------------------------------------ */
+
+export default function FaqSection({
+  onContactClick,
+}: {
+  onContactClick?: () => void;
+}) {
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+
+  const reduce = useReducedMotion() ?? false;
+
+  /* mascot parallax */
+  const px = useMotionValue(0);
+  const py = useMotionValue(0);
+
+  const spx = useSpring(px, {
+    stiffness: 90,
+    damping: 18,
+    mass: 0.6,
+  });
+
+  const spy = useSpring(py, {
+    stiffness: 90,
+    damping: 18,
+    mass: 0.6,
+  });
+
+  const mascotX = useTransform(spx, (v) => v * 14);
+  const mascotY = useTransform(spy, (v) => v * 8);
+
+  const haloX = useTransform(spx, (v) => v * -20);
+  const haloY = useTransform(spy, (v) => v * -12);
+
+  const stageRef = useRef<HTMLDivElement>(null);
+
+  return (
+    <section className="relative isolate overflow-hidden bg-[#292566] text-white">
+      {/* ---------------------------------------------------------- */}
+      {/* BACKGROUND                                                  */}
+      {/* ---------------------------------------------------------- */}
+
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-20 -left-32 h-72 w-72 rounded-full border border-[#c7955d]/10"
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_20%_0%,rgba(110,98,210,0.35),transparent_55%),radial-gradient(ellipse_at_90%_100%,rgba(12,8,60,0.7),transparent_60%)]"
+      />
+
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute -top-40 -left-40 -z-10 h-[480px] w-[480px] rounded-full bg-[#c7955d]/[0.18] blur-[120px]"
+        animate={
+          reduce
+            ? undefined
+            : {
+                x: [0, 70, 0],
+                y: [0, 40, 0],
+              }
+        }
+        transition={{
+          duration: 16,
+          repeat: Infinity,
+          ease: 'easeInOut',
+        }}
+      />
+
+      <motion.div
+        aria-hidden
+        className="pointer-events-none absolute -right-40 bottom-0 -z-10 h-[480px] w-[480px] rounded-full bg-[#6f63d8]/[0.28] blur-[130px]"
+        animate={
+          reduce
+            ? undefined
+            : {
+                x: [0, -60, 0],
+                y: [0, -35, 0],
+              }
+        }
+        transition={{
+          duration: 19,
+          repeat: Infinity,
+          ease: 'easeInOut',
+        }}
       />
 
       <div
-        aria-hidden="true"
-        className="pointer-events-none absolute top-20 -left-20 h-48 w-48 rounded-full border border-[#c7955d]/10"
+        aria-hidden
+        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.07]"
+        style={{
+          backgroundImage:
+            'radial-gradient(circle, #ffffff 0.7px, transparent 0.8px)',
+          backgroundSize: '22px 22px',
+        }}
+      />
+
+      <motion.svg
+        aria-hidden
+        viewBox="0 0 400 400"
+        className="pointer-events-none absolute -top-32 -left-40 -z-10 h-[520px] w-[520px] opacity-[0.22]"
+        animate={
+          reduce
+            ? undefined
+            : {
+                rotate: 360,
+              }
+        }
+        transition={{
+          duration: 120,
+          repeat: Infinity,
+          ease: 'linear',
+        }}
+      >
+        <circle
+          cx="200"
+          cy="200"
+          r="190"
+          fill="none"
+          stroke="#c7955d"
+          strokeWidth="0.6"
+        />
+
+        <circle
+          cx="200"
+          cy="200"
+          r="150"
+          fill="none"
+          stroke="#c7955d"
+          strokeWidth="0.6"
+          strokeDasharray="2 8"
+        />
+
+        <circle
+          cx="200"
+          cy="10"
+          r="3.5"
+          fill="#d4ad7c"
+        />
+      </motion.svg>
+
+      {/* top hairline */}
+      <motion.span
+        aria-hidden
+        initial={
+          reduce
+            ? false
+            : {
+                scaleX: 0,
+              }
+        }
+        whileInView={{
+          scaleX: 1,
+        }}
+        viewport={{
+          once: true,
+        }}
+        transition={{
+          duration: 1.4,
+          ease,
+        }}
+        className="absolute inset-x-[6%] top-0 h-px bg-linear-to-r from-transparent via-[#c7955d]/70 to-transparent"
       />
 
       <div className="relative z-10 mx-auto max-w-[1440px] px-6 sm:px-10 lg:px-[58px]">
-        {/* =====================================================
-            TOP HEADER
-        ====================================================== */}
+        {/* ======================================================== */}
+        {/* HEADER                                                   */}
+        {/* ======================================================== */}
+
         <motion.div
-          initial={
-            shouldReduceMotion
-              ? false
-              : {
-                  opacity: 0,
-                  y: 28,
-                }
-          }
-          whileInView={{
-            opacity: 1,
-            y: 0,
-          }}
+          variants={headerVariants}
+          initial={reduce ? false : 'hidden'}
+          whileInView="visible"
           viewport={{
             once: true,
-            amount: 0.3,
+            amount: 0.25,
           }}
-          transition={{
-            duration: shouldReduceMotion ? 0 : 0.9,
-            ease: 'easeInOut',
-          }}
-          className="grid grid-cols-1 gap-8 pt-12 sm:pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20 lg:pt-[48px]"
+          className="grid grid-cols-1 gap-5 pt-12 sm:pt-14 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 lg:pt-16"
         >
-          {/* LEFT — TITLE */}
           <div className="flex flex-col items-center text-center lg:items-start lg:text-left">
-            {/* Eyebrow */}
             <motion.div
-              initial={
-                shouldReduceMotion
-                  ? false
-                  : {
-                      opacity: 0,
-                      y: 12,
-                    }
-              }
-              whileInView={{
-                opacity: 1,
-                y: 0,
-              }}
-              viewport={{
-                once: true,
-              }}
-              transition={{
-                duration: shouldReduceMotion ? 0 : 0.65,
-                ease: 'easeInOut',
-              }}
-              className="mb-4 flex items-center justify-center gap-3 lg:justify-start"
+              variants={fadeUp}
+              className="mb-4 flex items-center justify-center gap-4 lg:justify-start"
             >
-              <motion.span
-                initial={
-                  shouldReduceMotion
-                    ? false
-                    : {
-                        scaleX: 0,
-                        opacity: 0,
-                      }
-                }
-                whileInView={{
-                  scaleX: 1,
-                  opacity: 1,
-                }}
-                viewport={{
-                  once: true,
-                }}
-                transition={{
-                  duration: shouldReduceMotion ? 0 : 0.7,
-                  ease: 'easeInOut',
-                }}
-                className="h-px w-8 origin-right bg-[#c7955d] sm:w-12"
-              />
+              <span className="h-px w-8 bg-[#c7955d] shadow-[0_0_10px_rgba(199,149,93,0.6)] sm:w-10" />
 
-              <span className="text-[10px] font-semibold tracking-[0.3em] text-[#d2b28c] uppercase sm:text-[12px]">
-                Frequently Asked
+              <span className="text-[10px] font-semibold tracking-[0.3em] text-[#d2b28c] uppercase sm:text-[11px]">
+                FAQ
               </span>
 
-              <motion.span
-                initial={
-                  shouldReduceMotion
-                    ? false
-                    : {
-                        scaleX: 0,
-                        opacity: 0,
-                      }
-                }
-                whileInView={{
-                  scaleX: 1,
-                  opacity: 1,
-                }}
-                viewport={{
-                  once: true,
-                }}
-                transition={{
-                  duration: shouldReduceMotion ? 0 : 0.7,
-                  ease: 'easeInOut',
-                }}
-                className="h-px w-8 origin-left bg-[#c7955d] sm:w-12 lg:hidden"
-              />
+              <span className="h-px w-8 bg-[#c7955d] shadow-[0_0_10px_rgba(199,149,93,0.6)] lg:hidden" />
             </motion.div>
 
-            {/* Heading */}
-            <h2 className="max-w-[900px] text-[38px] leading-[1.06] font-normal tracking-[-0.035em] sm:text-[46px] lg:text-[50px] xl:text-[58px]">
+            <h2 className="font-primary text-[42px] leading-[0.98] font-normal tracking-[-0.035em] sm:text-[58px] md:text-[68px] lg:text-[64px] xl:text-[78px]">
               <span className="block overflow-hidden pb-[0.06em]">
                 <motion.span
-                  initial={
-                    shouldReduceMotion
-                      ? false
-                      : {
-                          opacity: 0,
-                          y: 35,
-                        }
-                  }
-                  whileInView={{
-                    opacity: 1,
-                    y: 0,
-                  }}
-                  viewport={{
-                    once: true,
-                    amount: 0.5,
-                  }}
-                  transition={{
-                    duration: shouldReduceMotion ? 0 : 0.9,
-                    delay: shouldReduceMotion ? 0 : 0.1,
-                    ease: 'easeInOut',
-                  }}
+                  variants={lineVariants}
                   className="block"
                 >
-                  Frequently Asked
+                  <GlassText
+                    duration={7.5}
+                    animateShine={!reduce}
+                  >
+                    Frequently Asked
+                  </GlassText>
                 </motion.span>
               </span>
 
               <span className="block overflow-hidden pb-[0.08em]">
                 <motion.span
-                  initial={
-                    shouldReduceMotion
-                      ? false
-                      : {
-                          opacity: 0,
-                          y: 38,
-                        }
-                  }
-                  whileInView={{
-                    opacity: 1,
-                    y: 0,
-                  }}
-                  viewport={{
-                    once: true,
-                    amount: 0.5,
-                  }}
-                  transition={{
-                    duration: shouldReduceMotion ? 0 : 0.95,
-                    delay: shouldReduceMotion ? 0 : 0.2,
-                    ease: 'easeInOut',
-                  }}
+                  variants={lineVariants}
                   className="block"
                 >
-                  <GlassText duration={7}>
-                    Questions
+                  <GlassText
+                    duration={5.5}
+                    animateShine={!reduce}
+                  >
+                    <span className="italic">
+                      Questions
+                    </span>
                   </GlassText>
                 </motion.span>
               </span>
             </h2>
 
-            {/* Gold underline */}
             <motion.span
-              initial={
-                shouldReduceMotion
-                  ? false
-                  : {
-                      scaleX: 0,
-                      opacity: 0,
-                    }
-              }
-              whileInView={{
-                scaleX: 1,
-                opacity: 1,
+              variants={{
+                hidden: {
+                  scaleX: 0,
+                  opacity: 0,
+                },
+                visible: {
+                  scaleX: 1,
+                  opacity: 1,
+                  transition: {
+                    duration: 0.9,
+                    ease,
+                  },
+                },
               }}
-              viewport={{
-                once: true,
-              }}
-              transition={{
-                duration: shouldReduceMotion ? 0 : 0.9,
-                delay: shouldReduceMotion ? 0 : 0.35,
-                ease: 'easeInOut',
-              }}
-              className="mt-5 h-px w-16 origin-center bg-gradient-to-r from-transparent via-[#bd8b55] to-transparent shadow-[0_0_12px_rgba(189,139,85,0.35)] sm:w-24"
+              className="mt-4 h-px w-20 origin-center bg-linear-to-r from-transparent via-[#c7955d] to-transparent shadow-[0_0_12px_rgba(199,149,93,0.4)] sm:w-24"
             />
           </div>
-
-          {/* RIGHT — DESCRIPTION */}
-          <motion.div
-            initial={
-              shouldReduceMotion
-                ? false
-                : {
-                    opacity: 0,
-                    y: 20,
-                  }
-            }
-            whileInView={{
-              opacity: 1,
-              y: 0,
-            }}
-            viewport={{
-              once: true,
-              amount: 0.4,
-            }}
-            transition={{
-              duration: shouldReduceMotion ? 0 : 0.8,
-              delay: shouldReduceMotion ? 0 : 0.25,
-              ease: 'easeInOut',
-            }}
-            className="mx-auto max-w-[480px] text-center lg:ml-auto lg:pt-[52px] lg:text-left"
-          >
-            <p className="text-[11px] leading-[1.8] font-medium tracking-[0.075em] text-white/65 uppercase sm:text-[12px] lg:text-[12px]">
-              Have questions about our homes, projects, locations,
-              or buying process? Find the answers to help you make a
-              confident decision.
-            </p>
-          </motion.div>
         </motion.div>
 
-        {/* =====================================================
-            MAIN CONTENT
-        ====================================================== */}
-        <div className="grid grid-cols-1 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
-          {/* ===================================================
-              LEFT — CHARACTER
-          ==================================================== */}
-          <motion.div
-            initial={
-              shouldReduceMotion
-                ? false
-                : {
-                    opacity: 0,
-                    x: -35,
-                  }
-            }
-            whileInView={{
-              opacity: 1,
-              x: 0,
-            }}
-            viewport={{
-              once: true,
-              amount: 0.2,
-            }}
-            transition={{
-              duration: shouldReduceMotion ? 0 : 1,
-              delay: shouldReduceMotion ? 0 : 0.1,
-              ease: 'easeInOut',
-            }}
-            className="relative min-h-[430px] sm:min-h-[520px] lg:min-h-[550px]"
-          >
-            <motion.div
-              animate={
-                shouldReduceMotion
-                  ? undefined
-                  : {
-                      y: [0, -8, 0],
-                    }
-              }
-              transition={{
-                duration: 5,
-                repeat: Infinity,
-                ease: 'easeInOut',
-              }}
-              className="absolute bottom-0 left-1/2 z-10 h-[470px] w-[390px] -translate-x-1/2 sm:h-[560px] sm:w-[450px] lg:h-[650px] lg:w-[530px]"
-            >
-              <Image
-                src="/images/home/faq/mascot.webp"
-                alt="Infinium Realty representative"
-                fill
-                priority
-                className="object-contain object-bottom"
-                sizes="(max-width: 640px) 390px, (max-width: 1024px) 450px, 530px"
-              />
-            </motion.div>
-          </motion.div>
+        {/* ======================================================== */}
+        {/* MAIN                                                     */}
+        {/* ======================================================== */}
 
-          {/* ===================================================
-              RIGHT — FAQ
-          ==================================================== */}
+        <div className="grid grid-cols-1 lg:grid-cols-[0.95fr_1.05fr] lg:gap-14">
+          {/* ====================================================== */}
+          {/* MASCOT / IMAGE                                         */}
+          {/* ====================================================== */}
+
           <motion.div
+            ref={stageRef}
             initial={
-              shouldReduceMotion
+              reduce
                 ? false
                 : {
                     opacity: 0,
-                    x: 35,
+                    x: -30,
+                    filter: 'blur(8px)',
                   }
             }
             whileInView={{
               opacity: 1,
               x: 0,
+              filter: 'blur(0px)',
             }}
             viewport={{
               once: true,
               amount: 0.15,
             }}
             transition={{
-              duration: shouldReduceMotion ? 0 : 0.9,
-              delay: shouldReduceMotion ? 0 : 0.15,
-              ease: 'easeInOut',
+              duration: reduce ? 0 : 1,
+              delay: 0.05,
+              ease: expoOut,
             }}
-            className="pb-14 lg:pt-[28px] lg:pb-[60px]"
+            onMouseMove={(e) => {
+              if (reduce) return;
+
+              const r =
+                e.currentTarget.getBoundingClientRect();
+
+              px.set(
+                (e.clientX - r.left) / r.width - 0.5
+              );
+
+              py.set(
+                (e.clientY - r.top) / r.height - 0.5
+              );
+            }}
+            onMouseLeave={() => {
+              px.set(0);
+              py.set(0);
+            }}
+            className="relative mt-2 min-h-[400px] sm:min-h-[480px] lg:mt-0 lg:min-h-[540px]"
           >
-            {faqs.map((faq, index) => {
-              const isOpen = openIndex === index;
+            {/* ---------------------------------------------------- */}
+            {/* LARGER HALO                                           */}
+            {/* ---------------------------------------------------- */}
 
-              return (
-                <motion.div
-                  key={faq.question}
-                  initial={
-                    shouldReduceMotion
-                      ? false
-                      : {
-                          opacity: 0,
-                          y: 18,
-                        }
-                  }
-                  whileInView={{
-                    opacity: 1,
-                    y: 0,
-                  }}
-                  viewport={{
-                    once: true,
-                    amount: 0.4,
-                  }}
-                  transition={{
-                    duration: shouldReduceMotion ? 0 : 0.6,
-                    delay: shouldReduceMotion
-                      ? 0
-                      : index * 0.06,
-                    ease: 'easeInOut',
-                  }}
-                  className="border-b border-white/70"
-                >
-                  <button
-                    type="button"
-                    onClick={() =>
-                      setOpenIndex(isOpen ? null : index)
+            <motion.div
+              aria-hidden
+              style={
+                reduce
+                  ? undefined
+                  : {
+                      x: haloX,
+                      y: haloY,
                     }
-                    aria-expanded={isOpen}
-                    className="group flex w-full items-center justify-between gap-6 py-[19px] text-left transition-opacity duration-300 hover:opacity-80 sm:py-[21px] lg:py-[20px]"
-                  >
-                    <span className="text-[17px] leading-[1.4] font-normal tracking-[0.005em] text-white transition-colors duration-300 group-hover:text-[#e0c49f] sm:text-[18px] lg:text-[19px]">
-                      {faq.question}
-                    </span>
+              }
+              className="absolute bottom-[5%] left-1/2 h-[320px] w-[320px] -translate-x-1/2 sm:h-[390px] sm:w-[390px] lg:h-[450px] lg:w-[450px]"
+            >
+              <div className="absolute inset-0 rounded-full bg-[radial-gradient(circle,rgba(212,173,124,0.35),rgba(111,99,216,0.18)_55%,transparent_72%)] blur-2xl" />
 
-                    <motion.span
-                      animate={{
-                        rotate: isOpen ? 90 : 0,
-                      }}
-                      transition={{
-                        duration: 0.35,
-                        ease: 'easeInOut',
-                      }}
-                      className="flex h-6 w-6 shrink-0 items-center justify-center"
-                    >
-                      {isOpen ? (
-                        <X
-                          size={17}
-                          strokeWidth={1.2}
-                          className="text-[#d4ad7c]"
-                        />
-                      ) : (
-                        <Plus
-                          size={17}
-                          strokeWidth={1.2}
-                          className="text-white"
-                        />
-                      )}
-                    </motion.span>
-                  </button>
+              <div className="absolute inset-[8%] rounded-full border border-white/15 bg-white/[0.04] shadow-[inset_0_1px_0_rgba(255,255,255,0.25)] backdrop-blur-sm" />
 
-                  <motion.div
-                    initial={false}
+              {!reduce &&
+                [0, 1].map((i) => (
+                  <motion.span
+                    key={i}
+                    className="absolute inset-[8%] rounded-full border border-[#d4ad7c]/50"
+                    initial={{
+                      scale: 1,
+                      opacity: 0.6,
+                    }}
                     animate={{
-                      gridTemplateRows: isOpen
-                        ? '1fr'
-                        : '0fr',
-                      opacity: isOpen ? 1 : 0,
+                      scale: 1.35,
+                      opacity: 0,
                     }}
                     transition={{
-                      duration: 0.4,
-                      ease: 'easeInOut',
+                      duration: 4,
+                      repeat: Infinity,
+                      delay: i * 2,
+                      ease: 'easeOut',
                     }}
-                    className="grid"
-                  >
-                    <div className="overflow-hidden">
-                      <p className="max-w-[600px] pr-10 pb-6 text-[13px] leading-[1.8] text-white/65 sm:text-[14px]">
-                        {faq.answer}
-                      </p>
-                    </div>
-                  </motion.div>
-                </motion.div>
-              );
-            })}
+                  />
+                ))}
+
+              <motion.svg
+                viewBox="0 0 200 200"
+                className="absolute inset-0 h-full w-full"
+                animate={
+                  reduce
+                    ? undefined
+                    : {
+                        rotate: -360,
+                      }
+                }
+                transition={{
+                  duration: 60,
+                  repeat: Infinity,
+                  ease: 'linear',
+                }}
+              >
+                <circle
+                  cx="100"
+                  cy="100"
+                  r="97"
+                  fill="none"
+                  stroke="#d4ad7c"
+                  strokeOpacity="0.5"
+                  strokeWidth="0.5"
+                  strokeDasharray="1.5 5"
+                />
+
+                <circle
+                  cx="100"
+                  cy="3"
+                  r="2.2"
+                  fill="#ecd5b6"
+                />
+              </motion.svg>
+            </motion.div>
+
+            {/* ---------------------------------------------------- */}
+            {/* LARGER MASCOT                                         */}
+            {/* ---------------------------------------------------- */}
+
+            <motion.div
+              style={
+                reduce
+                  ? undefined
+                  : {
+                      x: mascotX,
+                      y: mascotY,
+                    }
+              }
+              className="absolute bottom-0 left-1/2 z-10 h-[430px] w-[370px] -translate-x-1/2 sm:h-[500px] sm:w-[420px] lg:h-[550px] lg:w-[460px]"
+            >
+              <motion.div
+                animate={
+                  reduce
+                    ? undefined
+                    : {
+                        y: [0, -7, 0],
+                      }
+                }
+                transition={{
+                  duration: 5.5,
+                  repeat: Infinity,
+                  ease: 'easeInOut',
+                }}
+                className="relative h-full w-full"
+              >
+                <Image
+                  src="/images/home/faq/mascot.webp"
+                  alt="Infinium Realty representative"
+                  fill
+                  priority
+                  className="object-contain object-bottom drop-shadow-[0_25px_35px_rgba(8,6,40,0.55)]"
+                  sizes="(max-width: 640px) 370px, (max-width: 1024px) 420px, 460px"
+                />
+              </motion.div>
+            </motion.div>
+
+            {/* ---------------------------------------------------- */}
+            {/* ASK CHIP                                              */}
+            {/* ---------------------------------------------------- */}
+
+            <motion.div
+              animate={
+                reduce
+                  ? undefined
+                  : {
+                      y: [0, -7, 0],
+                    }
+              }
+              transition={{
+                duration: 6,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+              className="absolute top-[10%] right-0 z-20 sm:right-4"
+            >
+              <div className="flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-3.5 py-2 text-[9px] font-medium tracking-[0.14em] text-white uppercase shadow-[inset_0_1px_0_rgba(255,255,255,0.35),0_12px_30px_rgba(0,0,0,0.3)] backdrop-blur-xl sm:text-[10px]">
+                <span className="relative flex h-2 w-2">
+                  {!reduce && (
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[#d4ad7c] opacity-70" />
+                  )}
+
+                  <span className="relative inline-flex h-2 w-2 rounded-full bg-[#d4ad7c]" />
+                </span>
+
+                Ask us anything
+              </div>
+            </motion.div>
+
+            {/* ---------------------------------------------------- */}
+            {/* COUNT CHIP                                            */}
+            {/* ---------------------------------------------------- */}
+
+            <motion.div
+              animate={
+                reduce
+                  ? undefined
+                  : {
+                      y: [0, 7, 0],
+                    }
+              }
+              transition={{
+                duration: 7,
+                repeat: Infinity,
+                ease: 'easeInOut',
+                delay: 0.8,
+              }}
+              className="absolute bottom-[16%] left-0 z-20 hidden sm:block"
+            >
+              <div className="rounded-2xl border border-white/20 bg-white/10 px-4 py-3 shadow-[inset_0_1px_0_rgba(255,255,255,0.3),0_14px_30px_rgba(0,0,0,0.3)] backdrop-blur-xl">
+                <p className="font-primary text-[26px] leading-none text-white tabular-nums">
+                  {String(faqs.length).padStart(2, '0')}
+                </p>
+
+                <p className="mt-1 text-[9px] tracking-[0.2em] text-white/65 uppercase">
+                  Answers inside
+                </p>
+              </div>
+            </motion.div>
           </motion.div>
+
+          {/* ====================================================== */}
+          {/* FAQ LIST                                               */}
+          {/* ====================================================== */}
+
+          <div className="pb-12 lg:pt-0 lg:pb-14">
+            <motion.div
+              variants={listVariants}
+              initial={reduce ? false : 'hidden'}
+              whileInView="visible"
+              viewport={{
+                once: true,
+                amount: 0.1,
+              }}
+              className="flex flex-col gap-2.5"
+            >
+              {faqs.map((faq, index) => (
+                <FaqItem
+                  key={faq.question}
+                  faq={faq}
+                  index={index}
+                  isOpen={openIndex === index}
+                  onToggle={() =>
+                    setOpenIndex(
+                      openIndex === index
+                        ? null
+                        : index
+                    )
+                  }
+                  reduce={reduce}
+                />
+              ))}
+
+              {/* ================================================= */}
+              {/* CONTACT CARD                                      */}
+              {/* ================================================= */}
+
+              <motion.div
+                variants={rowVariants}
+                className="mt-2 flex flex-col items-start justify-between gap-3 rounded-2xl border border-white/15 bg-linear-to-r from-white/[0.1] to-white/[0.04] px-5 py-4 shadow-[inset_0_1px_0_rgba(255,255,255,0.22)] backdrop-blur-xl sm:flex-row sm:items-center sm:px-6"
+              >
+                <div>
+                  <p className="font-primary text-[19px] leading-tight text-white sm:text-[21px]">
+                    Still have a question?
+                  </p>
+
+                  <p className="mt-1 text-[12px] text-white/60">
+                    Our team is happy to help you.
+                  </p>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={onContactClick}
+                  className="group relative inline-flex shrink-0 items-center gap-3 overflow-hidden rounded-full bg-[#d4ad7c] py-1.5 pr-1.5 pl-5 text-[13px] font-semibold text-[#292566] shadow-[0_16px_40px_-12px_rgba(212,173,124,0.6)] transition-shadow duration-500 hover:shadow-[0_20px_50px_-10px_rgba(212,173,124,0.9)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+                >
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute inset-y-0 -left-1/3 w-1/4 -skew-x-[18deg] bg-linear-to-r from-transparent via-white/70 to-transparent blur-sm transition-all duration-[1100ms] ease-out group-hover:left-[130%]"
+                  />
+
+                  <Phone size={14} className="relative" />
+
+                  <span className="relative">
+                    Contact us
+                  </span>
+
+                  <span className="relative grid h-8 w-8 place-items-center rounded-full bg-[#292566] text-[#d4ad7c] transition-transform duration-500 group-hover:rotate-45">
+                    <ArrowUpRight
+                      size={15}
+                      strokeWidth={1.8}
+                    />
+                  </span>
+                </button>
+              </motion.div>
+            </motion.div>
+          </div>
         </div>
       </div>
     </section>
