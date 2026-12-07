@@ -675,15 +675,11 @@ export default function ContactSection({
                   EMAIL + CALL RIGHT
               ===================================================== */}
 
-        <motion.div
+<motion.div
   variants={containerVariants}
   className="mt-5 flex w-full items-stretch gap-3 sm:mt-6"
 >
-  {/* ===================================================
-      LOCATION
-      Automatically matches Email + Call total height
-  =================================================== */}
-
+  {/* LOCATION */}
   <div className="min-w-0 flex-[1.4]">
     <DetailCard
       detail={locationDetail}
@@ -691,22 +687,18 @@ export default function ContactSection({
     />
   </div>
 
-  {/* ===================================================
-      EMAIL + CALL
-      Two equal-height cards
-  =================================================== */}
-
+  {/* EMAIL + CALL — ONE BELOW THE OTHER */}
   <div className="flex min-w-0 flex-[1.5] flex-col gap-3">
     {/* EMAIL */}
-    <div className="min-h-0 flex-1">
+    <div className="flex-1">
       <DetailCard
         detail={emailDetail}
         reduce={shouldReduceMotion}
       />
     </div>
 
-    {/* CALL */}
-    <div className="min-h-0 flex-1">
+    {/* PHONE / CALL */}
+    <div className="flex-1">
       <DetailCard
         detail={phoneDetail}
         reduce={shouldReduceMotion}
