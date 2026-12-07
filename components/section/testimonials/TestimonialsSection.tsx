@@ -1,7 +1,7 @@
-'use client';
+"use client";
 
-import { Marquee } from '@/components/ui/marquee';
-import TestimonialCard from './TestimonialCard';
+import { Marquee } from "@/components/ui/marquee";
+import TestimonialCard from "./TestimonialCard";
 
 type Item = {
   id: string;
@@ -10,6 +10,11 @@ type Item = {
   quote: string;
   avatar?: string;
 };
+
+// A row must be wider than the screen for the loop to look seamless,
+// so short rows are repeated until they hold at least `min` cards.
+const fillRow = (data: Item[], min = 4) =>
+  Array.from({ length: Math.max(1, Math.ceil(min / data.length)) }).flatMap(() => data);
 
 export default function TestimonialsSection({
   label,
@@ -25,27 +30,19 @@ export default function TestimonialsSection({
   const firstRow = items.filter((_, i) => i % 2 === 0);
   const secondRow = items.filter((_, i) => i % 2 !== 0);
 
-  const repeatItems = (data: Item[]) => [...data, ...data, ...data, ...data];
-
-  const columns = [
-    { data: repeatItems(firstRow), reverse: false, duration: '[--duration:25s]' },
-    {
-      data: repeatItems(secondRow.length ? secondRow : firstRow),
-      reverse: true,
-      duration: '[--duration:30s]',
-    },
-    { data: repeatItems(firstRow), reverse: true, duration: '[--duration:28s]' },
-    {
-      data: repeatItems(secondRow.length ? secondRow : firstRow),
-      reverse: false,
-      duration: '[--duration:32s]',
-    },
+  const rows = [
+    { data: fillRow(firstRow), reverse: false, duration: "[--duration:40s]" },
+    // {
+    //   data: fillRow(secondRow.length ? secondRow : firstRow),
+    //   reverse: true,
+    //   duration: "[--duration:45s]",
+    // },
   ];
 
   return (
-    <section className="overflow-hidden px-4 pt-10 pb-16 md:pt-16 md:pb-24">
-      <div className="mx-auto max-w-7xl">
-        <p className="mb-3 flex items-center gap-3 text-[11px] tracking-widest text-[#1b2150] uppercase">
+    <section className="overflow-hidden pb-16 pt-10 md:pb-24 md:pt-16">
+      <div className="mx-auto max-w-7xl px-4">
+        <p className="mb-3 flex items-center gap-3 text-[11px] uppercase tracking-widest text-[#1b2150]">
           <span className="h-px w-5 bg-[#1b2150]" />
           {label}
         </p>
@@ -57,38 +54,25 @@ export default function TestimonialsSection({
             </span>
           ))}
         </h2>
-        <div className="relative mt-12 flex h-[550px] w-full items-center justify-center overflow-hidden [perspective:500px]">
-          <div
-            className="flex flex-row items-center justify-center gap-4"
-            style={{
-              transform:
-                'translateX(-140px) translateY(0px) translateZ(-60px) rotateX(12deg) rotateY(-6deg) rotateZ(8deg)',
-              transformOrigin: 'center center',
-            }}
-          >
-            {columns.map((column, index) => (
-              <Marquee
-                key={index}
-                vertical
-                reverse={column.reverse}
-                pauseOnHover
-                className={`${column.duration} [--gap:1rem]`}
-              >
-                {column.data.map((item, itemIndex) => (
-                  <TestimonialCard key={`${index}-${item.id}-${itemIndex}`} {...item} />
-                ))}
-              </Marquee>
-            ))}
-          </div>
 
-          {/* Gradient overlays */}
-          <div className="pointer-events-none absolute inset-x-0 top-0 z-10 h-1/4 to-transparent" />
+        {/* Marquee now lives inside the same container as the heading */}
+        <div className="relative mt-12 flex w-full flex-col items-center justify-center overflow-hidden">
+          {rows.map((row, rowIndex) => (
+            <Marquee
+              key={rowIndex}
+              reverse={row.reverse}
+              pauseOnHover
+              className={`${row.duration} [--gap:1rem]`}
+            >
+              {row.data.map((item, i) => (
+                <TestimonialCard key={`${rowIndex}-${item.id}-${i}`} {...item} />
+              ))}
+            </Marquee>
+          ))}
 
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-1/4 to-transparent" />
-
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-1/4 to-transparent" />
-
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-1/4 to-transparent" />
+          {/* Edge fades */}
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-page to-transparent md:w-24" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-page to-transparent md:w-24" />
         </div>
       </div>
     </section>
