@@ -7,6 +7,8 @@ import AwardsList from '@/components/section/awards/AwardsList';
 import { awardsContent as c } from '@/data/awards';
 // import PageHero from '@/components/common/inner-hero/main';
 import Hero from '@/components/common/hero';
+import ContactSection from '@/components/common/cta';
+import { InfiniHomeData } from '@/data/infinihome';
 
 // export const metadata: Metadata = {
 //   title: "Awards | Infinium Realty",
@@ -16,6 +18,7 @@ import Hero from '@/components/common/hero';
 // };
 
 export default function AwardsPage() {
+  const { contact} = InfiniHomeData;
   return (
     <main className="overflow-x-hidden">
       <Hero {...c.hero} />
@@ -23,7 +26,7 @@ export default function AwardsPage() {
       {/* <PageHero data={c.hero} /> */}
       <StorySection {...c.story} />
       <AwardsList awards={c.awards} />
-      <EnquirySection form={<LeadForm source="awards-page" />} />
+      <ContactSection data={contact} />
     </main>
   );
 }

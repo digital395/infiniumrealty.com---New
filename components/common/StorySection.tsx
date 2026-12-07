@@ -10,7 +10,7 @@ type Props = {
 
 export default function StorySection({ label, heading, subheading, paragraphs, image }: Props) {
   return (
-    <section className="bg-[#f4ebe4] px-4 py-6 md:py-20">
+    <section className="px-4 py-2 md:py-10">
       <div className="mx-auto max-w-7xl">
         <p className="mb-2 flex items-center gap-3 text-[11px] tracking-widest text-[#1b2150] uppercase">
           <span className="h-px w-5 bg-[#1b2150]" /> {label}

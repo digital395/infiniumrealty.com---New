@@ -6,7 +6,7 @@ export default function OfficeMap() {
     contactContent.office;
 
   return (
-    <section className="bg-[#f4ebe4] px-6 pb-14 md:px-10 md:pb-20">
+    <section className="px-6 pb-14 md:px-10 md:pb-20">
       <div className="mx-auto grid max-w-7xl gap-8 rounded-2xl bg-white p-6 sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.5fr)] lg:gap-12 lg:p-12">
         <div className="flex flex-col justify-center">
           <p className="text-[10px] font-medium tracking-[0.25em] text-[#1b2150] uppercase">

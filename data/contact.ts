@@ -4,25 +4,48 @@ export type BreadcrumbItem = { label: string; href?: string };
 
 export type ContactMethod = {
   id: string;
-  icon: 'phone' | 'whatsapp' | 'mail' | 'map';
+  icon: "phone" | "whatsapp" | "mail" | "support";
   title: string;
   value: string;
   cta: string;
   href: string;
   external?: boolean;
+  links?: { label: string; href: string }[];
 };
 
 export type FaqItem = { q: string; a: string };
 
-// First number only, as digits with country code: "+91 97870 10000 / 0422 3524400" -> "919787010000"
-function toDial(raw: string): string {
-  const first = raw.split(/[\/,;|]/)[0];
-  const digits = first.replace(/\D/g, '');
-  return digits.length === 10 ? `91${digits}` : digits; // add India's code to a bare 10-digit number
+// Split any "a, b" or "a / b" entries into individual numbers
+const numbers = footerContent.getInTouch.phones
+  .flatMap((p) => p.split(/[\/,;|]/))
+  .map((s) => s.trim())
+  .filter(Boolean);
+
+const digitsOf = (s: string) => s.replace(/\D/g, "");
+
+// For tel: links, e.g. "0422-3524400" -> "+914223524400", "+91-97870-10000" -> "+919787010000"
+function toTel(raw: string): string {
+  const d = digitsOf(raw);
+  if (d.startsWith("0")) return `+91${d.slice(1)}`; // landline written with its STD 0
+  if (d.length === 10) return `+91${d}`;
+  return `+${d}`;
 }
 
-const phone = footerContent.getInTouch.phones[0];
-const dial = toDial(phone);
+// Readable text, e.g. "+91-97870-10000" -> "+91 97870 10000", "0422-3524400" -> "0422 3524400"
+function toDisplay(raw: string): string {
+  const d = digitsOf(raw);
+  if (d.length === 12 && d.startsWith("91")) return `+91 ${d.slice(2, 7)} ${d.slice(7)}`;
+  if (d.length === 10) return `+91 ${d.slice(0, 5)} ${d.slice(5)}`;
+  if (d.length === 11 && d.startsWith("0")) return `${d.slice(0, 4)} ${d.slice(4)}`;
+  return raw;
+}
+
+// WhatsApp needs a mobile: the first entry that is not a 0-prefixed landline
+const mobile = numbers.find((n) => !digitsOf(n).startsWith("0")) ?? numbers[0] ?? "";
+const dial = toTel(mobile).replace("+", ""); // "919787010000"
+
+export const primaryTel = toTel(numbers[0] ?? ""); // for structured data
+const supportEmail = "wecare@infiniumrealty.com";
 const mapQuery = encodeURIComponent(enquiryContent.address);
 
 export const contactContent = {
@@ -57,13 +80,14 @@ export const contactContent = {
 
   methods: {
     items: [
-      {
-        id: 'call',
-        icon: 'phone',
-        title: 'Call us',
-        value: phone,
-        cta: 'Call now',
-        href: `tel:+${dial}`,
+       {
+        id: "call",
+        icon: "phone",
+        title: "Call us",
+        value: "",
+        links: numbers.map((n) => ({ label: toDisplay(n), href: `tel:${toTel(n)}` })),
+        cta: "Tap a number to call",
+        href: `tel:${primaryTel}`, // fallback, unused while `links` is set
       },
       {
         id: 'whatsapp',
@@ -83,13 +107,12 @@ export const contactContent = {
         href: `mailto:${enquiryContent.email}`,
       },
       {
-        id: 'visit',
-        icon: 'map',
-        title: 'Visit us',
-        value: enquiryContent.address,
-        cta: 'Get directions',
-        href: `https://www.google.com/maps/dir/?api=1&destination=${mapQuery}`,
-        external: true,
+        id: "support",
+        icon: "support",
+        title: "Customer Support",
+        value: `For service requests or feedback, reach out to us at ${supportEmail}`,
+        cta: "Write to us",
+        href: `mailto:${supportEmail}?subject=${encodeURIComponent("Service request / Feedback")}`,
       },
     ] as ContactMethod[],
   },

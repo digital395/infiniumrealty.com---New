@@ -4,7 +4,7 @@ export default function ContactIntro() {
   const { label, heading, subheading } = contactContent.intro;
 
   return (
-    <section className="bg-[#f4ebe4] px-6 pt-14 pb-10 md:px-10 md:pt-20 md:pb-14">
+    <section className="px-6 pt-14 pb-10 md:px-10 md:pt-20 md:pb-14">
       <div className="mx-auto max-w-7xl">
         <p className="text-[10px] font-medium tracking-[0.25em] text-[#1b2150] uppercase">
           {label}

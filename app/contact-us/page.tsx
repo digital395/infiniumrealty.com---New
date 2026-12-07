@@ -10,6 +10,8 @@ import { contactContent } from '@/data/contact';
 import { enquiryContent, footerContent } from '@/unused/site';
 // import PageHero from '@/components/common/inner-hero/main';
 import Hero from '@/components/common/hero';
+import ContactSection from '@/components/common/cta';
+import { InfiniHomeData } from '@/data/infinihome';
 
 // export const metadata: Metadata = {
 //   title: contactContent.seo.title,
@@ -36,6 +38,7 @@ import Hero from '@/components/common/hero';
 
 export default function ContactUsPage() {
   const { title, hero, breadcrumbs, enquiry } = contactContent;
+  const { contact} = InfiniHomeData;
 
   return (
     <main>
@@ -47,11 +50,7 @@ export default function ContactUsPage() {
       {/* <PageHero data={contactContent.hero} /> */}
       <ContactIntro />
       <ContactMethods />
-      <EnquirySection
-        heading={enquiry.heading}
-        description={enquiry.description}
-        form={<LeadForm source={enquiry.source} />}
-      />
+      <ContactSection data={contact} hide={['location', 'email', 'phone']} />
       <OfficeMap />
       <ContactFaq />
     </main>

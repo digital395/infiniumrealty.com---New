@@ -29,7 +29,7 @@ export default function AwardsList({ awards }: { awards: Award[] }) {
   if (!awards.length) return null;
 
   return (
-    <section className="bg-[#f4ebe4] px-4 pt-8 pb-14 md:pt-14 md:pb-20">
+    <section className="px-4 pt-8 pb-14 md:pt-14 md:pb-20">
       <div className="mx-auto grid max-w-7xl overflow-hidden rounded-2xl bg-white shadow-md md:grid-cols-2">
         {/* Left: blue frame background + carousel */}
         <div className="relative isolate min-h-[320px] bg-[#1b1784] md:min-h-[460px]">

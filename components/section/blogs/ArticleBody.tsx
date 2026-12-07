@@ -5,7 +5,7 @@ export default function ArticleBody({ post }: { post: BlogPost }) {
   const categoryLabel = blogCategories.find((c) => c.id === post.category)?.label;
 
   return (
-    <article className="bg-[#f4ebe4] px-4 pt-10 pb-12 md:pt-16 md:pb-20">
+    <article className="px-4 pt-10 pb-12 md:pt-16 md:pb-20">
       <div className="mx-auto max-w-4xl">
         <header>
           <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-[11px] tracking-widest text-[#1b2150] uppercase">

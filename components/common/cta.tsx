@@ -35,6 +35,8 @@ type ContactSectionData = {
 
 type ContactSectionProps = {
   data: ContactSectionData;
+  /** Detail cards to leave out, e.g. ['location', 'email', 'phone'] */
+  hide?: readonly ContactDetail['icon'][];
 };
 
 /* -------------------------------------------
@@ -394,8 +396,15 @@ className="group relative h-full overflow-hidden rounded-xl border border-white/
 
 export default function ContactSection({
   data,
+  hide = [],
 }: ContactSectionProps) {
   const shouldReduceMotion = useReducedMotion() ?? false;
+
+  const showLocation = !hide.includes('location');
+  const showEmail = !hide.includes('email');
+  const showPhone = !hide.includes('phone');
+  const showSidebar = showEmail || showPhone;
+  const hasDetails = showLocation || showSidebar;
 
   const revealProps = shouldReduceMotion
     ? {}
@@ -651,6 +660,7 @@ export default function ContactSection({
               </motion.p>
 
               {/* Divider */}
+              {hasDetails && (
               <motion.span
                 variants={{
                   hidden: {
@@ -668,6 +678,7 @@ export default function ContactSection({
                 }}
                 className="mt-6 block h-px w-full origin-left bg-linear-to-r from-brand-gold/60 via-white/15 to-transparent sm:mt-7"
               />
+              )}
 
               {/* =====================================================
                   CONTACT DETAILS
@@ -686,6 +697,7 @@ export default function ContactSection({
       reduce={shouldReduceMotion}
     />
   </div>
+  )}
 
   {/* EMAIL + CALL — ONE BELOW THE OTHER */}
   <div className="flex min-w-0 flex-[1.5] flex-col gap-3">
@@ -696,6 +708,7 @@ export default function ContactSection({
         reduce={shouldReduceMotion}
       />
     </div>
+    )}
 
     {/* PHONE / CALL */}
     <div className="flex-1">
@@ -704,8 +717,11 @@ export default function ContactSection({
         reduce={shouldReduceMotion}
       />
     </div>
+    )}
   </div>
+  )}
 </motion.div>
+              )}
             </motion.div>
 
             {/* =====================================================
