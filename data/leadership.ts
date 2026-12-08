@@ -42,19 +42,6 @@ export const leadershipContent = {
     heading: ['Shared vision.', 'Individual perspectives.'],
     members: [
       {
-        id: 'adharsh-gukan',
-        name: 'Adharsh Gukan',
-        role: 'Vice President',
-        bio: 'An alumnus of IIM Ahmedabad, Mr. Adharsh Gukan began his career with Tata Administrative Services, working in startups across industries such as steel, retail, automotive and eCommerce. A marathoner and startup enthusiast, he brings fresh perspective and strategic vision to Infinium’s growth.',
-        fullBio:
-          'An alumnus of IIM Ahmedabad, Mr. Adharsh Gukan began his career with Tata Administrative Services, working in startups across industries such as steel, retail, automotive and eCommerce. A marathoner and startup enthusiast, he brings fresh perspective and strategic vision to Infinium’s growth.',
-        image: { src: '/images/leadership/adharsh-gukan.jpg', alt: 'Adharsh Gukan' },
-        highlights: [
-          { value: 'IIM-A', label: 'Alumnus' },
-          { value: 'Tata', label: 'Administrative Services' },
-        ],
-      },
-      {
         id: 'senthil-kumar',
         name: 'D. Senthil Kumar',
         role: 'Managing Director',
@@ -94,6 +81,19 @@ export const leadershipContent = {
           { value: '20+ yrs', label: 'Experience' },
           { value: '4,000+', label: 'Homes delivered' },
           { value: '50+ lakh', label: 'Sq.ft. delivered' },
+        ],
+      },
+      {
+        id: 'adharsh-gukan',
+        name: 'Adharsh Gukan',
+        role: 'Vice President',
+        bio: 'An alumnus of IIM Ahmedabad, Mr. Adharsh Gukan began his career with Tata Administrative Services, working in startups across industries such as steel, retail, automotive and eCommerce. A marathoner and startup enthusiast, he brings fresh perspective and strategic vision to Infinium’s growth.',
+        fullBio:
+          'An alumnus of IIM Ahmedabad, Mr. Adharsh Gukan began his career with Tata Administrative Services, working in startups across industries such as steel, retail, automotive and eCommerce. A marathoner and startup enthusiast, he brings fresh perspective and strategic vision to Infinium’s growth.',
+        image: { src: '/images/leadership/adharsh-gukan.jpg', alt: 'Adharsh Gukan' },
+        highlights: [
+          { value: 'IIM-A', label: 'Alumnus' },
+          { value: 'Tata', label: 'Administrative Services' },
         ],
       },
     ] as TeamMember[],
