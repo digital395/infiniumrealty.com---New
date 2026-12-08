@@ -50,7 +50,7 @@ export default function ContactUsPage() {
       {/* <PageHero data={contactContent.hero} /> */}
       <ContactIntro />
       <ContactMethods />
-      <ContactSection data={contact} hide={['location', 'email', 'phone']} />
+      <ContactSection data={contact}  />
       <OfficeMap />
       <ContactFaq />
     </main>
