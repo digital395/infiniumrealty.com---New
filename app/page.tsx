@@ -8,14 +8,13 @@ import GroupOfCompanies from '@/components/section/home/company';
 import StatSection from '@/components/section/home/stat';
 import AboutInfinium from '@/components/section/home/about';
 import ProjectsSection from '@/components/section/home/project';
-import Core from '@/components/section/home/core';
+// import Core from '@/components/section/home/core';
 import { HomeData } from '@/data/home';
 import HeroCoreTransition from '@/components/section/home/coretransition';
 import ProjectsReveal from '@/components/section/home/projectreveal';
 import FaqSection from '@/components/section/home/faq';
 import PromoOverlay from '@/components/common/promo/promoOverlay';
 // import Hero from '@/components/common/hero2';
-import Hero from '@/components/section/home/hero/hero';
 
 export default function Home() {
   const { contact, testimonial } = HomeData;

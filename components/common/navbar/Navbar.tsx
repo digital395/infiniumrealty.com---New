@@ -24,6 +24,26 @@ export default function Navbar() {
 
   const duration = shouldReduceMotion ? 0 : undefined;
   const menuAreaRef = useRef<HTMLDivElement>(null);
+
+  /*
+   * These are the only pages where the navbar can start
+   * in its transparent/light-on-hero state.
+   */
+  const isLight =
+    pathname === '/' ||
+    pathname === '/privacy-policy' ||
+    pathname === '/terms-and-conditions';
+
+  /*
+   * On the allowed light pages:
+   *   - Top of page   -> transparent navbar
+   *   - After scroll  -> scrolled navbar
+   *
+   * On every other page:
+   *   - Always behave as scrolled
+   */
+  const navbarIsScrolled = isLight ? isScrolled : true;
+
   const closeMenus = useCallback(() => {
     setMenuOpen(false);
     setOpenItem(null);
@@ -33,24 +53,10 @@ export default function Navbar() {
     closeMenus();
     setIsEnquiryOpen(true);
   };
-  // useEffect(() => {
-  //   if (!menuOpen) return;
 
-  //   const handleOutsideClick = (event: MouseEvent) => {
-  //     const target = event.target as Node;
-
-  //     if (!menuAreaRef.current?.contains(target)) {
-  //       closeMenus();
-  //     }
-  //   };
-
-  //   document.addEventListener('mousedown', handleOutsideClick);
-
-  //   return () => {
-  //     document.removeEventListener('mousedown', handleOutsideClick);
-  //   };
-  // }, [menuOpen, closeMenus]);
-  const closeEnquiry = () => setIsEnquiryOpen(false);
+  const closeEnquiry = () => {
+    setIsEnquiryOpen(false);
+  };
 
   const handleSearch = (query: string) => {
     closeMenus();
@@ -58,7 +64,9 @@ export default function Navbar() {
   };
 
   const toggleItem = (label: string) => {
-    setOpenItem((current) => (current === label ? null : label));
+    setOpenItem((current) =>
+      current === label ? null : label
+    );
   };
 
   const hoverItem = (label: string | null) => {
@@ -71,63 +79,113 @@ export default function Navbar() {
     setOpenItem(null);
   };
 
+  /*
+   * Close menus whenever the route changes.
+   */
   useEffect(() => {
     closeMenus();
   }, [pathname, closeMenus]);
 
+  /*
+   * Track scroll position.
+   *
+   * Only the three light pages actually use this value
+   * to change the navbar appearance.
+   */
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 20);
+    };
+
     handleScroll();
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+
+    window.addEventListener('scroll', handleScroll, {
+      passive: true,
+    });
+
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+    };
   }, []);
 
+  /*
+   * Escape key closes menus.
+   */
   useEffect(() => {
     const handleKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') closeMenus();
+      if (event.key === 'Escape') {
+        closeMenus();
+      }
     };
+
     window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
+
+    return () => {
+      window.removeEventListener('keydown', handleKeyDown);
+    };
   }, [closeMenus]);
 
+  /*
+   * Prevent background page scrolling while the menu is open.
+   */
   useEffect(() => {
     if (!menuOpen) return;
+
     const previousOverflow = document.body.style.overflow;
+
     document.body.style.overflow = 'hidden';
+
     return () => {
       document.body.style.overflow = previousOverflow;
     };
   }, [menuOpen]);
 
-const menuButtonClass = `
-  items-center justify-center
-  border transition-all duration-300
-  ${
-    !isScrolled && !menuOpen
-      ? 'border-white/30 text-white'
-      : 'border-brand-navy/30 text-brand-navy'
-  }
-  hover:border-brand-gold
-  hover:bg-brand-gold
-  hover:text-white
-`;
+  /*
+   * Menu button colors.
+   *
+   * Light/transparent state:
+   *   white border + white text
+   *
+   * Scrolled state:
+   *   navy border + navy text
+   */
+  const menuButtonClass = `
+    items-center justify-center
+    border transition-all duration-300
+    ${
+      !navbarIsScrolled && !menuOpen
+        ? 'border-white/30 text-white'
+        : 'border-brand-navy/30 text-brand-navy'
+    }
+    hover:border-brand-gold
+    hover:bg-brand-gold
+    hover:text-white
+  `;
 
   return (
     <>
+      {/* =========================================================
+          NAVBAR
+      ========================================================= */}
       <header
         onMouseLeave={() => {
-          if (!menuOpen) setOpenItem(null);
+          if (!menuOpen) {
+            setOpenItem(null);
+          }
         }}
         className={`font-secondary fixed inset-x-0 top-0 z-[100] border-b transition-all duration-500 ${
           menuOpen
             ? 'border-[#173c70]/10 bg-white shadow-none'
-            : isScrolled
+            : navbarIsScrolled
               ? 'border-white/50 bg-white/30 shadow-[0_8px_30px_rgba(23,60,112,0.10)] backdrop-blur-2xl'
               : 'border-transparent bg-transparent shadow-none'
-        } `}
+        }`}
       >
         <div className="mx-auto flex h-[76px] w-full max-w-[1640px] items-center px-4 sm:px-7 lg:h-[70px] lg:px-[3.2%]">
-          {/* Logo */}
+
+          {/* =====================================================
+              LOGO
+          ===================================================== */}
           <Link
             href={navbarData.logo.href}
             aria-label={navbarData.logo.alt}
@@ -135,8 +193,15 @@ const menuButtonClass = `
             className="relative z-10 flex w-[130px] shrink-0 items-center sm:w-[150px] lg:w-[165px]"
           >
             <motion.div
-              whileHover={shouldReduceMotion ? undefined : { scale: 1.035 }}
-              transition={{ duration: 0.3, ease }}
+              whileHover={
+                shouldReduceMotion
+                  ? undefined
+                  : { scale: 1.035 }
+              }
+              transition={{
+                duration: 0.3,
+                ease,
+              }}
             >
               <Image
                 src={navbarData.logo.src}
@@ -149,13 +214,28 @@ const menuButtonClass = `
             </motion.div>
           </Link>
 
-          {/* Navigation + Menu grouped together */}
+          {/* =====================================================
+              NAVIGATION + MENU
+          ===================================================== */}
           <div className="ml-auto flex items-center">
-            {/* Desktop Navigation */}
-            <nav aria-label="Main navigation" className="hidden items-center lg:flex">
+
+            {/* =================================================
+                DESKTOP NAVIGATION
+            ================================================= */}
+            <nav
+              aria-label="Main navigation"
+              className="hidden items-center lg:flex"
+            >
               <div className="flex items-center">
                 {navbarData.navigation.map((item, index) => (
-                  <div key={item.label} className={index > 0 ? 'ml-5 xl:ml-7 2xl:ml-9' : ''}>
+                  <div
+                    key={item.label}
+                    className={
+                      index > 0
+                        ? 'ml-5 xl:ml-7 2xl:ml-9'
+                        : ''
+                    }
+                  >
                     <DesktopNavigationItem
                       item={item}
                       openItem={openItem}
@@ -163,67 +243,86 @@ const menuButtonClass = `
                       onOpen={hoverItem}
                       onClose={closeMenus}
                       duration={duration}
-                        light={!isScrolled && !menuOpen}
 
+                      /*
+                       * true  = white/light navigation
+                       * false = navy/scrolled navigation
+                       */
+                      light={!navbarIsScrolled && !menuOpen}
                     />
                   </div>
                 ))}
               </div>
             </nav>
 
-            {/* Menu */}
-           {/* Desktop Menu */}
-<div ref={menuAreaRef} className="ml-6 flex shrink-0 items-center">
-  <button
-    type="button"
-    aria-label={
-      menuOpen
-        ? navbarData.accessibility.closeMenu
-        : navbarData.accessibility.openMenu
-    }
-    aria-expanded={menuOpen}
-    onClick={toggleMenu}
-    onMouseEnter={() => {
-      if (!menuOpen) {
-        setMenuOpen(true);
-        setOpenItem(null);
-      }
-    }}
-    className={`
-      ${menuButtonClass}
-      hidden h-[40px] gap-3
-      bg-white/10 px-4 text-[14px] font-bold tracking-wide
-      lg:flex
-    `}
-  >
-    <span>MENU</span>
-    <MenuIcon open={menuOpen} />
-  </button>
+            {/* =================================================
+                MENU BUTTONS
+            ================================================= */}
+            <div
+              ref={menuAreaRef}
+              className="ml-6 flex shrink-0 items-center"
+            >
 
-  {/* Mobile Menu */}
-  <button
-    type="button"
-    aria-label={
-      menuOpen
-        ? navbarData.accessibility.closeMenu
-        : navbarData.accessibility.openMenu
-    }
-    aria-expanded={menuOpen}
-    onClick={toggleMenu}
-    className={`
-      ${menuButtonClass}
-      flex h-11 w-11 rounded-full
-      bg-transparent
-      lg:hidden
-    `}
-  >
-    <MenuIcon open={menuOpen} />
-  </button>
-</div>
+              {/* ===============================================
+                  DESKTOP MENU
+              =============================================== */}
+              <button
+                type="button"
+                aria-label={
+                  menuOpen
+                    ? navbarData.accessibility.closeMenu
+                    : navbarData.accessibility.openMenu
+                }
+                aria-expanded={menuOpen}
+                onClick={toggleMenu}
+                onMouseEnter={() => {
+                  if (!menuOpen) {
+                    setMenuOpen(true);
+                    setOpenItem(null);
+                  }
+                }}
+                className={`
+                  ${menuButtonClass}
+                  hidden h-[40px] gap-3
+                  bg-white/10 px-4
+                  text-[14px] font-bold tracking-wide
+                  lg:flex
+                `}
+              >
+                <span>MENU</span>
+
+                <MenuIcon open={menuOpen} />
+              </button>
+
+              {/* ===============================================
+                  MOBILE MENU
+              =============================================== */}
+              <button
+                type="button"
+                aria-label={
+                  menuOpen
+                    ? navbarData.accessibility.closeMenu
+                    : navbarData.accessibility.openMenu
+                }
+                aria-expanded={menuOpen}
+                onClick={toggleMenu}
+                className={`
+                  ${menuButtonClass}
+                  flex h-11 w-11 rounded-full
+                  bg-transparent
+                  lg:hidden
+                `}
+              >
+                <MenuIcon open={menuOpen} />
+              </button>
+            </div>
           </div>
         </div>
       </header>
 
+      {/* =========================================================
+          MENU OVERLAY
+      ========================================================= */}
       <MenuOverlay
         open={menuOpen}
         openItem={openItem}
@@ -236,7 +335,13 @@ const menuButtonClass = `
         onMouseLeave={() => setMenuOpen(false)}
       />
 
-      <EnquiryModal open={isEnquiryOpen} onClose={closeEnquiry} />
+      {/* =========================================================
+          ENQUIRY MODAL
+      ========================================================= */}
+      <EnquiryModal
+        open={isEnquiryOpen}
+        onClose={closeEnquiry}
+      />
     </>
   );
 }

@@ -8,6 +8,7 @@ import ProjectNeighbourhood from '@/components/section/project/details/location'
 import ContactSection from '@/components/common/cta';
 
 import { getProjectBySlug, projects, contact } from '@/data/project';
+import ProjectSpecifications from '@/components/section/project/details/specification';
 
 type Props = {
   params: Promise<{
@@ -33,16 +34,16 @@ export default async function ProjectPage({ params }: Props) {
   return (
     <main>
       {/* Hero */}
-      {project.hero && <ProjectBanner project={project.hero} />}
+      {project.hero && <ProjectBanner project={project} />}
 
       {/* Overview */}
       {project.overview && <ProjectOverview {...project.overview} />}
 
       {/* Homes */}
       {project.homes && <ProjectHomes {...project.homes} />}
-
       {/* Amenities */}
       {project.amenities && <ProjectAmenities {...project.amenities} />}
+      {project.specifications && <ProjectSpecifications {...project.specifications} />}
 
       {/* Neighbourhood */}
       {project.neighbourhood && <ProjectNeighbourhood {...project.neighbourhood} />}

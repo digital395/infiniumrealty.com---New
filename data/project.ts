@@ -1,6 +1,58 @@
+/* ------------------------------------------------------------------ */
+/*  Specification types (structurally identical to ProjectSpecifications) */
+/* ------------------------------------------------------------------ */
+
+export type SpecRow = {
+  label: string;
+  /** Single value, or a list (rendered as bullets) */
+  value?: string | string[];
+  /** Comparison tables only: one value per column */
+  values?: string[];
+};
+
+export type SpecCategory = {
+  title: string;
+  /** If set, renders as a comparison table, e.g. ['Villas', 'Town Houses'] */
+  columns?: string[];
+  rows: SpecRow[];
+};
+
+export type SpecGroup = {
+  label: string;
+  categories: SpecCategory[];
+};
+
+export type AmenitySlide = {
+  name: string;
+  image: string;
+};
+
+export type AmenityGroup = {
+  title: string; // "Indoor" | "Outdoor" | "Services & Security"
+  items: string[];
+};
+
+
+/** normal row */
+const r = (label: string, value: string | string[]): SpecRow => ({ label, value });
+/** comparison row (one value per column) */
+const c = (label: string, ...values: string[]): SpecRow => ({ label, values });
+
+/* ------------------------------------------------------------------ */
+
 export type ProjectHome = {
   type: string;
   area: string;
+  /** Central 16 only: land area per villa */
+  landArea?: string;
+  /** Shown as-is, e.g. "Rs.1.07 Crs Onwards*" */
+  price?: string;
+  /** Harmony only */
+  launchPrice?: string;
+  /** Harmony only */
+  specialOffer?: string;
+  /** Shows the red SOLD OUT badge instead of a price */
+  soldOut?: boolean;
 };
 
 export type NeighbourhoodItem = {
@@ -12,6 +64,8 @@ export type NeighbourhoodItem = {
 
 export type NeighbourhoodGroup = {
   title: string;
+  /** Shared context for the whole group, e.g. "5–10 min drive" */
+  note?: string;
   items: NeighbourhoodItem[];
 };
 
@@ -28,7 +82,7 @@ export type Project = {
     eyebrow?: string;
     title?: string;
     location?: string;
-    visualLabel?: string;
+    // visualLabel?: string;
     bhkText?: string;
   };
 
@@ -48,26 +102,33 @@ export type Project = {
   homes?: {
     eyebrow?: string;
     title?: string;
-    image: string;
+    image: string; // transparent colour render of THIS project
     imageAlt?: string;
-
+    sketch: string; // pencil-line SVG of THIS project
+    theme?: 'paper' | 'blueprint';
+    imageWidth?: number;
+    imageHeight?: number;
     homes: ProjectHome[];
-
     brochureLabel?: string;
     brochureHref?: string;
   };
 
-  amenities?: {
+  /** Spread straight into <ProjectSpecifications {...specifications} /> */
+  specifications?: {
     eyebrow?: string;
     title?: string;
-    image: string;
-    imageAlt?: string;
-    visualLabel?: string;
-
-    amenities: {
-      title: string;
-    }[];
+    groups: SpecGroup[];
   };
+
+  amenities?: {
+  eyebrow?: string;
+  title?: string;
+  /** e.g. "50 Amenities" */
+  headline?: string;
+  /** Photos shown in the gallery. Can be empty. */
+  slides: AmenitySlide[];
+  groups: AmenityGroup[];
+};
 
   neighbourhood?: {
     eyebrow?: string;
@@ -134,7 +195,7 @@ export const projects: Project[] = [
       eyebrow: 'INFINIUM HARMONY / ONGOING',
       title: 'Where life finds\nits own rhythm.',
       location: 'OFF AVINASHI ROAD · COIMBATORE',
-      visualLabel: 'OFFICIAL PROJECT VISUAL',
+      // visualLabel: 'OFFICIAL PROJECT VISUAL',
       bhkText: '3 BHK apartments & 3, 4 BHK villas',
     },
 
@@ -155,33 +216,247 @@ export const projects: Project[] = [
     homes: {
       eyebrow: 'THE HOMES',
       title: 'Villas and apartments,\nside by side.',
-      image: '/images/projects/infinium-harmony-homes.webp',
       imageAlt: 'Infinium Harmony villas and apartments',
+      image: '/images/project/harmony/homes/building.webp',
+      sketch: '/images/project/harmony/homes/building-line.svg',
       homes: [
-        { type: '3 BHK · Executive Villa', area: '2,316 sq.ft.' },
-        { type: '3 BHK · Signature Villa', area: '2,681 sq.ft.' },
-        { type: '4 BHK · Signature Villa', area: '3,716 sq.ft.' },
-        { type: '3 BHK · Apartment', area: '1,481 sq.ft.' },
-        { type: '3 BHK · Apartment Grande', area: '1,764 sq.ft.' },
+        { type: '3 BHK · Executive Villa', area: '2,316 sq.ft.', price: '2.37 Crs' },
+        { type: '3 BHK · Signature Villa', area: '2,681 sq.ft.', price: '3.12 Crs' },
+        { type: '4 BHK · Signature Villa', area: '3,716 sq.ft.', price: '4.33 Crs' },
+        { type: '3 BHK · Apartment', area: '1,481 sq.ft.', price: '1.10 Crs' },
+        { type: '3 BHK · Apartment Grande', area: '1,764 sq.ft.', price: '1.37 Crs' },
       ],
       brochureLabel: 'DOWNLOAD PROJECT BROCHURE ↗',
+      brochureHref: '/brochure/harmony.pdf',
     },
 
-    amenities: {
-      eyebrow: 'LIFESTYLE & AMENITIES',
-      title: 'Room to breathe.',
-      image: '/images/projects/infinium-harmony-amenities.webp',
-      imageAlt: 'Infinium Harmony lifestyle and amenities',
-      visualLabel: 'OFFICIAL PROJECT VISUAL',
-      amenities: [
-        { title: 'Clubhouse with double-height lobby' },
-        { title: 'Gym, sauna & steam room' },
-        { title: 'Pickleball court & multipurpose turf' },
-        { title: 'Party hall & meeting room' },
-        { title: 'Adventure park & kids play area' },
-        { title: 'Yoga deck & meditation garden' },
+    specifications: {
+      eyebrow: 'SPECIFICATIONS',
+      title: 'Every detail,\nspecified.',
+      groups: [
+        {
+          label: 'Villas & Town Houses',
+          categories: [
+            {
+              title: 'Key Features',
+              columns: ['Villas', 'Town Houses'],
+              rows: [
+                c('Living & Dining', 'Marble flooring', 'Vitrified tiles (1800 × 1200 mm)'),
+                c('Master Bedroom', 'Wooden flooring', 'Vitrified tiles (1200 × 600 mm)'),
+                c('Other Bedrooms, Kitchen & Utility', 'Vitrified tiles (1200 × 600 mm)', 'Vitrified tiles (1200 × 600 mm)'),
+                c('Bathroom Flooring', 'Anti-skid ceramic tiles (1200 × 600 mm)', 'Anti-skid ceramic tiles (600 × 600 mm)'),
+                c('Staircase', 'Marble flooring', 'Granite flooring'),
+                c('Balcony Flooring', 'Anti-skid ceramic tiles (200 × 1200 mm)', 'Anti-skid ceramic tiles (400 × 400 mm)'),
+                c('Main Door', 'Teak wooden frame with veneer shutter of size 1200 × 2400 mm, with polish.', 'Teak wooden frame with veneer shutter of size 1050 × 2400 mm, with polish.'),
+                c('Bedroom Doors', 'Seasoned wooden frame with laminated door of size 900 × 2400 mm', 'Seasoned wooden frame with laminated door of size 900 × 2100 mm'),
+                c('Bathroom Doors', 'Good-quality WPC frame with laminated door of size 750 × 2400 mm', 'Good-quality WPC frame with laminated door of size 750 × 2100 mm'),
+                c('Smart Features', 'Digital door lock with 6-options (Key, Card, Fingerprint, PIN, Camera and App Control)', 'Digital door lock with 4-options (Key, Card, Fingerprint and PIN)'),
+                c('Windows', 'UPVC / Aluminium with SS mosquito mesh', 'UPVC / Aluminium'),
+                c('Bathroom Wall Finish', 'Glazed/matte ceramic wall tile (1200 × 600 mm) for a height of 2400 mm', 'Glazed/matte ceramic wall tile (1200 × 600 mm) for a height of 2100 mm'),
+                c('CP & Sanitary Fittings', 'Kohler/American Standard/equivalent', 'ROCA/Jaguar/equivalent'),
+                c('Master Bedroom Bathroom', 'Wall-mounted WC with cistern, health faucet, single-lever diverter, hand shower, overhead rain shower with glass partition and countertop wash basin', 'Wall-mounted WC with cistern, health faucet, single-lever diverter, rain shower and countertop wash basin'),
+                c('Other Bathrooms', 'Wall-mounted WC with cistern, health faucet, single-lever diverter, overhead shower with a countertop wash basin', 'Wall-mounted WC with cistern, health faucet, single-lever diverter, overhead shower with a semi-pedestal wash basin'),
+                c('Bathroom Lights', 'Sensor provision for toilet lights', '-'),
+              ],
+            },
+            {
+              title: 'Structure',
+              rows: [
+                r('Floors', 'Ground + 1st floor'),
+                r('Structural System', 'RCC framed structure designed for seismic compliance (Zone 3)'),
+                r('Masonry', '200 mm for external walls and 100 mm for internal walls'),
+                r('Floor-to-floor Height (including slab)', 'Will be maintained at 3150 mm'),
+                r('ATT', 'Anti-termite treatment will be done'),
+              ],
+            },
+            {
+              title: 'Wall Finish',
+              rows: [
+                r('Internal Walls', 'Finished with 2 coats of putty, 1 coat of primer and 2 coats of emulsion'),
+                r('Ceiling', 'Finished with 2 coats of putty, 1 coat of primer and 2 coats of emulsion'),
+                r('Exterior Walls', 'Finished with 1 coat of primer and 2 coats of emulsion paint, with colour as per architect design'),
+                r('Kitchen', 'Open kitchen'),
+              ],
+            },
+            {
+              title: 'Floor Finish',
+              rows: [
+                r('Private Open Terrace (if applicable)', 'Pressed clay tile finish'),
+                r('Car Parking', 'Durable parking tiles'),
+              ],
+            },
+            {
+              title: 'Kitchen, Utility & Dining',
+              rows: [
+                r('Kitchen / Utility', 'Open kitchen/utility (plumbing and electrical provision will be provided)'),
+                r('Electrical points', 'Chimney, washing machine, dishwasher and water purifier'),
+                r('Dining Washbasin', 'Countertop wash basin'),
+              ],
+            },
+            {
+              title: 'Joinery',
+              rows: [r('Terrace Doors', 'Steel doors')],
+            },
+            {
+              title: 'Electrical Points',
+              rows: [
+                r('Power Supply', '3-phase power supply connection'),
+                r('Safety Device', 'MCB and RCCB protection'),
+                r('Switches & Sockets', 'Legrand / equivalent modular box, modular switches and sockets'),
+                r('Wires', 'Fire Retardant Low Smoke (FRLS) copper wire of a good-quality IS brand'),
+                r('Hob Point', 'Point provided in the kitchen'),
+                r('DTH/TV Points', 'DTH point will be given in Living and all Bedrooms'),
+                r('Internet / FTTH', 'Provision will be given in Living'),
+                r('Split Air Conditioner', 'Point in living and all Bedrooms'),
+                r('Home Automation', 'Lighting and fans'),
+                r('Exhaust Fan', 'Point will be given in all bathrooms'),
+                r('Solar Water Heater', '100 L solar water heater will be provided'),
+                r('Back-up', 'UPS provision for lighting loads'),
+              ],
+            },
+          ],
+        },
+        {
+          label: 'Apartments',
+          categories: [
+            {
+              title: 'Structure',
+              rows: [
+                r('Structural System', 'RCC Framed Structure designed for seismic compliant (Zone 3)'),
+                r('Masonry', '200mm for external walls & 100mm for internal walls'),
+                r('Floor-Floor Height (incl. slab)', 'Will be maintained at 2950 mm'),
+                r('ATT', 'Anti-termite treatment will be done'),
+              ],
+            },
+            {
+              title: 'Wall Finish',
+              rows: [
+                r('Internal Walls', 'Finished with 2 coats of putty, 1 coat of primer & 2 coats of Emulsion'),
+                r('Ceiling', 'Finished with 2 coats of putty, 1 coat of primer & 2 coats of Emulsion'),
+                r('Exterior Walls', 'Finished with 1 coat of primer and 2 coats of emulsion paint, with colour as per architect design'),
+                r('Bathroom', 'Glazed/Matte ceramic wall tile of size 1200 x 600mm for a height of 2100mm & above false ceiling will be finished with a coat of primer'),
+                r('Kitchen', 'Open Kitchen'),
+              ],
+            },
+            {
+              title: 'Floor Finish',
+              rows: [
+                r('Living, Dining, Bedrooms & Kitchen', 'Vitrified tiles of size 1200mm x 600mm'),
+                r('Bathroom', 'Anti-skid ceramic tiles of size 600mm x 600mm'),
+                r('Balcony / Utility', 'Anti-skid ceramic tiles of size 200mm x 1200mm'),
+                r('Private Open Terrace (if applicable)', 'Pressed clay tile finish'),
+                r('Corridor', 'Vitrified tiles'),
+              ],
+            },
+            {
+              title: 'Kitchen, Utility & Dining',
+              rows: [
+                r('Kitchen / Utility', 'Open kitchen/utility (plumbing and electrical provision will be provided)'),
+                r('Electrical Points', 'For chimney, washing machine, dishwasher & water purifier'),
+                r('CP Fittings', 'Jaquar/equivalent'),
+                r('Dining Washbasin', 'Countertop wash basin'),
+              ],
+            },
+            {
+              title: 'Bathrooms',
+              rows: [
+                r('Sanitary Fixture', 'Jaquar/equivalent'),
+                r('CP Fittings', 'Jaquar/equivalent'),
+                r('Bathrooms', 'Wall-mounted WC with cistern, health faucet, single-lever diverter, overhead rain shower with a semi-pedestal wash basin'),
+              ],
+            },
+            {
+              title: 'Joinery',
+              rows: [
+                r('Main Door', 'Teakwood frame with veneer polished shutter of size 1050 x 2100 mm with digital lock (Keycard/fingerprint/PIN access)'),
+                r('Bedroom Doors', 'Good quality wooden frame with laminated door of size 900 x 2100mm'),
+                r('Bathroom Doors', 'Good-quality WPC frame with laminated door of size 750 x 2100 mm'),
+              ],
+            },
+            {
+              title: 'Windows',
+              rows: [
+                r('Windows', 'UPVC / aluminium sliding windows, plain glass and grills'),
+                r('French Doors', 'UPVC / aluminium frame and doors with plain glass'),
+              ],
+            },
+            {
+              title: 'Electrical Points',
+              rows: [
+                r('Power Supply', '3-phase power supply connection'),
+                r('Safety Device', 'MCBs and RCCBs'),
+                r('Switches & Sockets', 'Legrand / equivalent modular box, modular switches and sockets'),
+                r('Wires', 'Fire Retardant Low Smoke (FRLS) copper wire of a good-quality IS brand'),
+                r('Hob Point', 'Point provided in the kitchen'),
+                r('DTH/TV Points', 'Point in living and all bedrooms'),
+                r('Internet/FTTH', 'Point in living'),
+                r('Split Air Conditioner', 'Point in living and all bedrooms'),
+                r('Exhaust Fan (living & bathrooms)', 'Point in living and all bathrooms'),
+                r('Geyser', 'Geyser point will be provided in all bathrooms'),
+                r('Back-up', '2BHK – 500W and 3BHK – 750W'),
+                r('Home Automation', 'Lighting and fans'),
+                r('Exhaust Fan (bathrooms)', 'Point will be given in all bathrooms'),
+                r('EV Provision', 'Provided in car parking'),
+              ],
+            },
+          ],
+        },
       ],
     },
+
+ amenities: {
+  eyebrow: 'LIFESTYLE & AMENITIES',
+  title: 'Room to breathe.',
+  headline: '50 Amenities',
+  slides: [
+    { name: 'Entry Feature Wall / Project Entry', image: '/images/projects/harmony/amenities/1.webp' },
+    { name: 'Entry Water Feature', image: '/images/projects/harmony/amenities/2.webp' },
+    { name: 'Tree / Palm Court Plaza', image: '/images/projects/harmony/amenities/3.webp' },
+    { name: "Senior Citizen's Alcove", image: '/images/projects/harmony/amenities/4.webp' },
+    { name: 'Seating Alcove', image: '/images/projects/harmony/amenities/6.webp' },
+    { name: 'Multi-Play / Pickle Ball Court', image: '/images/projects/harmony/amenities/7.webp' },
+    { name: 'Multipurpose Court', image: '/images/projects/harmony/amenities/8.webp' },
+    { name: 'Outdoor Gym', image: '/images/projects/harmony/amenities/9.webp' },
+    { name: 'Aroma Garden', image: '/images/projects/harmony/amenities/10.webp' },
+    { name: 'Yoga Deck', image: '/images/projects/harmony/amenities/11.webp' },
+    { name: "Kid's Play Area", image: '/images/projects/harmony/amenities/16.webp' },
+    { name: 'Yoga / Meditation Room', image: '/images/projects/harmony/amenities/29.webp' },
+    { name: 'Gym', image: '/images/projects/harmony/amenities/30.webp' },
+    { name: 'Indoor Games', image: '/images/projects/harmony/amenities/33.webp' },
+  ],
+  groups: [
+    {
+      title: 'Indoor',
+      items: [
+        'Indoor Gym', 'Party Hall', 'Sauna', 'Steam Room', 'Indoor Games Room',
+        'Meeting Room', 'Yoga/Meditation Room', 'Clubhouse with Double Height Reception & Lobby',
+      ],
+    },
+    {
+      title: 'Outdoor',
+      items: [
+        'Social Plaza', 'Fitness Zone', 'Pet’s Play Zone', 'Viewing Deck', 'BBQ Plaza',
+        'Pickle Ball Court', 'Multipurpose Turf', 'Outdoor Gym', "Kid's Play Area",
+        'Adventure Park', 'Tot - Lot Play Area', "Senior Citizen's Alcove", 'Seating Alcove',
+        'Yoga Deck', 'Meditation Garden', 'Multipurpose / Party Lawn', 'Stepped Seating',
+        'Floor Play - Hopscotch', 'Sensory Path / Reflexology Pathway', 'Tree / Palm Court Plaza',
+        'Leisure Pathway', 'Aroma Garden', 'Garden Of Time / Seasonal Garden',
+        'Butterfly / Pollinator Garden', 'Entry Feature Wall', 'Entry Water Feature', 'Entry Plaza',
+      ],
+    },
+    {
+      title: 'Services & Security',
+      items: [
+        'Well Defined Driveway', 'Featured Lighting For Elevation', 'Security Room',
+        'Maid’s Room & Toilet', 'Driver’s Room & Toilet', 'Rain Water Harvesting',
+        'Water Treatment Plant', 'Sewage Treatment Plant', 'CCTV Surveillance', '24 X 7 Security',
+        'Intercom Provision', 'App Based Entry/Exit Controls', 'Power Backup For Common Areas',
+        'Visitor’s Parking', 'EV Charging Provision',
+      ],
+    },
+  ],
+},
+
 
     neighbourhood: {
       eyebrow: 'THE NEIGHBOURHOOD',
@@ -197,7 +472,9 @@ export const projects: Project[] = [
         'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3721.8204562968735!2d77.0534824!3d11.071648800000002!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba8f9c1b0dc8787%3A0xee465f0e785c86!2sInfinium%20Harmony!5e1!3m2!1sen!2sin!4v1793438234202!5m2!1sen!2sin',
       quickFacts: [
         { value: '250 m', label: 'REEDS WORLD SCHOOL (CBSE)' },
-        { value: '500 m', label: 'AMRITA VIDYALAYAM (CBSE)' },
+        { value: '3 km', label: 'AVINASHI ROAD & GLOBAL TECH PARK' },
+        { value: '4.7 km', label: 'KOVAI MEDICAL CENTER & HOSPITAL' },
+        { value: '6 km', label: 'COIMBATORE INTERNATIONAL AIRPORT' },
       ],
       advantages: [
         {
@@ -211,14 +488,38 @@ export const projects: Project[] = [
           ],
         },
         {
-          title: 'Around the Community',
+          title: 'Top Colleges',
           items: [
-            {
-              text: 'Convenient access to Coimbatore International Airport, the Kalapatti IT corridor and key city destinations.',
-            },
-            {
-              text: 'Close to reputed schools, colleges, IT, malls, multi-speciality hospitals and major destinations.',
-            },
+            { text: 'PSG College of Arts and Science', distance: '5.7 km' },
+            { text: 'GRD College of Arts and Science', distance: '6.9 km' },
+            { text: 'Coimbatore Institute of Technology', distance: '7 km' },
+            { text: 'Coimbatore Medical College', distance: '7.5 km' },
+          ],
+        },
+        {
+          title: 'Top Hospitals',
+          items: [
+            { text: 'Kovai Medical Center & Hospital', distance: '4.7 km' },
+            { text: 'Aravind Eye Hospital', distance: '7.3 km' },
+            { text: 'Lotus Eye Hospital', distance: '8.1 km' },
+            { text: 'Royal Care Hospital', distance: '12.9 km' },
+          ],
+        },
+        {
+          title: 'IT Parks & Shopping',
+          items: [
+            { text: 'Global Tech Park', distance: '3 km' },
+            { text: 'SVB Tech Park', distance: '5 km' },
+            { text: 'TIDEL Park Coimbatore', distance: '8 km' },
+            { text: 'Fun Republic Mall', distance: '11 km' },
+          ],
+        },
+        {
+          title: 'Connectivity',
+          items: [
+            { text: 'Avinashi Road', distance: '3 km' },
+            { text: 'Kalapatti Main Road', distance: '3 km' },
+            { text: 'Coimbatore International Airport', distance: '6 km' },
           ],
         },
       ],
@@ -234,7 +535,7 @@ export const projects: Project[] = [
       eyebrow: 'INFINIUM ALTITUDE / ONGOING',
       title: 'Rise above.\nLive elevated.',
       location: 'GANAPATHY · SATHY ROAD',
-      visualLabel: 'OFFICIAL PROJECT VISUAL',
+      // visualLabel: 'OFFICIAL PROJECT VISUAL',
       bhkText: '2, 3, 3.5 & 4 BHK apartments',
     },
 
@@ -255,33 +556,58 @@ export const projects: Project[] = [
     homes: {
       eyebrow: 'THE HOMES',
       title: 'A home, considered.',
-      image: '/images/projects/infinium-altitude-homes.webp',
+      image: '/images/projects/altitude.png',
+      sketch: '/images/project/altitude/building-lines.svg',
       imageAlt: 'Infinium Altitude residences',
       homes: [
-        { type: '2 BHK · Executive', area: '1,377 sq.ft.' },
-        { type: '3 BHK · Executive', area: '2,137 sq.ft.' },
-        { type: '3.5 BHK · Signature', area: '2,537 sq.ft.' },
-        { type: '4 BHK · Signature', area: '3,332 sq.ft.' },
+        { type: '2 BHK · Executive', area: '1,377 sq.ft.', price: 'Rs.1.07 Crs Onwards*' },
+        { type: '3 BHK · Executive', area: '2,137 sq.ft.', price: 'Rs.1.5 Cr Onwards*' },
+        { type: '3.5 BHK · Signature', area: '2,537 sq.ft.', price: 'Rs.2.02 Crs Onwards*' },
+        { type: '4 BHK · Signature', area: '3,332 sq.ft.', price: 'Rs.2.83 Cr Onwards*' },
       ],
       brochureLabel: 'DOWNLOAD PROJECT BROCHURE ↗',
-      brochureHref: '/brochures/infinium-altitude.pdf',
+      brochureHref: '/brochure/altitude.pdf',
     },
 
-    amenities: {
-      eyebrow: 'LIFESTYLE & AMENITIES',
-      title: 'More room for life.',
-      image: '/images/projects/infinium-altitude-amenities.webp',
-      imageAlt: 'Infinium Altitude lifestyle and amenities',
-      visualLabel: 'OFFICIAL PROJECT VISUAL',
-      amenities: [
-        { title: 'Swimming pool & Jacuzzi' },
-        { title: 'Mini theatre & party hall' },
-        { title: 'Gym, steam room & sauna' },
-        { title: 'Badminton & pickleball' },
-        { title: 'Business centre & meeting room' },
-        { title: 'Aroma garden & amphitheatre' },
+
+amenities: {
+  eyebrow: 'LIFESTYLE & AMENITIES',
+  title: 'More room for life.',
+  headline: '50+ Amenities',
+  slides: [], // no photos supplied yet: the list shows full width until you add some
+  groups: [
+    {
+      title: 'Indoor',
+      items: [
+        'Mini Theatre', 'Party Hall', 'Gym', 'Badminton Court', 'Steam Room', 'Sauna',
+        'Learning Centre', 'Business Centre', 'Meeting Room',
+        'Visitor’s Lounge Room & Reception', 'Yoga Room', 'Aerobics Room',
       ],
     },
+    {
+      title: 'Outdoor',
+      items: [
+        'Swimming Pool', 'Stepped Reflective Pool', 'Jacuzzi', 'Social Plaza', 'Multipurpose Turf',
+        'Pickle Ball Court', 'Amphitheatre', 'Feature Wall Garden', 'Aroma Garden', 'Garden of Time',
+        'Lawn Mound', 'Reflexology Pathway', 'Vine Walk', 'Nexus Trail', 'Nomad Hub',
+        'Seating Alcove', 'Elder’s Alcove', 'Outdoor Gym', 'Jogging Track', 'Bus Bay',
+        'Outdoor Raised Deck', 'Stepping Pods', 'Play Tunnel', 'Outdoor Chess', 'Play Lawn',
+        'Outdoor Kids Play Area', 'Tot Lot', 'Tire Climbing', 'Rock Climbing', 'Rope Climbing',
+        'EV Charging Provision',
+      ],
+    },
+    {
+      title: 'Services & Security',
+      items: [
+        'Security Room', 'Maid’s Room', 'Driver’s Room', 'Rain Water Harvesting',
+        'Water Softening Plant', 'Sewage Treatment Plant', 'CCTV Surveillance', '24 x 7 Security',
+        'Intercom Provision', 'Outdoor Landscape', 'Well-defined Driveway',
+        'App Based Entry/Exit Controls', 'Featured Lighting for Elevation', 'Power Backup',
+        'Visitor’s Parking',
+      ],
+    },
+  ],
+},
 
     neighbourhood: {
       eyebrow: 'THE NEIGHBOURHOOD',
@@ -292,14 +618,15 @@ export const projects: Project[] = [
       locationHref:
         'https://www.google.com/maps/search/?api=1&query=Infinium+Altitude+Ganapathy+Coimbatore',
       // Source: infiniumrealty.com/images/projects/altitude/Shot_04_RK Mills.jpg
-      mapImage: '/images/project/altitude/location/location.jpg',
+      mapImage: '/images/project/altitude/location/map.jpg',
       mapImageAlt: 'Infinium Altitude location, Ganapathy, Sathy Road, Coimbatore',
       mapEmbedUrl:
         'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3767.9656141240225!2d76.9914787!3d11.0514481!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba85947553add09%3A0x5b746d547b34e069!2sInfinium%20Altitude!5e1!3m2!1sen!2sin!4v1770877882446!5m2!1sen!2sin',
       quickFacts: [{ value: '5 km', label: 'DRIVE TO SCHOOLS, COLLEGES & HOSPITALS' }],
       advantages: [
         {
-          title: 'Schools · 5 km drive',
+          title: 'Schools',
+          note: 'Within 5 km drive',
           items: [
             { text: 'The Camford International School' },
             { text: 'K’sirs International School' },
@@ -307,6 +634,35 @@ export const projects: Project[] = [
             { text: 'Narayana eTechno School' },
             { text: 'Lisieux CMS School' },
             { text: 'Sri Chaitanya Techno School' },
+          ],
+        },
+        {
+          title: 'Colleges',
+          note: 'Within 5 km drive',
+          items: [
+            { text: 'Kumaraguru College (KCT)' },
+            { text: 'PSG College Of Technology' },
+            { text: 'CMS College' },
+            { text: 'SNS College of Engineering' },
+          ],
+        },
+        {
+          title: 'Hospitals',
+          note: 'Within 5 km drive',
+          items: [
+            { text: 'KG Speciality Centre' },
+            { text: 'Sri Ramakrishna Hospital' },
+            { text: 'Kongunadu Hospital, Sathy Road (Upcoming)' },
+            { text: 'Surya Hospital' },
+          ],
+        },
+        {
+          title: 'Shopping & IT Parks',
+          items: [
+            { text: 'Prozone Mall' },
+            { text: 'CHIL SEZ - KGISL' },
+            { text: 'KCT Tech Park' },
+            { text: 'Adithya Tech Park' },
           ],
         },
       ],
@@ -321,7 +677,7 @@ export const projects: Project[] = [
       eyebrow: 'INFINIUM LOTUS MEADOWS / ONGOING',
       title: 'Life & serenity\nin full bloom.',
       location: 'SARAVANAMPATTI · COIMBATORE',
-      visualLabel: 'OFFICIAL PROJECT VISUAL',
+      // visualLabel: 'OFFICIAL PROJECT VISUAL',
       bhkText: '2 & 3 BHK apartments · 3 & 4 BHK villas',
     },
 
@@ -342,33 +698,271 @@ export const projects: Project[] = [
     homes: {
       eyebrow: 'THE HOMES',
       title: 'Villas & apartments,\nthoughtfully planned.',
-      image: '/images/projects/infinium-lotus-meadows-homes.webp',
+      image: '/images/project/lotusmeadows/configuration/building.webp',
+      sketch: '/images/project/lotusmeadows/configuration/building-lines.svg',
       imageAlt: 'Infinium Lotus Meadows villas and apartments',
       homes: [
-        { type: '3 BHK · Villa', area: '2,247 sq.ft.' },
-        { type: '4 BHK · Villa', area: '3,363 sq.ft.' },
-        { type: '2 BHK · Apartment', area: '1,380 sq.ft.' },
-        { type: '3 BHK · Apartment (Sold out)', area: '2,431 sq.ft.' },
+        { type: '3 BHK · Villa', area: '2,247 sq.ft.', price: 'Rs.2.59 Crs Onwards*' },
+        { type: '4 BHK · Villa', area: '3,363 sq.ft.', price: 'Rs.2.75 Crs Onwards*' },
+        { type: '2 BHK · Apartment', area: '1,380 sq.ft.', price: 'Rs.99 Lacs Onwards*' },
+        { type: '3 BHK · Apartment', area: '2,431 sq.ft.', soldOut: true },
       ],
       brochureLabel: 'DOWNLOAD PROJECT BROCHURE ↗',
-      brochureHref: 'https://infiniumrealty.com/lotus-final-e-brochure.pdf',
+      brochureHref: 'brochure/lotusmeadows.pdf',
     },
 
-    amenities: {
-      eyebrow: 'LIFESTYLE & AMENITIES',
-      title: 'Made for every moment.',
-      image: '/images/projects/infinium-lotus-meadows-amenities.webp',
-      imageAlt: 'Infinium Lotus Meadows lifestyle and amenities',
-      visualLabel: 'OFFICIAL PROJECT VISUAL',
-      amenities: [
-        { title: '10,000 sq.ft. clubhouse' },
-        { title: 'Gym, aerobics lounge & mini theatre' },
-        { title: 'Cricket turf, mini soccer & pickleball' },
-        { title: 'Business centre & indoor games' },
-        { title: 'KOI pond & lotus plaza' },
-        { title: 'Rock climbing wall & thematic garden' },
+    specifications: {
+      eyebrow: 'SPECIFICATIONS',
+      title: 'Every detail,\nspecified.',
+      groups: [
+        {
+          label: 'Villas',
+          categories: [
+            {
+              title: 'Structure',
+              rows: [
+                r('Floors', 'Ground + 1st floor'),
+                r('Structure system', 'RCC Framed Structure – Earthquake resistant (seismic compliant – Zone 3)'),
+                r('Masonry', '200mm external walls & 100mm internal walls with solid blocks'),
+                r('Floor to Floor Height', '3150 mm'),
+                r('ATT', 'Anti-termite treatment will be provided'),
+              ],
+            },
+            {
+              title: 'Floor Finishes',
+              rows: [
+                r('Living & Dining', 'Premium range 1800mm x 1200mm vitrified tiles'),
+                r('Bedrooms & Kitchen', 'Premium range 1200mm x 600mm vitrified tiles'),
+                r('Outdoor Deck Area', 'Wood finish deck tiles'),
+                r('Balconies, Toilets & Utility', 'Anti-skid tiles'),
+                r('Car Park', 'Durable parking tiles'),
+                r('Open Terrace', 'Weather resistant pressed clay tiles'),
+              ],
+            },
+            {
+              title: 'Wall & Ceiling Finishes',
+              rows: [
+                r('Internal Walls & Ceilings', '2 coats of putty, 1 coat of primer & 2 coats of premium emulsion paint'),
+                r('Exterior & Elevation', 'Weather resistant texture finish'),
+                r('Bathrooms', 'Wall dado – upto 2100mm from FFL'),
+              ],
+            },
+            {
+              title: 'Kitchen',
+              rows: [
+                r('Electrical Provision', 'For mixer / grinder, refrigerator, chimney, hob and oven'),
+                r('Others', 'Open kitchen only walls & electrical/plumbing provisions'),
+              ],
+            },
+            {
+              title: 'Utility',
+              rows: [
+                r('Sink Area', 'Polished granite slab with wall dado, SS sink with drain board and sink faucet of reputed brands'),
+                r('Electrical Provision', 'For dishwasher, RO purifier and washing machine'),
+                r('Plumbing Provision', 'For sink faucet, dish washer, RO purifier and washing machine'),
+              ],
+            },
+            {
+              title: 'Staircase',
+              rows: [r('Staircase', 'Granite flooring, MS handrails with wooden top')],
+            },
+            {
+              title: 'Bathroom',
+              rows: [
+                r('CP & Sanitary Fixtures', 'Premium brands – American Standard / Jaquar / equivalent'),
+                r('Master Bathroom', 'Rain shower, countertop washbasin'),
+                r('Cistern', 'GEBERIT Tanks & Concealed Cisterns'),
+              ],
+            },
+            {
+              title: 'Doors',
+              rows: [
+                r('Main Door', 'Teak wood frame with designer veneer shutter. Secure digital door lock with 4 operation modes'),
+                r('Bedroom Doors', 'Seasoned wood frame with designer shutters. Yale / equivalent door hardware'),
+                r('Bathroom Doors', 'Water proof doors'),
+                r('External Doors', 'Weather proof & secure doors'),
+              ],
+            },
+            {
+              title: 'Windows & French Doors',
+              rows: [
+                r('Windows', 'UPVC windows'),
+                r('French Doors', 'UPVC frame & shutters'),
+                r('Ventilators', 'UPVC with louvered glass panes'),
+              ],
+            },
+            {
+              title: 'Electrical Fixtures & Fittings',
+              rows: [
+                r('Power Supply', '3 phase power supply'),
+                r('Safety Devices', 'MCB, ELCB & DB (ABB / Legrand or equivalent)'),
+                r('Cables / Wires', 'Fire retardant low smoke (FRLS) Copper wires – Polycab / Havells / equivalent brands'),
+                r('Switches & Sockets', 'APP / legrand / equivalent'),
+                r('Air Conditioner Points', 'Split AC electrical points for living & bedrooms'),
+                r('DTH / TV Points', 'DTH point in living & master bedroom'),
+                r('Power Backup', 'UPS provision will be provided'),
+              ],
+            },
+            {
+              title: 'Additional Features',
+              rows: [
+                r('Internet Fiber to Home', 'Provision in living room'),
+                r('External Gas Provision', 'Piped Gas – External gas storage with concealed pipe line into kitchen'),
+                r('Solar Water Heater', 'Solar water heater for all villas (100L)'),
+                r('Landscaping', 'External hard / soft landscaping'),
+              ],
+            },
+          ],
+        },
+        {
+          label: 'Apartments',
+          categories: [
+            {
+              title: 'Structure',
+              rows: [
+                r('Floors', 'Stilt + 5 floors'),
+                r('Structure System', 'RCC Framed Structure – Earthquake resistant (Seismic compliant – Zone 3)'),
+                r('Masonry', '200mm external walls & 100mm internal walls with AAC blocks'),
+                r('Floor to Floor Height', '3000mm'),
+                r('ATT', 'Anti-Termite Treatment Will be provided'),
+              ],
+            },
+            {
+              title: 'Floor Finishes',
+              rows: [
+                r('Living, Dining, Kitchen & Bedrooms', 'Premium range 1200mm x 600mm vitrified tiles'),
+                r('Toilets, Balcony & Utility', 'Anti-skid tiles'),
+                r('Common Areas / Corridor', 'Granite & anti-skid tiles'),
+                r('Staircase', 'Granite flooring with MS handrails'),
+                r('Terrace', 'Weather resistant pressed clay tile'),
+              ],
+            },
+            {
+              title: 'Wall & Ceiling Finishes',
+              rows: [
+                r('Internal Walls & Ceiling', '2 coats of putty, 1 coat of primer & 2 coats of premium emulsion paint'),
+                r('Exterior & Elevation', 'Weather resistant texture finish'),
+              ],
+            },
+            {
+              title: 'Kitchen',
+              rows: [
+                r('Electrical Provision', 'For mixer/grinder, refrigerator, chimney, hob and oven'),
+                r('Others', 'Open kitchen only walls & electrical/plumbing provisions'),
+              ],
+            },
+            {
+              title: 'Utility',
+              rows: [
+                r('Sink Area', 'Polished granite slab with wall dado, SS sink with drain board and sink faucet of reputed brands'),
+                r('Electrical Provision', 'For dishwasher, RO purifier, and washing machine'),
+                r('Plumbing Provision', 'For sink faucet, dish washer, RO purifier and washing machine'),
+              ],
+            },
+            {
+              title: 'Bathroom',
+              rows: [
+                r('Sanitary Fixtures & CP Fittings', 'Premium brands – Jaquar / American Standard / Equivalent'),
+                r('Inner Pipelines', ['Concealed CPVC pipe lines', 'UPVC for other plumbing lines', 'PVC line for underground drainage']),
+                r('Wall Dado', 'Up to 2100mm from finished floor level'),
+                r('Others', 'Geyser and exhaust provisions'),
+              ],
+            },
+            {
+              title: 'Doors',
+              rows: [
+                r('Main Door', 'Teak wood frame with designer veneer shutter. Secure digital door lock with 4 operation modes'),
+                r('Bedroom Doors', 'Seasoned wood frame with designer shutters'),
+                r('Bathroom Doors', 'Waterproof doors'),
+              ],
+            },
+            {
+              title: 'Windows & French Doors',
+              rows: [
+                r('Windows', 'UPVC windows with toughened glass'),
+                r('French Doors', 'UPVC frame & shutters with toughened glass'),
+                r('Ventilators', 'UPVC frames with louvered glass panes'),
+              ],
+            },
+            {
+              title: 'Electrical Fixtures & Fittings',
+              rows: [
+                r('Power Supply', '3 phase power supply'),
+                r('Safety Devices', 'MCB, ELCB & DB (ABB / Legrand or equivalent)'),
+                r('Cables / Wires', 'Fire Retardant Low Smoke (FRLS) copper wires – Polycab / Havells / equivalent'),
+                r('Switches & Sockets', 'ABB / Legrand / equivalent'),
+                r('Air Conditioner', 'Split AC electrical points for living & bedrooms'),
+                r('DTH / TV Points', 'DTH point in living & master bedroom'),
+                r('Power Backup', 'Complete power backup for lighting & fans'),
+              ],
+            },
+            {
+              title: 'Additional Features',
+              rows: [
+                r('Internet Fiber to Home', 'Provision in living room'),
+                r('Drinking Water', 'Water treatment plant provided'),
+                r('Sewage Treatment', 'Sewage Treatment Plant with ultra filters'),
+                r('Safety & Security', [
+                  '24x7 surveillance with CCTV in all common areas',
+                  'Automated secure boom barriers with tag/App-based controls',
+                  'Secure site compound with gate',
+                ]),
+                r('Driveway', 'Interlocking paver blocks'),
+                r('Power Back-up', '100% power backup for all common areas'),
+                r('Lifts', 'Automatic lifts – Johnson / equivalent'),
+              ],
+            },
+          ],
+        },
       ],
     },
+amenities: {
+  eyebrow: 'LIFESTYLE & AMENITIES',
+  title: 'Made for every moment.',
+  headline: '50+ Amenities',
+  slides: [
+    { name: 'Gym', image: '/images/projects/lotusmeadows/amenities/4gym.jpg' },
+    { name: 'Indoor Games', image: '/images/projects/lotusmeadows/amenities/7indoor-game.jpg' },
+    { name: 'Kids Play Area', image: '/images/projects/lotusmeadows/amenities/10kids-play-area.jpg' },
+    { name: 'AV Room', image: '/images/projects/lotusmeadows/amenities/1av-room.jpg' },
+    { name: 'Multipurpose Hall', image: '/images/projects/lotusmeadows/amenities/2multipurpose-hall.jpg' },
+    { name: 'Outdoor Gym', image: '/images/projects/lotusmeadows/amenities/6outer-gym.jpg' },
+    { name: 'Herbal Garden', image: '/images/projects/lotusmeadows/amenities/16herbal-garden.jpg' },
+    { name: 'Party Lawn', image: '/images/projects/lotusmeadows/amenities/12party-lawn.jpg' },
+    { name: 'Mini Soccer', image: '/images/projects/lotusmeadows/amenities/11minisoccer.jpg' },
+    { name: 'Yoga Room', image: '/images/projects/lotusmeadows/amenities/5yoga-room.jpg' },
+  ],
+  groups: [
+    {
+      title: 'Indoor',
+      items: [
+        'Indoor Gym', 'Multipurpose Hall', 'Mini Theatre', 'Indoor Games Room',
+        'Aerobics Lounge', 'Business Centre', 'Laundry Room', 'Grocery Room',
+      ],
+    },
+    {
+      title: 'Outdoor',
+      items: [
+        'Arrival Plaza with Shade Structure', 'Bus Pickup Zone', 'KOI Pond', 'Lotus Leaf Structure',
+        'Pedestrian Pathway', 'Outdoor Gym', 'Sculpture Court', "Kid's Play Area",
+        'Outdoor Board Games', 'Rock Climbing Wall', 'Herb Garden', "Elder's Court", 'Mini Soccer',
+        'Cricket Turf', 'Badminton Court', 'Pickle Ball Court', 'Stage with Feature Wall',
+        'Lotus Plaza', 'Multi-Level Deck', 'Thematic Garden', 'Reflexology Path', 'Stepped Seating',
+        'Screen Wall', 'Floor Games', 'Party Lawn', 'BBQ Area', 'Clubhouse Plaza',
+        'Outdoor Dining Deck', 'Party Terrace', 'Mound with Sculpture', 'Trampoline',
+      ],
+    },
+    {
+      title: 'Services & Security',
+      items: [
+        'EV Charging point', 'Rest Room for maids and drivers', 'Rainwater harvesting',
+        'Water softening plant', 'Sewage treatment plant', 'CCTV surveillance', '24x7 security',
+        'Intercom', 'Outdoor landscape', 'Well defined driveway', 'App based entry/exit controls',
+        'Featured Lighting for Elevation', 'Power Backup for common areas', 'Visitors Parking',
+      ],
+    },
+  ],
+},
 
     neighbourhood: {
       eyebrow: 'THE NEIGHBOURHOOD',
@@ -379,7 +973,7 @@ export const projects: Project[] = [
       locationHref:
         'https://www.google.com/maps/search/?api=1&query=Infinium+Lotus+Meadows+Coimbatore',
       // Source: infiniumrealty.com/images/projects/lotus-meadows/location.jpg
-      mapImage: '/images/project/lotusmeadows/location/location.jpg',
+      mapImage: '/images/project/lotusmeadows/location/map.jpeg',
       mapImageAlt: 'Location map of Infinium Lotus Meadows, Saravanampatti, Coimbatore',
       mapEmbedUrl:
         'https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d3915.207211762496!2d76.9827986!3d11.0979289!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba8f7cd489f7353%3A0xc4b4439b9a84db70!2sInfinium%20Lotus%20Meadows!5e0!3m2!1sen!2sin!4v1752144951133!5m2!1sen!2sin',
@@ -393,38 +987,40 @@ export const projects: Project[] = [
         {
           title: 'Connectivity',
           items: [
-            {
-              text: 'Located 2 km from CHIL IT Park off Sathy Main Road, within 3.7 km from KGiSL, KCT Tech Park and Adithya Tech Park.',
-            },
-            {
-              text: 'Access to Sathy Main Road within a 4 km drive and access to Mettupalayam Main Road within 7 km drive.',
-            },
-            { text: '4 km from proposed Saravanampatti Metro Station.' },
+            { text: 'CHIL IT Park, off Sathy Main Road', distance: '2 km' },
+            { text: 'KGiSL, KCT Tech Park & Adithya Tech Park', distance: '3.7 km' },
+            { text: 'Sathy Main Road', distance: '4 km' },
+            { text: 'Proposed Saravanampatti Metro Station', distance: '4 km' },
+            { text: 'Mettupalayam Main Road', distance: '7 km' },
           ],
         },
         {
           title: 'Schools & Colleges',
           items: [
-            {
-              text: 'Coimbatore’s reputed schools and colleges including Lisieux CMI Public School, Camford International School, K’sirs School, KCT College, KGiSL, SNS & PPG Institutions.',
-            },
+            { text: 'Lisieux CMI Public School' },
+            { text: 'Camford International School' },
+            { text: 'K’sirs School' },
+            { text: 'KCT College' },
+            { text: 'KGiSL' },
+            { text: 'SNS & PPG Institutions' },
           ],
         },
         {
           title: 'Hospitals',
           items: [
-            {
-              text: 'Coimbatore’s reputed hospitals including KG Eye Hospital, Vimal Jyothi Hospital, Kumaran Hospital Center, Lotus Eye Hospital, KG Specialty Medical Centre, Surya Hospital.',
-            },
+            { text: 'KG Eye Hospital' },
+            { text: 'Vimal Jyothi Hospital' },
+            { text: 'Kumaran Hospital Center' },
+            { text: 'Lotus Eye Hospital' },
+            { text: 'KG Specialty Medical Centre' },
+            { text: 'Surya Hospital' },
           ],
         },
         {
           title: 'Shopping & Dining',
           items: [
-            { text: 'Prozone Mall within 7 km drive.' },
-            {
-              text: 'Close proximity to various educational institutions, hospitals, malls, and restaurants.',
-            },
+            { text: 'Prozone Mall', distance: '7 km' },
+            { text: 'Educational institutions, hospitals, malls and restaurants close by' },
           ],
         },
       ],
@@ -439,7 +1035,7 @@ export const projects: Project[] = [
       eyebrow: 'INFINIUM CENTRAL 16 / ONGOING',
       title: 'Live where\nlegends were made.',
       location: 'RAMANATHAPURAM · TRICHY ROAD',
-      visualLabel: 'OFFICIAL PROJECT VISUAL',
+      // visualLabel: 'OFFICIAL PROJECT VISUAL',
       bhkText: '4 BHK ultra luxurious villas',
     },
 
@@ -461,27 +1057,145 @@ export const projects: Project[] = [
       eyebrow: 'THE HOMES',
       title: 'Sixteen villas.\nSixteen families.',
       image: '/images/projects/infinium-central-16-homes.webp',
+      sketch: '/images/project/central16/homes/building-lines.svg',
       imageAlt: 'Infinium Central 16 villas',
-      homes: [{ type: '4 BHK · Villa · 7.4 to 9.4 cents', area: '3,600 to 4,300 sq.ft.' }],
+      homes: [
+        {
+          type: '4 BHK · Villa',
+          landArea: '7.4 to 9.4 cents',
+          area: '3,600 to 4,300 sq.ft.',
+          price: 'Rs.5.5 Crs* (All Inclusive + Registration)',
+        },
+      ],
       brochureLabel: 'DOWNLOAD PROJECT BROCHURE ↗',
-      brochureHref: 'https://infiniumrealty.com/Central_16_Brochure.pdf',
+      brochureHref: '/brochure/central16.pdf',
+    },
+
+    specifications: {
+      eyebrow: 'SPECIFICATIONS',
+      title: 'Crafted,\nto the last detail.',
+      groups: [
+        {
+          label: 'Villas',
+          categories: [
+            {
+              title: 'Structure',
+              rows: [
+                r('Floors', 'Ground + 1ST Floor (2nd Floor in Villa 6 & 7)'),
+                r('Structure system', 'RCC Framed Structure – Earthquake resistant (Seismic compliant - Zone 3)'),
+                r('Masonry', '200mm external walls & 100mm internal walls'),
+                r('Floor to Floor Height', '3250 mm (incl. slab)'),
+                r('ATT', 'Anti-termite treatment will be provided'),
+              ],
+            },
+            {
+              title: 'Floor Finishes',
+              rows: [
+                r('Living / Dining / Foyer & Staircase', 'Marble flooring'),
+                r('Master bedroom', 'Wooden flooring'),
+                r('Other Bedrooms & Kitchen', 'Vitrified Tiles (1200mm x 1200mm)'),
+                r('Bathroom', 'Anti-skid Ceramic tile'),
+                r('Outdoors / Car Park / 1st floor Terrace', 'Anti-skid tile'),
+                r('Open Terrace - 2nd floor', 'Weather resistant pressed clay tile'),
+              ],
+            },
+            {
+              title: 'Wall & Ceiling Finishes',
+              rows: [
+                r('Internal Walls & Ceilings', '2 Coats of Putty, 1 Coat of Primer & 2 Coats of Premium Emulsion Paint'),
+                r('Exterior Walls', 'Designer Texture finish – As per Architect’s design intent'),
+                r('Bathroom', 'Wall dado - 2285 mm from FFL'),
+              ],
+            },
+            {
+              title: 'Kitchen / Utility',
+              rows: [
+                r('Electrical Provision', 'One point each for Refrigerator, Hob, Chimney, Water Purifier, Washing machine and Dish washer'),
+                r('Plumbing Provision', 'One point each for Sink faucet, Water Purifier, Washing machine & Dish Washer'),
+                r('Others', 'Open Kitchen & Utility (Counter Top, Wall Dado, Sink & Sink faucet – Not part of standard specifications)'),
+              ],
+            },
+            {
+              title: 'Handrail Finish',
+              rows: [r('Staircase', 'MS Handrails with Wooden handle as per architect’s design')],
+            },
+            {
+              title: 'Bathroom',
+              rows: [
+                r('Sanitary Fixtures', 'American Standard / Kohler (or) equivalent'),
+                r('CP Fittings', 'Grohe / Kohler (or) equivalent'),
+                r('Master Bathroom', 'Rain Shower, Glass Shower Partition, Counter Washbasin and Concealed Cistern'),
+                r('Other Bathrooms', 'Multi-flow Shower, Counter Washbasin and Concealed Cistern'),
+              ],
+            },
+            {
+              title: 'Doors',
+              rows: [
+                r('Main Door', '1200mm x 2400mm - Teak Wood Frame with Double side veneer finish shutter with Digital Door lock. Ironmongeries like hinges, tower bolt, door stopper of Yale/Dorma equivalent brands.'),
+                r('Bedroom Doors', '1000mm x 2285mm - First quality seasoned Wood Frame with Double side veneer finish shutter with Yale/Dorma or equivalent quality door hardware'),
+                r('Bathroom Doors', '2285mm High – Waterproof Frame & shutter'),
+                r('Other External Doors', '2285mm High - Waterproof Frame & shutter (or) external Steel door with elegant wood finish'),
+              ],
+            },
+            {
+              title: 'Windows & French Doors',
+              rows: [
+                r('Windows', 'Aluminium / UPVC windows with see-through Plain Glass & MS Grill'),
+                r('French Doors', 'Aluminium / UPVC Doors with Toughened glass without Grills'),
+                r('Ventilators', 'Aluminium / UPVC with Suitable louvered Glass Panels & MS Grill'),
+              ],
+            },
+            {
+              title: 'Electrical Fixtures & Fittings',
+              rows: [
+                r('Power Supply', '3 Phase power supply will be provided'),
+                r('Safety Devices', 'MCB, ELCB & DB of Honeywell / Schneider (or) equivalent brands'),
+                r('Cables / Wires', 'Fire Retardant Low Smoke (FRLS) copper wires of Finolex / Polycab (or) equivalent brands'),
+                r('Switches & Sockets', 'Modular Switches and Sockets - Honeywell / Schneider (or) equivalent brands'),
+                r('Air Conditioner Points', 'Split AC points will be provided for Living, Family, Home theatre & all bedrooms (Electrical & Core-Cutting provision Only – Does not involve copper piping)'),
+                r('DTH / TV Points', 'DTH / TV Point will be given in Living, Home theatre & Master Bedroom'),
+                r('Power Backup', 'Electrical provision for domestic UPS / Inverter (Wiring & conduit provision for Lighting & Fan Points)'),
+              ],
+            },
+            {
+              title: 'Additional Features',
+              rows: [
+                r('Intercom Point', 'Provision will be given in Living Room & Master Bedroom'),
+                r('External Gas Bunk', 'External Gas Bunk provision with concealed pipe line into Kitchen'),
+                r('Solar water heater', '200 litres Solar Water Heater for all villas'),
+                r('Landscaping', 'Suitable External hard / soft Landscaping as per architect’s design'),
+              ],
+            },
+          ],
+        },
+      ],
     },
 
     amenities: {
-      eyebrow: 'LIFESTYLE & AMENITIES',
-      title: 'Private, and well served.',
-      image: '/images/projects/infinium-central-16-amenities.webp',
-      imageAlt: 'Infinium Central 16 lifestyle and amenities',
-      visualLabel: 'OFFICIAL PROJECT VISUAL',
-      amenities: [
-        { title: 'Private home theatre' },
-        { title: 'Clubhouse & party hall' },
-        { title: 'Gym & indoor games room' },
-        { title: 'Landscaped private deck' },
-        { title: 'Smart home features' },
-        { title: 'Barbeque station & aroma garden' },
+  eyebrow: 'LIFESTYLE & AMENITIES',
+  title: 'Private, and well served.',
+  headline: '16 Amenities, one private garden per villa',
+  slides: [
+    { name: 'Club House', image: '/images/projects/central16/Amenities/1. Clubhouse.jpg' },
+    { name: 'Party Hall', image: '/images/projects/central16/Amenities/2. Party Hall.jpg' },
+    { name: 'Games Room', image: '/images/projects/central16/Amenities/3. Games room.jpg' },
+    { name: 'Gym', image: '/images/projects/central16/Amenities/4. Gym.jpg' },
+  ],
+  groups: [
+    { title: 'Indoor', items: ['Party hall', 'Indoor gym', 'Indoor games room'] },
+    { title: 'Outdoor', items: ['Barbeque station', 'Aroma garden', 'Private Garden'] },
+    {
+      title: 'Services & Security',
+      items: [
+        'Rainwater harvesting', 'UG sump with water softening plant', 'CCTV surveillance',
+        '24x7 security', 'Intercom', 'Outdoor landscape', 'Well-defined driveway',
+        'App-based entry/exit controls', 'Common area & compound wall lighting',
+        'Solar water heaters for every villa',
       ],
     },
+  ],
+},
+
 
     neighbourhood: {
       eyebrow: 'THE NEIGHBOURHOOD',
@@ -493,7 +1207,7 @@ export const projects: Project[] = [
         'https://www.google.com/maps/search/?api=1&query=Infinium+Central+16+Ramanathapuram+Coimbatore',
       // Source: infiniumrealty.com/images/projects/central-16/location-map.jpg
       // The source page has no Google Maps embed for this project.
-      mapImage: '/images/project/central16/location/location-map.jpg',
+      mapImage: '/images/project/central16/location/map.png',
       mapImageAlt: 'Location map of Infinium Central 16, Ramanathapuram, Coimbatore',
       quickFacts: [
         { value: '2 min', label: 'OFF TRICHY ROAD' },
@@ -505,37 +1219,42 @@ export const projects: Project[] = [
         {
           title: 'Connectivity',
           items: [
-            {
-              text: 'Located 2 mins off Trichy Road, within 5 mins drive from Singanallur Junction, Ramanathapuram Junction & 10 mins to Race Course.',
-            },
-            {
-              text: 'Access to important highways including Salem-Kochi Highway and Ukkadam Pollachi bypass within 10 to 15 minutes.',
-            },
-            { text: '10 minutes to CBE railway station and 20 minutes to International Airport.' },
+            { text: 'Trichy Road', distance: '2 min' },
+            { text: 'Singanallur & Ramanathapuram Junctions', distance: '5 min' },
+            { text: 'Race Course', distance: '10 min' },
+            { text: 'CBE Railway Station', distance: '10 min' },
+            { text: 'Salem-Kochi Highway & Ukkadam Pollachi Bypass', distance: '10–15 min' },
+            { text: 'Coimbatore International Airport', distance: '20 min' },
           ],
         },
         {
           title: 'Schools',
+          note: '5–10 min drive',
           items: [
-            {
-              text: 'Coimbatore’s reputed schools including Alvernia, Carmel Garden, SSVM, BVM Global, Perks, St. Francis, St. Joseph’s and many more within 5 to 10 minutes.',
-            },
+            { text: 'Alvernia' },
+            { text: 'Carmel Garden' },
+            { text: 'SSVM' },
+            { text: 'BVM Global' },
+            { text: 'Perks' },
+            { text: 'St. Francis' },
+            { text: 'St. Joseph’s' },
           ],
         },
         {
           title: 'Hospitals',
+          note: '10–15 min drive',
           items: [
-            {
-              text: 'Coimbatore’s reputed hospitals including Gem Hospital, Kidney Centre, PSG Hospitals, Child Trust Hospital and many more within 10 to 15 minutes.',
-            },
+            { text: 'Gem Hospital' },
+            { text: 'Kidney Centre' },
+            { text: 'PSG Hospitals' },
+            { text: 'Child Trust Hospital' },
           ],
         },
         {
           title: 'Around the Villas',
           items: [
-            {
-              text: 'Close proximity to various schools, hospitals, Coimbatore Smart City Lakes and restaurants.',
-            },
+            { text: 'Coimbatore Smart City Lakes' },
+            { text: 'Schools, hospitals and restaurants close by' },
           ],
         },
       ],
@@ -551,7 +1270,7 @@ export const projects: Project[] = [
       eyebrow: 'INFINIUM CRIMSON CREST / COMPLETED',
       title: 'Elevate to an\nastounding lifestyle.',
       location: 'PEELAMEDU · COIMBATORE',
-      visualLabel: 'OFFICIAL PROJECT VISUAL',
+      // visualLabel: 'OFFICIAL PROJECT VISUAL',
       bhkText: '2 & 3 BHK apartments',
     },
 
@@ -573,30 +1292,165 @@ export const projects: Project[] = [
       eyebrow: 'THE HOMES',
       title: 'Spacious, by design.',
       image: '/images/projects/infinium-crimson-crest-homes.webp',
+      sketch: '/images/project/crimson/homes/building-lines.svg',
       imageAlt: 'Infinium Crimson Crest apartments',
       homes: [
-        { type: '2 BHK · Apartment', area: '1,225 sq.ft.' },
-        { type: '3 BHK · Apartment', area: '1,520 sq.ft.' },
+        { type: '2 BHK · Apartment', area: '1,225 sq.ft.', soldOut: true },
+        { type: '3 BHK · Apartment', area: '1,520 sq.ft.', soldOut: true },
       ],
       brochureLabel: 'DOWNLOAD PROJECT BROCHURE ↗',
-      brochureHref: 'https://infiniumrealty.com/Infinium-crimson-crest-brochure.pdf',
+      brochureHref: '/brochure/crimson.pdf',
     },
 
-    amenities: {
-      eyebrow: 'LIFESTYLE & AMENITIES',
-      title: 'A clubhouse, and then some.',
-      image: '/images/projects/infinium-crimson-crest-amenities.webp',
-      imageAlt: 'Infinium Crimson Crest lifestyle and amenities',
-      visualLabel: 'OFFICIAL PROJECT VISUAL',
-      amenities: [
-        { title: 'Swimming pool & kids pool' },
-        { title: 'Mini theatre & party hall' },
-        { title: 'Gym & game room' },
-        { title: 'Badminton court & turf' },
-        { title: 'Rock climbing wall & trampoline' },
-        { title: 'Yoga deck & meditation lawn' },
+    specifications: {
+      eyebrow: 'SPECIFICATIONS',
+      title: 'A higher standard,\nspecified.',
+      groups: [
+        {
+          label: 'Apartments',
+          categories: [
+            {
+              title: 'Structure',
+              rows: [
+                r('Floors', 'Basement + Ground + 5 Floors'),
+                r('Structure system', 'RCC Framed Structure with isolated footing-Earthquake resistant (Seismic compliant-Zone 3)'),
+                r('Masonry', '200mm external walls & 100mm internal walls'),
+                r('Floor to Floor Height', '2950 mm (incl. slab)'),
+                r('ATT', 'Anti-termite treatment will be provided'),
+              ],
+            },
+            {
+              title: 'Floor Finishes',
+              rows: [
+                r('Living, Dining, Kitchen, Bedrooms', '600x600 mm premium vitrified tiles'),
+                r('Toilets, Balcony & Utility', 'Anti-skid Ceramic tile'),
+                r('Common Areas', 'Anti-skid Ceramic tile'),
+                r('Staircase', 'Granite flooring with MS handrails'),
+                r('Terrace', 'Weather resistant pressed clay tile'),
+              ],
+            },
+            {
+              title: 'Wall & Ceiling Finishes',
+              rows: [
+                r('Living, Dining, Bedrooms', '2 Coats of Putty, 1 Coat of Primer & 2 Coats of Premium Emulsion Paint'),
+                r('Exterior Walls', 'As per Architect’s design intent'),
+              ],
+            },
+            {
+              title: 'Kitchen / Utility',
+              rows: [
+                r('Counter Top', 'Polished granite slab of 600 mm width at 860 mm height from the finished floor level'),
+                r('Wall Dado', 'Wall tiles for 600 mm height from counter top'),
+                r('Electrical Provision', 'One point each for Mixer / Grinder, Refrigerator and Oven'),
+                r('Plumbing Provision', 'One point each for Sink faucet and Water Purifier'),
+                r('Others', ['Provision for chimney', 'Leading good quality brand SS sink with drain board and sink faucet']),
+              ],
+            },
+            {
+              title: 'Bathroom',
+              rows: [
+                r('Sanitary Fixtures & CP Fittings', 'Top Brands Jaquar/American Standard equivalent'),
+                r('Inner pipe lines', ['Concealed CPVC pipe lines', 'UPVC for other plumbing lines', 'PVC line for underground drainage']),
+                r('Wall Dado', "Wall tiles up to 7' height from Finished Floor Level"),
+                r('Others', 'Provision for exhaust will be provided in all bathrooms, electrical provision for shaver / hair dryer, geyser and exhaust fan inside the bathrooms will be provided'),
+              ],
+            },
+            {
+              title: 'Doors',
+              rows: [
+                r('Main Door', "Seasoned wood frame with designer shutter of 7' height with stylish inlay and Digital door lock with smart access features"),
+                r('Bedroom Doors', "Seasoned wood frame with designer shutter/FRP Door of 7' height with leading good quality locks, handles & door stopper"),
+                r('Bathroom Doors', 'Waterproof Doors'),
+              ],
+            },
+            {
+              title: 'Windows & French Doors',
+              rows: [
+                r('Windows', 'UPVC/Aluminium windows'),
+                r('French Doors', 'UPVC/Aluminium frame & shutters'),
+                r('Ventilators', 'UPVC/Aluminium frames'),
+              ],
+            },
+            {
+              title: 'Electrical Fixtures & Fittings',
+              rows: [
+                r('Power Supply', '3 Phase power supply will be provided'),
+                r('Safety Devices', 'MCB, ELCB & DB of leading brands'),
+                r('Cables / Wires', 'Fire Retardant Low Smoke (FRLS) copper wires of leading brands (Finolex/Havells/Equivalent)'),
+                r('Switches & Sockets', 'Leading brands (Honeywell/Schneider/Equivalent)'),
+                r('Air Conditioner Points', 'Split AC points will be provided for master bedroom and living only (electrical & core-cutting only)'),
+                r('DTH / TV Points', 'DTH point will be given in living/ dining and Master bedroom'),
+                r('Power Backup', 'Power backup for all homes (500 W)'),
+              ],
+            },
+            {
+              title: 'Additional Features',
+              rows: [
+                r('Intercom Point', 'Provision will be given in Living Room'),
+                r('Internet/FTTH Provision', 'Provision will be given in Living Room'),
+                r('Drinking Water', 'Centralized UG Sump with Water Treatment Plant'),
+                r('Sewage Treatment', 'Centralized STP'),
+                r('Rain Water', 'Rain Water Harvesting planned'),
+                r('Safety', '24x7 Surveillance with CCTV across all common areas'),
+                r('Security', 'Security Booth at the entrance / Entry & exit controlled using mobile app'),
+                r('Compound Wall', 'All around site periphery fenced with compound wall with entry / exit gates'),
+                r('Landscape', "External landscape as per Architect's design intent"),
+                r('Common Amenities Power Backup', '100% power back-up for all common areas, services & amenities'),
+                r('Lifts', 'Automatic lifts with safety features from top brand'),
+              ],
+            },
+          ],
+        },
       ],
     },
+amenities: {
+  eyebrow: 'LIFESTYLE & AMENITIES',
+  title: 'A clubhouse, and then some.',
+  headline: '40+ Lifestyle Amenities & 15,000 sq.ft. Grand Club House',
+  slides: [
+    { name: 'Party Dining', image: '/images/projects/crimson/Party-Dining.jpg' },
+    { name: 'Outdoor Gym', image: '/images/projects/crimson/Outdoor-Gym.jpg' },
+    { name: 'Indoor Games', image: '/images/projects/crimson/Indoor-Game.jpg' },
+    { name: 'Badminton Court', image: '/images/projects/crimson/Badminton-Court.jpg' },
+    { name: 'Gym', image: '/images/projects/crimson/Gym.jpg' },
+    { name: 'Turf', image: '/images/projects/crimson/Multipurpose-court.jpg' },
+    { name: 'Party Hall', image: '/images/projects/crimson/amenities/Multipurpose-Hall.jpg' },
+    { name: 'Swimming Pool', image: '/images/projects/crimson/amenities/Swimming-Pool.jpg' },
+    { name: 'Sensory Floor Games', image: '/images/projects/amenities/crimson/Floor-Games.jpg' },
+    { name: 'Children’s Play Area', image: '/images/projects/amenities/crimson/Childrens-Play-Area.jpg' },
+    { name: 'Clubhouse', image: '/images/projects/crimson/amenities/Clubhouse.jpg' },
+    { name: 'Informal Seating', image: '/images/projects/crimson/amenities/Informal-Seating.jpg' },
+    { name: 'Outdoor Chess', image: '/images/projects/crimson/amenities/Chess.jpg' },
+    { name: 'Party Lawn', image: '/images/projects/crimson/amenities/Party-Lawn.jpg' },
+    { name: 'Vehicle Free Podium', image: '/images/projects/crimson/amenities/Vehicle-Free-Podium.jpg' },
+    { name: 'Toddler’s Park', image: '/images/projects/crimson/amenities/Toddler\'s-Park.jpg' },
+    { name: 'Dining Deck', image: '/images/projects/crimson/Dining-Deck.jpg' },
+    { name: 'AV Room', image: '/images/projects/crimson/Theatre-Room.jpg' },
+  ],
+  groups: [
+    { title: 'Indoor', items: ['Gym', 'Game Room', 'Mini Theatre', 'Party Hall', 'Business Center'] },
+    {
+      title: 'Outdoor',
+      items: [
+        'Swimming Pool', "Kid's Pool", 'Badminton Court', 'Turf', 'Outdoor gym',
+        'Children’s play area', 'Dining Deck', 'Pebble Bed', 'Yoga Deck', 'Meditation Lawn',
+        'Deck with Lounge Seating', 'Rooftop Barbeque Lawn', 'Trampoline', 'Rock Climbing Wall',
+        'Reflexology Pathway', 'Party Lawn', 'Croquet Court', 'Outdoor Stage with Feature Wall',
+        'Toddler’s Park', 'Outdoor Chess', 'Sensory Floor Game', 'Elder Plaza with Seater',
+        'Podium with Ample Seater and Greenery',
+      ],
+    },
+    {
+      title: 'Services & Security',
+      items: [
+        'Rest Room for maids and drivers', 'Rain water harvesting', 'Water softening plant',
+        'Sewage treatment plant', 'CCTV surveillance', '24*7 Security', 'Intercom',
+        'Outdoor Landscape', 'Well defined driveway', 'App based entry/exit controls',
+        'Featured Lighting for Elevation', 'Power Backup for all homes',
+      ],
+    },
+  ],
+},
 
     neighbourhood: {
       eyebrow: 'THE NEIGHBOURHOOD',
@@ -607,7 +1461,7 @@ export const projects: Project[] = [
       locationHref:
         'https://www.google.com/maps/search/?api=1&query=Infinium+Crimson+Crest+Coimbatore',
       // Source: infiniumrealty.com/images/projects/crimson/location-map1.jpg
-      mapImage: '/images/project/crimson/location/location-map1.jpg',
+      mapImage: '/images/project/crimson/location/map.jpg',
       mapImageAlt: 'Location map of Infinium Crimson Crest, Peelamedu, Coimbatore',
       // Note: this embed is the source site's own and opens zoomed out.
       mapEmbedUrl:
@@ -621,35 +1475,50 @@ export const projects: Project[] = [
         {
           title: 'Connectivity',
           items: [
-            {
-              text: 'Located 2 mins from TIDEL Park off Avinashi Road, within 5 mins from KMCH, Broadway Cinemas and Coimbatore International Airport.',
-            },
+            { text: 'TIDEL Park, off Avinashi Road', distance: '2 min' },
+            { text: 'KMCH', distance: '5 min' },
+            { text: 'Broadway Cinemas', distance: '5 min' },
+            { text: 'Coimbatore International Airport', distance: '5 min' },
           ],
         },
         {
-          title: 'Schools & Colleges',
+          title: 'Schools',
+          note: '5–10 min drive',
           items: [
-            {
-              text: 'Coimbatore’s reputed schools and colleges including Suguna Pips, Chandrakanthi Public School, Vidya Niketan School, RAK’s Pallikkodam, Rathinam International Public School, PSG Public School, PSG College of Art & Science, PSG College of Technology, PSGR Krishnammal, Coimbatore Institute of Technology, GRD School of Commerce, Coimbatore Medical College and many more within 5-to-10-minute drive.',
-            },
+            { text: 'Suguna Pips' },
+            { text: 'Chandrakanthi Public School' },
+            { text: 'Vidya Niketan School' },
+            { text: 'RAK’s Pallikkodam' },
+            { text: 'Rathinam International Public School' },
+            { text: 'PSG Public School' },
+          ],
+        },
+        {
+          title: 'Colleges',
+          note: '5–10 min drive',
+          items: [
+            { text: 'PSG College of Art & Science' },
+            { text: 'PSG College of Technology' },
+            { text: 'PSGR Krishnammal' },
+            { text: 'Coimbatore Institute of Technology' },
+            { text: 'GRD School of Commerce' },
+            { text: 'Coimbatore Medical College' },
           ],
         },
         {
           title: 'Hospitals',
+          note: '5–10 min drive',
           items: [
-            {
-              text: 'Coimbatore’s reputed hospitals including KMCH, Aravind Eye Hospital, PSG Hospitals, Royal Care and many more within 5-to-10-minute drive.',
-            },
+            { text: 'KMCH' },
+            { text: 'Aravind Eye Hospital' },
+            { text: 'PSG Hospitals' },
+            { text: 'Royal Care' },
           ],
         },
         {
           title: 'Shopping & Entertainment',
-          items: [
-            { text: 'Broadway Megaplex and Fun Republic Mall within 5-to-10-minute drive.' },
-            {
-              text: 'Close proximity to various colleges, hospitals, malls and restaurants.',
-            },
-          ],
+          note: '5–10 min drive',
+          items: [{ text: 'Broadway Megaplex' }, { text: 'Fun Republic Mall' }],
         },
       ],
     },
@@ -663,7 +1532,7 @@ export const projects: Project[] = [
       eyebrow: 'INFINIUM SKY 9 / COMPLETED',
       title: 'Your every\nwish, granted.',
       location: 'GOLDWINS · AVINASHI ROAD',
-      visualLabel: 'OFFICIAL PROJECT VISUAL',
+      // visualLabel: 'OFFICIAL PROJECT VISUAL',
       bhkText: '2 & 3 BHK apartments · Sold out',
     },
 
@@ -685,30 +1554,162 @@ export const projects: Project[] = [
       eyebrow: 'THE HOMES',
       title: 'Efficiently planned.',
       image: '/images/projects/infinium-sky-9-homes.webp',
+      sketch: '/images/project/sky9/homes/building-lines.svg',
       imageAlt: 'Infinium Sky 9 apartments',
       homes: [
-        { type: '2 BHK · Apartment (Sold out)', area: '827 to 1,105 sq.ft.' },
-        { type: '3 BHK · Apartment (Sold out)', area: '1,375 sq.ft.' },
+        { type: '2 BHK · Apartment', area: '827 to 1,105 sq.ft.', soldOut: true },
+        { type: '3 BHK · Apartment', area: '1,375 sq.ft.', soldOut: true },
       ],
       brochureLabel: 'DOWNLOAD PROJECT BROCHURE ↗',
-      brochureHref: 'https://infiniumrealty.com/SKY-9-E-BROCHURE.pdf',
+      brochureHref: '/brochure/sky-9.pdf',
+    },
+
+    specifications: {
+      eyebrow: 'SPECIFICATIONS',
+      title: 'Efficiently planned,\nwell specified.',
+      groups: [
+        {
+          label: 'Apartments',
+          categories: [
+            {
+              title: 'Structure',
+              rows: [
+                r('Floors', 'Basement + Stilt + 9 floors'),
+                r('Structure System', 'RCC Framed Structure with isolated footing - Earthquake resistant (Seismic compliant - Zone 3)'),
+                r('Masonry', '200mm external walls & 100mm internal walls'),
+                r('Floor to Floor Height', '2950 mm (incl. slab)'),
+                r('ATT', 'Anti-termite treatment will be provided'),
+              ],
+            },
+            {
+              title: 'Floor Finishes',
+              rows: [
+                r('Living & Dining, Bedrooms & Kitchen', '600 x 600 mm premium vitrified tiles'),
+                r('Toilets, Balcony & Utility', 'Anti-skid ceramic tile'),
+                r('Common Areas', 'Anti-skid ceramic tile'),
+                r('Staircase', 'Granite flooring with MS handrails'),
+                r('Terrace', 'Weather resistant pressed clay tile'),
+              ],
+            },
+            {
+              title: 'Wall & Ceiling Finishes',
+              rows: [
+                r('Living, Dining, Bedrooms', '2 coats of putty, 1 coat of primer & 2 coats of premium emulsion paint'),
+                r('Exterior Walls', "As per architect's design intent"),
+              ],
+            },
+            {
+              title: 'Kitchen / Utility',
+              rows: [
+                r('Counter Top', 'Polished granite slab of 600 mm width at 860 mm height from the finished floor level'),
+                r('Wall Dado', 'Wall tiles for 600 mm height from counter top'),
+                r('Electrical Provision', 'One point each for mixer / grinder, refrigerator, oven and washing machine'),
+                r('Plumbing Provision', 'One point each for sink faucet, water purifier and washing machine'),
+                r('Others', ['Provision for chimney', 'Provision for water purifier', 'Leading good quality brand SS sink with drain board and sink faucet']),
+              ],
+            },
+            {
+              title: 'Bathroom',
+              rows: [
+                r('Sanitary Fixtures & CP Fittings', 'Top brands Jaquar / American Standard / equivalent'),
+                r('Inner Pipe Lines', ['Concealed CPVC pipe lines', 'UPVC for other plumbing lines', 'PVC line for underground drainage']),
+                r('Wall Dado', "Wall tiles up to 7' height from finished floor level"),
+                r('Others', 'Provision for exhaust will be provided in all bathrooms, electrical provision for shaver/ hair dryer, geyser and exhaust fan'),
+              ],
+            },
+            {
+              title: 'Doors',
+              rows: [
+                r('Main Door', "Seasoned wood frame with designer shutter of 7' height with stylish inlay and digital door lock with smart access features"),
+                r('Bedroom Doors', "Seasoned wood frame with designer shutter / FRP door of 7' height with leading good quality locks, handles & door stopper"),
+                r('Bathroom Doors', 'Waterproof Doors'),
+              ],
+            },
+            {
+              title: 'Windows & French Doors',
+              rows: [
+                r('Windows', 'UPVC / Aluminium windows'),
+                r('French Doors', 'UPVC / Aluminium frame & shutters'),
+                r('Ventilators', 'UPVC / Aluminium frames'),
+              ],
+            },
+            {
+              title: 'Electrical Fixtures & Fittings',
+              rows: [
+                r('Power Supply', '3 Phase power supply will be provided'),
+                r('Safety Devices', 'MCB, ELCB & DB of leading brands'),
+                r('Cables / Wires', 'Fire Retardant Low Smoke (FRLS) copper wires of leading brands (Finolex / Havells / equivalent)'),
+                r('Switches & Sockets', 'Leading brands (Honeywell / Schneider / equivalent)'),
+                r('Air Conditioner Points', 'Split AC points will be provided for master bedroom and living only (electrical & core-cutting only)'),
+                r('DTH / TV Points', 'DTH point will be given in living / dining and Master bedroom'),
+                r('Power Backup', 'Power backup for all homes (500 W)'),
+              ],
+            },
+            {
+              title: 'Additional Features',
+              rows: [
+                r('Intercom Point', 'Provision will be given in living room'),
+                r('Internet / FTTH Provision', 'Provision will be given in Living Room'),
+                r('Drinking Water', 'Centralised UG Sump with Water Treatment Plant'),
+                r('Sewage Treatment', 'Centralized STP'),
+                r('Rainwater', 'Rainwater Harvesting planned'),
+                r('Safety', '24x7 Surveillance with CCTV across all common areas'),
+                r('Security', 'Security Booth at the entrance / entry & exit controlled using mobile app'),
+                r('Compound Wall', 'All around site periphery fenced with compound wall with entry / exit gates'),
+                r('Landscape', "External landscape as per Architect's design intent"),
+                r('Common Area Power Backup', '100% power back-up for all common areas, service & amenities'),
+                r('Lifts', 'Automatic lifts with safety features from top brand'),
+              ],
+            },
+          ],
+        },
+      ],
     },
 
     amenities: {
-      eyebrow: 'LIFESTYLE & AMENITIES',
-      title: 'Sky-high celebrations.',
-      image: '/images/projects/infinium-sky-9-amenities.webp',
-      imageAlt: 'Infinium Sky 9 lifestyle and amenities',
-      visualLabel: 'OFFICIAL PROJECT VISUAL',
-      amenities: [
-        { title: 'Swimming pool & kids pool' },
-        { title: 'Gym, yoga & aerobics rooms' },
-        { title: 'Mini theatre & party hall' },
-        { title: 'Football / cricket turf & badminton' },
-        { title: 'Walking & jogging track' },
-        { title: 'Business centre & rock climbing wall' },
+  eyebrow: 'LIFESTYLE & AMENITIES',
+  title: 'Sky-high celebrations.',
+  headline: '35 Amenities',
+  slides: [
+    { name: 'Gym', image: '/images/projects/sky9/Amenities/Gym.jpg' },
+    { name: 'Indoor Games Room', image: '/images/projects/sky9/Amenities/Indoor-Games-Room.jpg' },
+    { name: 'Indoor Kids Play Area', image: '/images/projects/sky9/Amenities/Indoor-Kids-Play-area.jpg' },
+    { name: 'Mini Theatre', image: '/images/projects/sky9/Amenities/Mini-Theatre.jpg' },
+    { name: 'Party Hall', image: '/images/projects/sky9/Amenities/Multipurpose-Hall.jpg' },
+    { name: 'Outdoor Gym', image: '/images/projects/sky9/Amenities/Outdoor-Gym.jpg' },
+    { name: 'Outdoor Kids Play Area', image: '/images/projects/sky9/Amenities/Outdoor Kids Play area.jpg' },
+    { name: 'Swimming Pool', image: '/images/projects/sky9/Amenities/Swimming-Pool.jpg' },
+    { name: 'Turf', image: '/images/projects/sky9/Amenities/Turf.jpg' },
+    { name: 'Yoga Room', image: '/images/projects/sky9/Amenities/Yoga.jpg' },
+  ],
+  groups: [
+    {
+      title: 'Indoor',
+      items: [
+        'Indoor Gym', 'Indoor Games Room', 'Indoor Kids Play Area', 'Mini Theatre', 'Party Hall',
+        'Yoga Room', 'Aerobics Room', 'Business Centre', 'Grocery Store', 'Ironing Space',
       ],
     },
+    {
+      title: 'Outdoor',
+      items: [
+        'Swimming Pool', 'Kids Pool', 'School Bus Bay', 'Walking & Jogging Track',
+        'Turf (Football / Cricket)', 'Badminton Court', 'Elders Plaza', 'Rock Climbing Wall',
+        "Outdoor Children's Play Area", 'Trampoline', 'Entry Plaza with Seater',
+        'Water Feature Wall', 'Outdoor Gym',
+      ],
+    },
+    {
+      title: 'Services & Security',
+      items: [
+        'Restroom for Househelp and Drivers', 'Rainwater Harvesting', 'Sewage Treatment Plant',
+        'Water Softening Plant', 'CCTV Surveillance', '24x7 Security', 'Intercom',
+        'Outdoor Landscape', 'Well-defined Driveway', 'App-based Entry/Exit Controls',
+        'Featured Lighting for Elevation', 'Power Backup for all Homes',
+      ],
+    },
+  ],
+},
 
     neighbourhood: {
       eyebrow: 'THE NEIGHBOURHOOD',
@@ -718,7 +1719,7 @@ export const projects: Project[] = [
       locationLabel: 'COIMBATORE, TAMIL NADU',
       locationHref: 'https://www.google.com/maps/search/?api=1&query=Infinium+Sky+9+Coimbatore',
       // Source: infiniumrealty.com/images/projects/sky-9/location-map.jpg
-      mapImage: '/images/project/sky9/location/location-map.jpg',
+      mapImage: '/images/project/sky9/location/map.jpg',
       mapImageAlt: 'Location map of Infinium Sky 9, Goldwins, Coimbatore',
       mapEmbedUrl:
         'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d978.3237124292845!2d77.046514!3d11.050663!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3ba8571c21462815%3A0x7f2af0386b1de04f!2sInfinium%20Sky%209!5e0!3m2!1sen!2sin!4v1730957435713!5m2!1sen!2sin',
@@ -731,36 +1732,41 @@ export const projects: Project[] = [
         {
           title: 'Connectivity',
           items: [
-            {
-              text: 'Located 2 mins off Avinashi Road, within 5 mins from KMCH, Broadway Cinemas, 10 mins drive from Coimbatore International Airport & TIDEL Park.',
-            },
-            { text: 'Access to Salem-Kochi Highway within 5 mins drive.' },
+            { text: 'Avinashi Road', distance: '2 min' },
+            { text: 'KMCH & Broadway Cinemas', distance: '5 min' },
+            { text: 'Salem-Kochi Highway', distance: '5 min' },
+            { text: 'Coimbatore International Airport', distance: '10 min' },
+            { text: 'TIDEL Park', distance: '10 min' },
           ],
         },
         {
           title: 'Schools & Colleges',
+          note: '5–10 min drive',
           items: [
-            {
-              text: 'Coimbatore’s reputed schools and colleges including Suguna Pips, Chandrakanthi Public School, RAK’s Pallikkodam, Rathinam International Public School, PSG College of Arts & Science, Coimbatore Institute of Technology, GRD School of Commerce, Coimbatore Medical College and many more within 5 to 10 mins drive.',
-            },
+            { text: 'Suguna Pips' },
+            { text: 'Chandrakanthi Public School' },
+            { text: 'RAK’s Pallikkodam' },
+            { text: 'Rathinam International Public School' },
+            { text: 'PSG College of Arts & Science' },
+            { text: 'Coimbatore Institute of Technology' },
+            { text: 'GRD School of Commerce' },
+            { text: 'Coimbatore Medical College' },
           ],
         },
         {
           title: 'Hospitals',
+          note: '5–10 min drive',
           items: [
-            {
-              text: 'Coimbatore’s reputed hospitals including KMCH, Aravind Eye Hospital, PSG Hospitals, Royal Care and many more within 5 to 10 mins drive.',
-            },
+            { text: 'KMCH' },
+            { text: 'Aravind Eye Hospital' },
+            { text: 'PSG Hospitals' },
+            { text: 'Royal Care' },
           ],
         },
         {
           title: 'Shopping & Entertainment',
-          items: [
-            { text: 'Broadway Cinemas and Fun Republic Mall within 5 to 10 mins drive.' },
-            {
-              text: 'Close proximity to various colleges, hospitals, malls and restaurants.',
-            },
-          ],
+          note: '5–10 min drive',
+          items: [{ text: 'Broadway Cinemas' }, { text: 'Fun Republic Mall' }],
         },
       ],
     },
