@@ -32,7 +32,6 @@ export type AmenityGroup = {
   items: string[];
 };
 
-
 /** normal row */
 const r = (label: string, value: string | string[]): SpecRow => ({ label, value });
 /** comparison row (one value per column) */
@@ -121,14 +120,14 @@ export type Project = {
   };
 
   amenities?: {
-  eyebrow?: string;
-  title?: string;
-  /** e.g. "50 Amenities" */
-  headline?: string;
-  /** Photos shown in the gallery. Can be empty. */
-  slides: AmenitySlide[];
-  groups: AmenityGroup[];
-};
+    eyebrow?: string;
+    title?: string;
+    /** e.g. "50 Amenities" */
+    headline?: string;
+    /** Photos shown in the gallery. Can be empty. */
+    slides: AmenitySlide[];
+    groups: AmenityGroup[];
+  };
 
   neighbourhood?: {
     eyebrow?: string;
@@ -217,8 +216,8 @@ export const projects: Project[] = [
       eyebrow: 'THE HOMES',
       title: 'Villas and apartments,\nside by side.',
       imageAlt: 'Infinium Harmony villas and apartments',
-      image: '/images/project/harmony/homes/building.webp',
-      sketch: '/images/project/harmony/homes/building-line.svg',
+      image: '/images/project/harmony/configuration/building.webp',
+      sketch: '/images/project/harmony/configuration/building.webp',
       homes: [
         { type: '3 BHK · Executive Villa', area: '2,316 sq.ft.', price: '2.37 Crs' },
         { type: '3 BHK · Signature Villa', area: '2,681 sq.ft.', price: '3.12 Crs' },
@@ -243,19 +242,63 @@ export const projects: Project[] = [
               rows: [
                 c('Living & Dining', 'Marble flooring', 'Vitrified tiles (1800 × 1200 mm)'),
                 c('Master Bedroom', 'Wooden flooring', 'Vitrified tiles (1200 × 600 mm)'),
-                c('Other Bedrooms, Kitchen & Utility', 'Vitrified tiles (1200 × 600 mm)', 'Vitrified tiles (1200 × 600 mm)'),
-                c('Bathroom Flooring', 'Anti-skid ceramic tiles (1200 × 600 mm)', 'Anti-skid ceramic tiles (600 × 600 mm)'),
+                c(
+                  'Other Bedrooms, Kitchen & Utility',
+                  'Vitrified tiles (1200 × 600 mm)',
+                  'Vitrified tiles (1200 × 600 mm)',
+                ),
+                c(
+                  'Bathroom Flooring',
+                  'Anti-skid ceramic tiles (1200 × 600 mm)',
+                  'Anti-skid ceramic tiles (600 × 600 mm)',
+                ),
                 c('Staircase', 'Marble flooring', 'Granite flooring'),
-                c('Balcony Flooring', 'Anti-skid ceramic tiles (200 × 1200 mm)', 'Anti-skid ceramic tiles (400 × 400 mm)'),
-                c('Main Door', 'Teak wooden frame with veneer shutter of size 1200 × 2400 mm, with polish.', 'Teak wooden frame with veneer shutter of size 1050 × 2400 mm, with polish.'),
-                c('Bedroom Doors', 'Seasoned wooden frame with laminated door of size 900 × 2400 mm', 'Seasoned wooden frame with laminated door of size 900 × 2100 mm'),
-                c('Bathroom Doors', 'Good-quality WPC frame with laminated door of size 750 × 2400 mm', 'Good-quality WPC frame with laminated door of size 750 × 2100 mm'),
-                c('Smart Features', 'Digital door lock with 6-options (Key, Card, Fingerprint, PIN, Camera and App Control)', 'Digital door lock with 4-options (Key, Card, Fingerprint and PIN)'),
+                c(
+                  'Balcony Flooring',
+                  'Anti-skid ceramic tiles (200 × 1200 mm)',
+                  'Anti-skid ceramic tiles (400 × 400 mm)',
+                ),
+                c(
+                  'Main Door',
+                  'Teak wooden frame with veneer shutter of size 1200 × 2400 mm, with polish.',
+                  'Teak wooden frame with veneer shutter of size 1050 × 2400 mm, with polish.',
+                ),
+                c(
+                  'Bedroom Doors',
+                  'Seasoned wooden frame with laminated door of size 900 × 2400 mm',
+                  'Seasoned wooden frame with laminated door of size 900 × 2100 mm',
+                ),
+                c(
+                  'Bathroom Doors',
+                  'Good-quality WPC frame with laminated door of size 750 × 2400 mm',
+                  'Good-quality WPC frame with laminated door of size 750 × 2100 mm',
+                ),
+                c(
+                  'Smart Features',
+                  'Digital door lock with 6-options (Key, Card, Fingerprint, PIN, Camera and App Control)',
+                  'Digital door lock with 4-options (Key, Card, Fingerprint and PIN)',
+                ),
                 c('Windows', 'UPVC / Aluminium with SS mosquito mesh', 'UPVC / Aluminium'),
-                c('Bathroom Wall Finish', 'Glazed/matte ceramic wall tile (1200 × 600 mm) for a height of 2400 mm', 'Glazed/matte ceramic wall tile (1200 × 600 mm) for a height of 2100 mm'),
-                c('CP & Sanitary Fittings', 'Kohler/American Standard/equivalent', 'ROCA/Jaguar/equivalent'),
-                c('Master Bedroom Bathroom', 'Wall-mounted WC with cistern, health faucet, single-lever diverter, hand shower, overhead rain shower with glass partition and countertop wash basin', 'Wall-mounted WC with cistern, health faucet, single-lever diverter, rain shower and countertop wash basin'),
-                c('Other Bathrooms', 'Wall-mounted WC with cistern, health faucet, single-lever diverter, overhead shower with a countertop wash basin', 'Wall-mounted WC with cistern, health faucet, single-lever diverter, overhead shower with a semi-pedestal wash basin'),
+                c(
+                  'Bathroom Wall Finish',
+                  'Glazed/matte ceramic wall tile (1200 × 600 mm) for a height of 2400 mm',
+                  'Glazed/matte ceramic wall tile (1200 × 600 mm) for a height of 2100 mm',
+                ),
+                c(
+                  'CP & Sanitary Fittings',
+                  'Kohler/American Standard/equivalent',
+                  'ROCA/Jaguar/equivalent',
+                ),
+                c(
+                  'Master Bedroom Bathroom',
+                  'Wall-mounted WC with cistern, health faucet, single-lever diverter, hand shower, overhead rain shower with glass partition and countertop wash basin',
+                  'Wall-mounted WC with cistern, health faucet, single-lever diverter, rain shower and countertop wash basin',
+                ),
+                c(
+                  'Other Bathrooms',
+                  'Wall-mounted WC with cistern, health faucet, single-lever diverter, overhead shower with a countertop wash basin',
+                  'Wall-mounted WC with cistern, health faucet, single-lever diverter, overhead shower with a semi-pedestal wash basin',
+                ),
                 c('Bathroom Lights', 'Sensor provision for toilet lights', '-'),
               ],
             },
@@ -263,7 +306,10 @@ export const projects: Project[] = [
               title: 'Structure',
               rows: [
                 r('Floors', 'Ground + 1st floor'),
-                r('Structural System', 'RCC framed structure designed for seismic compliance (Zone 3)'),
+                r(
+                  'Structural System',
+                  'RCC framed structure designed for seismic compliance (Zone 3)',
+                ),
                 r('Masonry', '200 mm for external walls and 100 mm for internal walls'),
                 r('Floor-to-floor Height (including slab)', 'Will be maintained at 3150 mm'),
                 r('ATT', 'Anti-termite treatment will be done'),
@@ -272,9 +318,18 @@ export const projects: Project[] = [
             {
               title: 'Wall Finish',
               rows: [
-                r('Internal Walls', 'Finished with 2 coats of putty, 1 coat of primer and 2 coats of emulsion'),
-                r('Ceiling', 'Finished with 2 coats of putty, 1 coat of primer and 2 coats of emulsion'),
-                r('Exterior Walls', 'Finished with 1 coat of primer and 2 coats of emulsion paint, with colour as per architect design'),
+                r(
+                  'Internal Walls',
+                  'Finished with 2 coats of putty, 1 coat of primer and 2 coats of emulsion',
+                ),
+                r(
+                  'Ceiling',
+                  'Finished with 2 coats of putty, 1 coat of primer and 2 coats of emulsion',
+                ),
+                r(
+                  'Exterior Walls',
+                  'Finished with 1 coat of primer and 2 coats of emulsion paint, with colour as per architect design',
+                ),
                 r('Kitchen', 'Open kitchen'),
               ],
             },
@@ -288,7 +343,10 @@ export const projects: Project[] = [
             {
               title: 'Kitchen, Utility & Dining',
               rows: [
-                r('Kitchen / Utility', 'Open kitchen/utility (plumbing and electrical provision will be provided)'),
+                r(
+                  'Kitchen / Utility',
+                  'Open kitchen/utility (plumbing and electrical provision will be provided)',
+                ),
                 r('Electrical points', 'Chimney, washing machine, dishwasher and water purifier'),
                 r('Dining Washbasin', 'Countertop wash basin'),
               ],
@@ -302,8 +360,14 @@ export const projects: Project[] = [
               rows: [
                 r('Power Supply', '3-phase power supply connection'),
                 r('Safety Device', 'MCB and RCCB protection'),
-                r('Switches & Sockets', 'Legrand / equivalent modular box, modular switches and sockets'),
-                r('Wires', 'Fire Retardant Low Smoke (FRLS) copper wire of a good-quality IS brand'),
+                r(
+                  'Switches & Sockets',
+                  'Legrand / equivalent modular box, modular switches and sockets',
+                ),
+                r(
+                  'Wires',
+                  'Fire Retardant Low Smoke (FRLS) copper wire of a good-quality IS brand',
+                ),
                 r('Hob Point', 'Point provided in the kitchen'),
                 r('DTH/TV Points', 'DTH point will be given in Living and all Bedrooms'),
                 r('Internet / FTTH', 'Provision will be given in Living'),
@@ -322,7 +386,10 @@ export const projects: Project[] = [
             {
               title: 'Structure',
               rows: [
-                r('Structural System', 'RCC Framed Structure designed for seismic compliant (Zone 3)'),
+                r(
+                  'Structural System',
+                  'RCC Framed Structure designed for seismic compliant (Zone 3)',
+                ),
                 r('Masonry', '200mm for external walls & 100mm for internal walls'),
                 r('Floor-Floor Height (incl. slab)', 'Will be maintained at 2950 mm'),
                 r('ATT', 'Anti-termite treatment will be done'),
@@ -331,10 +398,22 @@ export const projects: Project[] = [
             {
               title: 'Wall Finish',
               rows: [
-                r('Internal Walls', 'Finished with 2 coats of putty, 1 coat of primer & 2 coats of Emulsion'),
-                r('Ceiling', 'Finished with 2 coats of putty, 1 coat of primer & 2 coats of Emulsion'),
-                r('Exterior Walls', 'Finished with 1 coat of primer and 2 coats of emulsion paint, with colour as per architect design'),
-                r('Bathroom', 'Glazed/Matte ceramic wall tile of size 1200 x 600mm for a height of 2100mm & above false ceiling will be finished with a coat of primer'),
+                r(
+                  'Internal Walls',
+                  'Finished with 2 coats of putty, 1 coat of primer & 2 coats of Emulsion',
+                ),
+                r(
+                  'Ceiling',
+                  'Finished with 2 coats of putty, 1 coat of primer & 2 coats of Emulsion',
+                ),
+                r(
+                  'Exterior Walls',
+                  'Finished with 1 coat of primer and 2 coats of emulsion paint, with colour as per architect design',
+                ),
+                r(
+                  'Bathroom',
+                  'Glazed/Matte ceramic wall tile of size 1200 x 600mm for a height of 2100mm & above false ceiling will be finished with a coat of primer',
+                ),
                 r('Kitchen', 'Open Kitchen'),
               ],
             },
@@ -351,7 +430,10 @@ export const projects: Project[] = [
             {
               title: 'Kitchen, Utility & Dining',
               rows: [
-                r('Kitchen / Utility', 'Open kitchen/utility (plumbing and electrical provision will be provided)'),
+                r(
+                  'Kitchen / Utility',
+                  'Open kitchen/utility (plumbing and electrical provision will be provided)',
+                ),
                 r('Electrical Points', 'For chimney, washing machine, dishwasher & water purifier'),
                 r('CP Fittings', 'Jaquar/equivalent'),
                 r('Dining Washbasin', 'Countertop wash basin'),
@@ -362,15 +444,27 @@ export const projects: Project[] = [
               rows: [
                 r('Sanitary Fixture', 'Jaquar/equivalent'),
                 r('CP Fittings', 'Jaquar/equivalent'),
-                r('Bathrooms', 'Wall-mounted WC with cistern, health faucet, single-lever diverter, overhead rain shower with a semi-pedestal wash basin'),
+                r(
+                  'Bathrooms',
+                  'Wall-mounted WC with cistern, health faucet, single-lever diverter, overhead rain shower with a semi-pedestal wash basin',
+                ),
               ],
             },
             {
               title: 'Joinery',
               rows: [
-                r('Main Door', 'Teakwood frame with veneer polished shutter of size 1050 x 2100 mm with digital lock (Keycard/fingerprint/PIN access)'),
-                r('Bedroom Doors', 'Good quality wooden frame with laminated door of size 900 x 2100mm'),
-                r('Bathroom Doors', 'Good-quality WPC frame with laminated door of size 750 x 2100 mm'),
+                r(
+                  'Main Door',
+                  'Teakwood frame with veneer polished shutter of size 1050 x 2100 mm with digital lock (Keycard/fingerprint/PIN access)',
+                ),
+                r(
+                  'Bedroom Doors',
+                  'Good quality wooden frame with laminated door of size 900 x 2100mm',
+                ),
+                r(
+                  'Bathroom Doors',
+                  'Good-quality WPC frame with laminated door of size 750 x 2100 mm',
+                ),
               ],
             },
             {
@@ -385,8 +479,14 @@ export const projects: Project[] = [
               rows: [
                 r('Power Supply', '3-phase power supply connection'),
                 r('Safety Device', 'MCBs and RCCBs'),
-                r('Switches & Sockets', 'Legrand / equivalent modular box, modular switches and sockets'),
-                r('Wires', 'Fire Retardant Low Smoke (FRLS) copper wire of a good-quality IS brand'),
+                r(
+                  'Switches & Sockets',
+                  'Legrand / equivalent modular box, modular switches and sockets',
+                ),
+                r(
+                  'Wires',
+                  'Fire Retardant Low Smoke (FRLS) copper wire of a good-quality IS brand',
+                ),
                 r('Hob Point', 'Point provided in the kitchen'),
                 r('DTH/TV Points', 'Point in living and all bedrooms'),
                 r('Internet/FTTH', 'Point in living'),
@@ -404,59 +504,100 @@ export const projects: Project[] = [
       ],
     },
 
- amenities: {
-  eyebrow: 'LIFESTYLE & AMENITIES',
-  title: 'Room to breathe.',
-  headline: '50 Amenities',
-  slides: [
-    { name: 'Entry Feature Wall / Project Entry', image: '/images/projects/harmony/amenities/1.webp' },
-    { name: 'Entry Water Feature', image: '/images/projects/harmony/amenities/2.webp' },
-    { name: 'Tree / Palm Court Plaza', image: '/images/projects/harmony/amenities/3.webp' },
-    { name: "Senior Citizen's Alcove", image: '/images/projects/harmony/amenities/4.webp' },
-    { name: 'Seating Alcove', image: '/images/projects/harmony/amenities/6.webp' },
-    { name: 'Multi-Play / Pickle Ball Court', image: '/images/projects/harmony/amenities/7.webp' },
-    { name: 'Multipurpose Court', image: '/images/projects/harmony/amenities/8.webp' },
-    { name: 'Outdoor Gym', image: '/images/projects/harmony/amenities/9.webp' },
-    { name: 'Aroma Garden', image: '/images/projects/harmony/amenities/10.webp' },
-    { name: 'Yoga Deck', image: '/images/projects/harmony/amenities/11.webp' },
-    { name: "Kid's Play Area", image: '/images/projects/harmony/amenities/16.webp' },
-    { name: 'Yoga / Meditation Room', image: '/images/projects/harmony/amenities/29.webp' },
-    { name: 'Gym', image: '/images/projects/harmony/amenities/30.webp' },
-    { name: 'Indoor Games', image: '/images/projects/harmony/amenities/33.webp' },
-  ],
-  groups: [
-    {
-      title: 'Indoor',
-      items: [
-        'Indoor Gym', 'Party Hall', 'Sauna', 'Steam Room', 'Indoor Games Room',
-        'Meeting Room', 'Yoga/Meditation Room', 'Clubhouse with Double Height Reception & Lobby',
+    amenities: {
+      eyebrow: 'LIFESTYLE & AMENITIES',
+      title: 'Room to breathe.',
+      headline: '50 Amenities',
+      slides: [
+        {
+          name: 'Entry Feature Wall / Project Entry',
+          image: '/images/project/harmony/amenities/1.webp',
+        },
+        { name: 'Entry Water Feature', image: '/images/project/harmony/amenities/2.webp' },
+        { name: 'Tree / Palm Court Plaza', image: '/images/project/harmony/amenities/3.webp' },
+        { name: "Senior Citizen's Alcove", image: '/images/project/harmony/amenities/4.webp' },
+        { name: 'Seating Alcove', image: '/images/project/harmony/amenities/6.webp' },
+        {
+          name: 'Multi-Play / Pickle Ball Court',
+          image: '/images/project/harmony/amenities/7.webp',
+        },
+        { name: 'Multipurpose Court', image: '/images/project/harmony/amenities/8.webp' },
+        { name: 'Outdoor Gym', image: '/images/project/harmony/amenities/9.webp' },
+        { name: 'Aroma Garden', image: '/images/project/harmony/amenities/10.webp' },
+        { name: 'Yoga Deck', image: '/images/project/harmony/amenities/11.webp' },
+        { name: "Kid's Play Area", image: '/images/project/harmony/amenities/16.webp' },
+        { name: 'Yoga / Meditation Room', image: '/images/project/harmony/amenities/29.webp' },
+        { name: 'Gym', image: '/images/project/harmony/amenities/30.webp' },
+        { name: 'Indoor Games', image: '/images/project/harmony/amenities/33.webp' },
+      ],
+      groups: [
+        {
+          title: 'Indoor',
+          items: [
+            'Indoor Gym',
+            'Party Hall',
+            'Sauna',
+            'Steam Room',
+            'Indoor Games Room',
+            'Meeting Room',
+            'Yoga/Meditation Room',
+            'Clubhouse with Double Height Reception & Lobby',
+          ],
+        },
+        {
+          title: 'Outdoor',
+          items: [
+            'Social Plaza',
+            'Fitness Zone',
+            'Pet’s Play Zone',
+            'Viewing Deck',
+            'BBQ Plaza',
+            'Pickle Ball Court',
+            'Multipurpose Turf',
+            'Outdoor Gym',
+            "Kid's Play Area",
+            'Adventure Park',
+            'Tot - Lot Play Area',
+            "Senior Citizen's Alcove",
+            'Seating Alcove',
+            'Yoga Deck',
+            'Meditation Garden',
+            'Multipurpose / Party Lawn',
+            'Stepped Seating',
+            'Floor Play - Hopscotch',
+            'Sensory Path / Reflexology Pathway',
+            'Tree / Palm Court Plaza',
+            'Leisure Pathway',
+            'Aroma Garden',
+            'Garden Of Time / Seasonal Garden',
+            'Butterfly / Pollinator Garden',
+            'Entry Feature Wall',
+            'Entry Water Feature',
+            'Entry Plaza',
+          ],
+        },
+        {
+          title: 'Services & Security',
+          items: [
+            'Well Defined Driveway',
+            'Featured Lighting For Elevation',
+            'Security Room',
+            'Maid’s Room & Toilet',
+            'Driver’s Room & Toilet',
+            'Rain Water Harvesting',
+            'Water Treatment Plant',
+            'Sewage Treatment Plant',
+            'CCTV Surveillance',
+            '24 X 7 Security',
+            'Intercom Provision',
+            'App Based Entry/Exit Controls',
+            'Power Backup For Common Areas',
+            'Visitor’s Parking',
+            'EV Charging Provision',
+          ],
+        },
       ],
     },
-    {
-      title: 'Outdoor',
-      items: [
-        'Social Plaza', 'Fitness Zone', 'Pet’s Play Zone', 'Viewing Deck', 'BBQ Plaza',
-        'Pickle Ball Court', 'Multipurpose Turf', 'Outdoor Gym', "Kid's Play Area",
-        'Adventure Park', 'Tot - Lot Play Area', "Senior Citizen's Alcove", 'Seating Alcove',
-        'Yoga Deck', 'Meditation Garden', 'Multipurpose / Party Lawn', 'Stepped Seating',
-        'Floor Play - Hopscotch', 'Sensory Path / Reflexology Pathway', 'Tree / Palm Court Plaza',
-        'Leisure Pathway', 'Aroma Garden', 'Garden Of Time / Seasonal Garden',
-        'Butterfly / Pollinator Garden', 'Entry Feature Wall', 'Entry Water Feature', 'Entry Plaza',
-      ],
-    },
-    {
-      title: 'Services & Security',
-      items: [
-        'Well Defined Driveway', 'Featured Lighting For Elevation', 'Security Room',
-        'Maid’s Room & Toilet', 'Driver’s Room & Toilet', 'Rain Water Harvesting',
-        'Water Treatment Plant', 'Sewage Treatment Plant', 'CCTV Surveillance', '24 X 7 Security',
-        'Intercom Provision', 'App Based Entry/Exit Controls', 'Power Backup For Common Areas',
-        'Visitor’s Parking', 'EV Charging Provision',
-      ],
-    },
-  ],
-},
-
 
     neighbourhood: {
       eyebrow: 'THE NEIGHBOURHOOD',
@@ -556,8 +697,8 @@ export const projects: Project[] = [
     homes: {
       eyebrow: 'THE HOMES',
       title: 'A home, considered.',
-      image: '/images/projects/altitude.png',
-      sketch: '/images/project/altitude/building-lines.svg',
+      image: '/images/project/altitude/configuration/building.png',
+      sketch: '/images/project/altitude/configuration/building.png',
       imageAlt: 'Infinium Altitude residences',
       homes: [
         { type: '2 BHK · Executive', area: '1,377 sq.ft.', price: 'Rs.1.07 Crs Onwards*' },
@@ -569,45 +710,87 @@ export const projects: Project[] = [
       brochureHref: '/brochure/altitude.pdf',
     },
 
-
-amenities: {
-  eyebrow: 'LIFESTYLE & AMENITIES',
-  title: 'More room for life.',
-  headline: '50+ Amenities',
-  slides: [], // no photos supplied yet: the list shows full width until you add some
-  groups: [
-    {
-      title: 'Indoor',
-      items: [
-        'Mini Theatre', 'Party Hall', 'Gym', 'Badminton Court', 'Steam Room', 'Sauna',
-        'Learning Centre', 'Business Centre', 'Meeting Room',
-        'Visitor’s Lounge Room & Reception', 'Yoga Room', 'Aerobics Room',
+    amenities: {
+      eyebrow: 'LIFESTYLE & AMENITIES',
+      title: 'More room for life.',
+      headline: '50+ Amenities',
+      slides: [], // no photos supplied yet: the list shows full width until you add some
+      groups: [
+        {
+          title: 'Indoor',
+          items: [
+            'Mini Theatre',
+            'Party Hall',
+            'Gym',
+            'Badminton Court',
+            'Steam Room',
+            'Sauna',
+            'Learning Centre',
+            'Business Centre',
+            'Meeting Room',
+            'Visitor’s Lounge Room & Reception',
+            'Yoga Room',
+            'Aerobics Room',
+          ],
+        },
+        {
+          title: 'Outdoor',
+          items: [
+            'Swimming Pool',
+            'Stepped Reflective Pool',
+            'Jacuzzi',
+            'Social Plaza',
+            'Multipurpose Turf',
+            'Pickle Ball Court',
+            'Amphitheatre',
+            'Feature Wall Garden',
+            'Aroma Garden',
+            'Garden of Time',
+            'Lawn Mound',
+            'Reflexology Pathway',
+            'Vine Walk',
+            'Nexus Trail',
+            'Nomad Hub',
+            'Seating Alcove',
+            'Elder’s Alcove',
+            'Outdoor Gym',
+            'Jogging Track',
+            'Bus Bay',
+            'Outdoor Raised Deck',
+            'Stepping Pods',
+            'Play Tunnel',
+            'Outdoor Chess',
+            'Play Lawn',
+            'Outdoor Kids Play Area',
+            'Tot Lot',
+            'Tire Climbing',
+            'Rock Climbing',
+            'Rope Climbing',
+            'EV Charging Provision',
+          ],
+        },
+        {
+          title: 'Services & Security',
+          items: [
+            'Security Room',
+            'Maid’s Room',
+            'Driver’s Room',
+            'Rain Water Harvesting',
+            'Water Softening Plant',
+            'Sewage Treatment Plant',
+            'CCTV Surveillance',
+            '24 x 7 Security',
+            'Intercom Provision',
+            'Outdoor Landscape',
+            'Well-defined Driveway',
+            'App Based Entry/Exit Controls',
+            'Featured Lighting for Elevation',
+            'Power Backup',
+            'Visitor’s Parking',
+          ],
+        },
       ],
     },
-    {
-      title: 'Outdoor',
-      items: [
-        'Swimming Pool', 'Stepped Reflective Pool', 'Jacuzzi', 'Social Plaza', 'Multipurpose Turf',
-        'Pickle Ball Court', 'Amphitheatre', 'Feature Wall Garden', 'Aroma Garden', 'Garden of Time',
-        'Lawn Mound', 'Reflexology Pathway', 'Vine Walk', 'Nexus Trail', 'Nomad Hub',
-        'Seating Alcove', 'Elder’s Alcove', 'Outdoor Gym', 'Jogging Track', 'Bus Bay',
-        'Outdoor Raised Deck', 'Stepping Pods', 'Play Tunnel', 'Outdoor Chess', 'Play Lawn',
-        'Outdoor Kids Play Area', 'Tot Lot', 'Tire Climbing', 'Rock Climbing', 'Rope Climbing',
-        'EV Charging Provision',
-      ],
-    },
-    {
-      title: 'Services & Security',
-      items: [
-        'Security Room', 'Maid’s Room', 'Driver’s Room', 'Rain Water Harvesting',
-        'Water Softening Plant', 'Sewage Treatment Plant', 'CCTV Surveillance', '24 x 7 Security',
-        'Intercom Provision', 'Outdoor Landscape', 'Well-defined Driveway',
-        'App Based Entry/Exit Controls', 'Featured Lighting for Elevation', 'Power Backup',
-        'Visitor’s Parking',
-      ],
-    },
-  ],
-},
 
     neighbourhood: {
       eyebrow: 'THE NEIGHBOURHOOD',
@@ -722,7 +905,10 @@ amenities: {
               title: 'Structure',
               rows: [
                 r('Floors', 'Ground + 1st floor'),
-                r('Structure system', 'RCC Framed Structure – Earthquake resistant (seismic compliant – Zone 3)'),
+                r(
+                  'Structure system',
+                  'RCC Framed Structure – Earthquake resistant (seismic compliant – Zone 3)',
+                ),
                 r('Masonry', '200mm external walls & 100mm internal walls with solid blocks'),
                 r('Floor to Floor Height', '3150 mm'),
                 r('ATT', 'Anti-termite treatment will be provided'),
@@ -742,7 +928,10 @@ amenities: {
             {
               title: 'Wall & Ceiling Finishes',
               rows: [
-                r('Internal Walls & Ceilings', '2 coats of putty, 1 coat of primer & 2 coats of premium emulsion paint'),
+                r(
+                  'Internal Walls & Ceilings',
+                  '2 coats of putty, 1 coat of primer & 2 coats of premium emulsion paint',
+                ),
                 r('Exterior & Elevation', 'Weather resistant texture finish'),
                 r('Bathrooms', 'Wall dado – upto 2100mm from FFL'),
               ],
@@ -750,16 +939,25 @@ amenities: {
             {
               title: 'Kitchen',
               rows: [
-                r('Electrical Provision', 'For mixer / grinder, refrigerator, chimney, hob and oven'),
+                r(
+                  'Electrical Provision',
+                  'For mixer / grinder, refrigerator, chimney, hob and oven',
+                ),
                 r('Others', 'Open kitchen only walls & electrical/plumbing provisions'),
               ],
             },
             {
               title: 'Utility',
               rows: [
-                r('Sink Area', 'Polished granite slab with wall dado, SS sink with drain board and sink faucet of reputed brands'),
+                r(
+                  'Sink Area',
+                  'Polished granite slab with wall dado, SS sink with drain board and sink faucet of reputed brands',
+                ),
                 r('Electrical Provision', 'For dishwasher, RO purifier and washing machine'),
-                r('Plumbing Provision', 'For sink faucet, dish washer, RO purifier and washing machine'),
+                r(
+                  'Plumbing Provision',
+                  'For sink faucet, dish washer, RO purifier and washing machine',
+                ),
               ],
             },
             {
@@ -769,7 +967,10 @@ amenities: {
             {
               title: 'Bathroom',
               rows: [
-                r('CP & Sanitary Fixtures', 'Premium brands – American Standard / Jaquar / equivalent'),
+                r(
+                  'CP & Sanitary Fixtures',
+                  'Premium brands – American Standard / Jaquar / equivalent',
+                ),
                 r('Master Bathroom', 'Rain shower, countertop washbasin'),
                 r('Cistern', 'GEBERIT Tanks & Concealed Cisterns'),
               ],
@@ -777,8 +978,14 @@ amenities: {
             {
               title: 'Doors',
               rows: [
-                r('Main Door', 'Teak wood frame with designer veneer shutter. Secure digital door lock with 4 operation modes'),
-                r('Bedroom Doors', 'Seasoned wood frame with designer shutters. Yale / equivalent door hardware'),
+                r(
+                  'Main Door',
+                  'Teak wood frame with designer veneer shutter. Secure digital door lock with 4 operation modes',
+                ),
+                r(
+                  'Bedroom Doors',
+                  'Seasoned wood frame with designer shutters. Yale / equivalent door hardware',
+                ),
                 r('Bathroom Doors', 'Water proof doors'),
                 r('External Doors', 'Weather proof & secure doors'),
               ],
@@ -796,7 +1003,10 @@ amenities: {
               rows: [
                 r('Power Supply', '3 phase power supply'),
                 r('Safety Devices', 'MCB, ELCB & DB (ABB / Legrand or equivalent)'),
-                r('Cables / Wires', 'Fire retardant low smoke (FRLS) Copper wires – Polycab / Havells / equivalent brands'),
+                r(
+                  'Cables / Wires',
+                  'Fire retardant low smoke (FRLS) Copper wires – Polycab / Havells / equivalent brands',
+                ),
                 r('Switches & Sockets', 'APP / legrand / equivalent'),
                 r('Air Conditioner Points', 'Split AC electrical points for living & bedrooms'),
                 r('DTH / TV Points', 'DTH point in living & master bedroom'),
@@ -807,7 +1017,10 @@ amenities: {
               title: 'Additional Features',
               rows: [
                 r('Internet Fiber to Home', 'Provision in living room'),
-                r('External Gas Provision', 'Piped Gas – External gas storage with concealed pipe line into kitchen'),
+                r(
+                  'External Gas Provision',
+                  'Piped Gas – External gas storage with concealed pipe line into kitchen',
+                ),
                 r('Solar Water Heater', 'Solar water heater for all villas (100L)'),
                 r('Landscaping', 'External hard / soft landscaping'),
               ],
@@ -821,7 +1034,10 @@ amenities: {
               title: 'Structure',
               rows: [
                 r('Floors', 'Stilt + 5 floors'),
-                r('Structure System', 'RCC Framed Structure – Earthquake resistant (Seismic compliant – Zone 3)'),
+                r(
+                  'Structure System',
+                  'RCC Framed Structure – Earthquake resistant (Seismic compliant – Zone 3)',
+                ),
                 r('Masonry', '200mm external walls & 100mm internal walls with AAC blocks'),
                 r('Floor to Floor Height', '3000mm'),
                 r('ATT', 'Anti-Termite Treatment Will be provided'),
@@ -830,7 +1046,10 @@ amenities: {
             {
               title: 'Floor Finishes',
               rows: [
-                r('Living, Dining, Kitchen & Bedrooms', 'Premium range 1200mm x 600mm vitrified tiles'),
+                r(
+                  'Living, Dining, Kitchen & Bedrooms',
+                  'Premium range 1200mm x 600mm vitrified tiles',
+                ),
                 r('Toilets, Balcony & Utility', 'Anti-skid tiles'),
                 r('Common Areas / Corridor', 'Granite & anti-skid tiles'),
                 r('Staircase', 'Granite flooring with MS handrails'),
@@ -840,7 +1059,10 @@ amenities: {
             {
               title: 'Wall & Ceiling Finishes',
               rows: [
-                r('Internal Walls & Ceiling', '2 coats of putty, 1 coat of primer & 2 coats of premium emulsion paint'),
+                r(
+                  'Internal Walls & Ceiling',
+                  '2 coats of putty, 1 coat of primer & 2 coats of premium emulsion paint',
+                ),
                 r('Exterior & Elevation', 'Weather resistant texture finish'),
               ],
             },
@@ -854,16 +1076,29 @@ amenities: {
             {
               title: 'Utility',
               rows: [
-                r('Sink Area', 'Polished granite slab with wall dado, SS sink with drain board and sink faucet of reputed brands'),
+                r(
+                  'Sink Area',
+                  'Polished granite slab with wall dado, SS sink with drain board and sink faucet of reputed brands',
+                ),
                 r('Electrical Provision', 'For dishwasher, RO purifier, and washing machine'),
-                r('Plumbing Provision', 'For sink faucet, dish washer, RO purifier and washing machine'),
+                r(
+                  'Plumbing Provision',
+                  'For sink faucet, dish washer, RO purifier and washing machine',
+                ),
               ],
             },
             {
               title: 'Bathroom',
               rows: [
-                r('Sanitary Fixtures & CP Fittings', 'Premium brands – Jaquar / American Standard / Equivalent'),
-                r('Inner Pipelines', ['Concealed CPVC pipe lines', 'UPVC for other plumbing lines', 'PVC line for underground drainage']),
+                r(
+                  'Sanitary Fixtures & CP Fittings',
+                  'Premium brands – Jaquar / American Standard / Equivalent',
+                ),
+                r('Inner Pipelines', [
+                  'Concealed CPVC pipe lines',
+                  'UPVC for other plumbing lines',
+                  'PVC line for underground drainage',
+                ]),
                 r('Wall Dado', 'Up to 2100mm from finished floor level'),
                 r('Others', 'Geyser and exhaust provisions'),
               ],
@@ -871,7 +1106,10 @@ amenities: {
             {
               title: 'Doors',
               rows: [
-                r('Main Door', 'Teak wood frame with designer veneer shutter. Secure digital door lock with 4 operation modes'),
+                r(
+                  'Main Door',
+                  'Teak wood frame with designer veneer shutter. Secure digital door lock with 4 operation modes',
+                ),
                 r('Bedroom Doors', 'Seasoned wood frame with designer shutters'),
                 r('Bathroom Doors', 'Waterproof doors'),
               ],
@@ -889,7 +1127,10 @@ amenities: {
               rows: [
                 r('Power Supply', '3 phase power supply'),
                 r('Safety Devices', 'MCB, ELCB & DB (ABB / Legrand or equivalent)'),
-                r('Cables / Wires', 'Fire Retardant Low Smoke (FRLS) copper wires – Polycab / Havells / equivalent'),
+                r(
+                  'Cables / Wires',
+                  'Fire Retardant Low Smoke (FRLS) copper wires – Polycab / Havells / equivalent',
+                ),
                 r('Switches & Sockets', 'ABB / Legrand / equivalent'),
                 r('Air Conditioner', 'Split AC electrical points for living & bedrooms'),
                 r('DTH / TV Points', 'DTH point in living & master bedroom'),
@@ -916,53 +1157,102 @@ amenities: {
         },
       ],
     },
-amenities: {
-  eyebrow: 'LIFESTYLE & AMENITIES',
-  title: 'Made for every moment.',
-  headline: '50+ Amenities',
-  slides: [
-    { name: 'Gym', image: '/images/projects/lotusmeadows/amenities/4gym.jpg' },
-    { name: 'Indoor Games', image: '/images/projects/lotusmeadows/amenities/7indoor-game.jpg' },
-    { name: 'Kids Play Area', image: '/images/projects/lotusmeadows/amenities/10kids-play-area.jpg' },
-    { name: 'AV Room', image: '/images/projects/lotusmeadows/amenities/1av-room.jpg' },
-    { name: 'Multipurpose Hall', image: '/images/projects/lotusmeadows/amenities/2multipurpose-hall.jpg' },
-    { name: 'Outdoor Gym', image: '/images/projects/lotusmeadows/amenities/6outer-gym.jpg' },
-    { name: 'Herbal Garden', image: '/images/projects/lotusmeadows/amenities/16herbal-garden.jpg' },
-    { name: 'Party Lawn', image: '/images/projects/lotusmeadows/amenities/12party-lawn.jpg' },
-    { name: 'Mini Soccer', image: '/images/projects/lotusmeadows/amenities/11minisoccer.jpg' },
-    { name: 'Yoga Room', image: '/images/projects/lotusmeadows/amenities/5yoga-room.jpg' },
-  ],
-  groups: [
-    {
-      title: 'Indoor',
-      items: [
-        'Indoor Gym', 'Multipurpose Hall', 'Mini Theatre', 'Indoor Games Room',
-        'Aerobics Lounge', 'Business Centre', 'Laundry Room', 'Grocery Room',
+    amenities: {
+      eyebrow: 'LIFESTYLE & AMENITIES',
+      title: 'Made for every moment.',
+      headline: '50+ Amenities',
+      slides: [
+        { name: 'Gym', image: '/images/project/lotusmeadows/amenities/4gym.jpg' },
+        { name: 'Indoor Games', image: '/images/project/lotusmeadows/amenities/7indoor-game.jpg' },
+        {
+          name: 'Kids Play Area',
+          image: '/images/project/lotusmeadows/amenities/10kids-play-area.jpg',
+        },
+        { name: 'AV Room', image: '/images/project/lotusmeadows/amenities/1av-room.jpg' },
+        {
+          name: 'Multipurpose Hall',
+          image: '/images/project/lotusmeadows/amenities/2multipurpose-hall.jpg',
+        },
+        { name: 'Outdoor Gym', image: '/images/project/lotusmeadows/amenities/6outer-gym.jpg' },
+        {
+          name: 'Herbal Garden',
+          image: '/images/project/lotusmeadows/amenities/16herbal-garden.jpg',
+        },
+        { name: 'Party Lawn', image: '/images/project/lotusmeadows/amenities/12party-lawn.jpg' },
+        { name: 'Mini Soccer', image: '/images/project/lotusmeadows/amenities/11minisoccer.jpg' },
+        { name: 'Yoga Room', image: '/images/project/lotusmeadows/amenities/5yoga-room.jpg' },
+      ],
+      groups: [
+        {
+          title: 'Indoor',
+          items: [
+            'Indoor Gym',
+            'Multipurpose Hall',
+            'Mini Theatre',
+            'Indoor Games Room',
+            'Aerobics Lounge',
+            'Business Centre',
+            'Laundry Room',
+            'Grocery Room',
+          ],
+        },
+        {
+          title: 'Outdoor',
+          items: [
+            'Arrival Plaza with Shade Structure',
+            'Bus Pickup Zone',
+            'KOI Pond',
+            'Lotus Leaf Structure',
+            'Pedestrian Pathway',
+            'Outdoor Gym',
+            'Sculpture Court',
+            "Kid's Play Area",
+            'Outdoor Board Games',
+            'Rock Climbing Wall',
+            'Herb Garden',
+            "Elder's Court",
+            'Mini Soccer',
+            'Cricket Turf',
+            'Badminton Court',
+            'Pickle Ball Court',
+            'Stage with Feature Wall',
+            'Lotus Plaza',
+            'Multi-Level Deck',
+            'Thematic Garden',
+            'Reflexology Path',
+            'Stepped Seating',
+            'Screen Wall',
+            'Floor Games',
+            'Party Lawn',
+            'BBQ Area',
+            'Clubhouse Plaza',
+            'Outdoor Dining Deck',
+            'Party Terrace',
+            'Mound with Sculpture',
+            'Trampoline',
+          ],
+        },
+        {
+          title: 'Services & Security',
+          items: [
+            'EV Charging point',
+            'Rest Room for maids and drivers',
+            'Rainwater harvesting',
+            'Water softening plant',
+            'Sewage treatment plant',
+            'CCTV surveillance',
+            '24x7 security',
+            'Intercom',
+            'Outdoor landscape',
+            'Well defined driveway',
+            'App based entry/exit controls',
+            'Featured Lighting for Elevation',
+            'Power Backup for common areas',
+            'Visitors Parking',
+          ],
+        },
       ],
     },
-    {
-      title: 'Outdoor',
-      items: [
-        'Arrival Plaza with Shade Structure', 'Bus Pickup Zone', 'KOI Pond', 'Lotus Leaf Structure',
-        'Pedestrian Pathway', 'Outdoor Gym', 'Sculpture Court', "Kid's Play Area",
-        'Outdoor Board Games', 'Rock Climbing Wall', 'Herb Garden', "Elder's Court", 'Mini Soccer',
-        'Cricket Turf', 'Badminton Court', 'Pickle Ball Court', 'Stage with Feature Wall',
-        'Lotus Plaza', 'Multi-Level Deck', 'Thematic Garden', 'Reflexology Path', 'Stepped Seating',
-        'Screen Wall', 'Floor Games', 'Party Lawn', 'BBQ Area', 'Clubhouse Plaza',
-        'Outdoor Dining Deck', 'Party Terrace', 'Mound with Sculpture', 'Trampoline',
-      ],
-    },
-    {
-      title: 'Services & Security',
-      items: [
-        'EV Charging point', 'Rest Room for maids and drivers', 'Rainwater harvesting',
-        'Water softening plant', 'Sewage treatment plant', 'CCTV surveillance', '24x7 security',
-        'Intercom', 'Outdoor landscape', 'Well defined driveway', 'App based entry/exit controls',
-        'Featured Lighting for Elevation', 'Power Backup for common areas', 'Visitors Parking',
-      ],
-    },
-  ],
-},
 
     neighbourhood: {
       eyebrow: 'THE NEIGHBOURHOOD',
@@ -1056,8 +1346,8 @@ amenities: {
     homes: {
       eyebrow: 'THE HOMES',
       title: 'Sixteen villas.\nSixteen families.',
-      image: '/images/projects/infinium-central-16-homes.webp',
-      sketch: '/images/project/central16/homes/building-lines.svg',
+      image: '/images/project/central16/configuration/building.webp',
+      sketch: '/images/project/central16/configuration/building.webp',
       imageAlt: 'Infinium Central 16 villas',
       homes: [
         {
@@ -1082,7 +1372,10 @@ amenities: {
               title: 'Structure',
               rows: [
                 r('Floors', 'Ground + 1ST Floor (2nd Floor in Villa 6 & 7)'),
-                r('Structure system', 'RCC Framed Structure – Earthquake resistant (Seismic compliant - Zone 3)'),
+                r(
+                  'Structure system',
+                  'RCC Framed Structure – Earthquake resistant (Seismic compliant - Zone 3)',
+                ),
                 r('Masonry', '200mm external walls & 100mm internal walls'),
                 r('Floor to Floor Height', '3250 mm (incl. slab)'),
                 r('ATT', 'Anti-termite treatment will be provided'),
@@ -1102,7 +1395,10 @@ amenities: {
             {
               title: 'Wall & Ceiling Finishes',
               rows: [
-                r('Internal Walls & Ceilings', '2 Coats of Putty, 1 Coat of Primer & 2 Coats of Premium Emulsion Paint'),
+                r(
+                  'Internal Walls & Ceilings',
+                  '2 Coats of Putty, 1 Coat of Primer & 2 Coats of Premium Emulsion Paint',
+                ),
                 r('Exterior Walls', 'Designer Texture finish – As per Architect’s design intent'),
                 r('Bathroom', 'Wall dado - 2285 mm from FFL'),
               ],
@@ -1110,9 +1406,18 @@ amenities: {
             {
               title: 'Kitchen / Utility',
               rows: [
-                r('Electrical Provision', 'One point each for Refrigerator, Hob, Chimney, Water Purifier, Washing machine and Dish washer'),
-                r('Plumbing Provision', 'One point each for Sink faucet, Water Purifier, Washing machine & Dish Washer'),
-                r('Others', 'Open Kitchen & Utility (Counter Top, Wall Dado, Sink & Sink faucet – Not part of standard specifications)'),
+                r(
+                  'Electrical Provision',
+                  'One point each for Refrigerator, Hob, Chimney, Water Purifier, Washing machine and Dish washer',
+                ),
+                r(
+                  'Plumbing Provision',
+                  'One point each for Sink faucet, Water Purifier, Washing machine & Dish Washer',
+                ),
+                r(
+                  'Others',
+                  'Open Kitchen & Utility (Counter Top, Wall Dado, Sink & Sink faucet – Not part of standard specifications)',
+                ),
               ],
             },
             {
@@ -1124,17 +1429,29 @@ amenities: {
               rows: [
                 r('Sanitary Fixtures', 'American Standard / Kohler (or) equivalent'),
                 r('CP Fittings', 'Grohe / Kohler (or) equivalent'),
-                r('Master Bathroom', 'Rain Shower, Glass Shower Partition, Counter Washbasin and Concealed Cistern'),
+                r(
+                  'Master Bathroom',
+                  'Rain Shower, Glass Shower Partition, Counter Washbasin and Concealed Cistern',
+                ),
                 r('Other Bathrooms', 'Multi-flow Shower, Counter Washbasin and Concealed Cistern'),
               ],
             },
             {
               title: 'Doors',
               rows: [
-                r('Main Door', '1200mm x 2400mm - Teak Wood Frame with Double side veneer finish shutter with Digital Door lock. Ironmongeries like hinges, tower bolt, door stopper of Yale/Dorma equivalent brands.'),
-                r('Bedroom Doors', '1000mm x 2285mm - First quality seasoned Wood Frame with Double side veneer finish shutter with Yale/Dorma or equivalent quality door hardware'),
+                r(
+                  'Main Door',
+                  '1200mm x 2400mm - Teak Wood Frame with Double side veneer finish shutter with Digital Door lock. Ironmongeries like hinges, tower bolt, door stopper of Yale/Dorma equivalent brands.',
+                ),
+                r(
+                  'Bedroom Doors',
+                  '1000mm x 2285mm - First quality seasoned Wood Frame with Double side veneer finish shutter with Yale/Dorma or equivalent quality door hardware',
+                ),
                 r('Bathroom Doors', '2285mm High – Waterproof Frame & shutter'),
-                r('Other External Doors', '2285mm High - Waterproof Frame & shutter (or) external Steel door with elegant wood finish'),
+                r(
+                  'Other External Doors',
+                  '2285mm High - Waterproof Frame & shutter (or) external Steel door with elegant wood finish',
+                ),
               ],
             },
             {
@@ -1149,21 +1466,45 @@ amenities: {
               title: 'Electrical Fixtures & Fittings',
               rows: [
                 r('Power Supply', '3 Phase power supply will be provided'),
-                r('Safety Devices', 'MCB, ELCB & DB of Honeywell / Schneider (or) equivalent brands'),
-                r('Cables / Wires', 'Fire Retardant Low Smoke (FRLS) copper wires of Finolex / Polycab (or) equivalent brands'),
-                r('Switches & Sockets', 'Modular Switches and Sockets - Honeywell / Schneider (or) equivalent brands'),
-                r('Air Conditioner Points', 'Split AC points will be provided for Living, Family, Home theatre & all bedrooms (Electrical & Core-Cutting provision Only – Does not involve copper piping)'),
-                r('DTH / TV Points', 'DTH / TV Point will be given in Living, Home theatre & Master Bedroom'),
-                r('Power Backup', 'Electrical provision for domestic UPS / Inverter (Wiring & conduit provision for Lighting & Fan Points)'),
+                r(
+                  'Safety Devices',
+                  'MCB, ELCB & DB of Honeywell / Schneider (or) equivalent brands',
+                ),
+                r(
+                  'Cables / Wires',
+                  'Fire Retardant Low Smoke (FRLS) copper wires of Finolex / Polycab (or) equivalent brands',
+                ),
+                r(
+                  'Switches & Sockets',
+                  'Modular Switches and Sockets - Honeywell / Schneider (or) equivalent brands',
+                ),
+                r(
+                  'Air Conditioner Points',
+                  'Split AC points will be provided for Living, Family, Home theatre & all bedrooms (Electrical & Core-Cutting provision Only – Does not involve copper piping)',
+                ),
+                r(
+                  'DTH / TV Points',
+                  'DTH / TV Point will be given in Living, Home theatre & Master Bedroom',
+                ),
+                r(
+                  'Power Backup',
+                  'Electrical provision for domestic UPS / Inverter (Wiring & conduit provision for Lighting & Fan Points)',
+                ),
               ],
             },
             {
               title: 'Additional Features',
               rows: [
                 r('Intercom Point', 'Provision will be given in Living Room & Master Bedroom'),
-                r('External Gas Bunk', 'External Gas Bunk provision with concealed pipe line into Kitchen'),
+                r(
+                  'External Gas Bunk',
+                  'External Gas Bunk provision with concealed pipe line into Kitchen',
+                ),
                 r('Solar water heater', '200 litres Solar Water Heater for all villas'),
-                r('Landscaping', 'Suitable External hard / soft Landscaping as per architect’s design'),
+                r(
+                  'Landscaping',
+                  'Suitable External hard / soft Landscaping as per architect’s design',
+                ),
               ],
             },
           ],
@@ -1172,30 +1513,35 @@ amenities: {
     },
 
     amenities: {
-  eyebrow: 'LIFESTYLE & AMENITIES',
-  title: 'Private, and well served.',
-  headline: '16 Amenities, one private garden per villa',
-  slides: [
-    { name: 'Club House', image: '/images/projects/central16/Amenities/1. Clubhouse.jpg' },
-    { name: 'Party Hall', image: '/images/projects/central16/Amenities/2. Party Hall.jpg' },
-    { name: 'Games Room', image: '/images/projects/central16/Amenities/3. Games room.jpg' },
-    { name: 'Gym', image: '/images/projects/central16/Amenities/4. Gym.jpg' },
-  ],
-  groups: [
-    { title: 'Indoor', items: ['Party hall', 'Indoor gym', 'Indoor games room'] },
-    { title: 'Outdoor', items: ['Barbeque station', 'Aroma garden', 'Private Garden'] },
-    {
-      title: 'Services & Security',
-      items: [
-        'Rainwater harvesting', 'UG sump with water softening plant', 'CCTV surveillance',
-        '24x7 security', 'Intercom', 'Outdoor landscape', 'Well-defined driveway',
-        'App-based entry/exit controls', 'Common area & compound wall lighting',
-        'Solar water heaters for every villa',
+      eyebrow: 'LIFESTYLE & AMENITIES',
+      title: 'Private, and well served.',
+      headline: '16 Amenities, one private garden per villa',
+      slides: [
+        { name: 'Club House', image: '/images/project/central16/Amenities/1. Clubhouse.jpg' },
+        { name: 'Party Hall', image: '/images/project/central16/Amenities/2. Party Hall.jpg' },
+        { name: 'Games Room', image: '/images/project/central16/Amenities/3. Games room.jpg' },
+        { name: 'Gym', image: '/images/project/central16/Amenities/4. Gym.jpg' },
+      ],
+      groups: [
+        { title: 'Indoor', items: ['Party hall', 'Indoor gym', 'Indoor games room'] },
+        { title: 'Outdoor', items: ['Barbeque station', 'Aroma garden', 'Private Garden'] },
+        {
+          title: 'Services & Security',
+          items: [
+            'Rainwater harvesting',
+            'UG sump with water softening plant',
+            'CCTV surveillance',
+            '24x7 security',
+            'Intercom',
+            'Outdoor landscape',
+            'Well-defined driveway',
+            'App-based entry/exit controls',
+            'Common area & compound wall lighting',
+            'Solar water heaters for every villa',
+          ],
+        },
       ],
     },
-  ],
-},
-
 
     neighbourhood: {
       eyebrow: 'THE NEIGHBOURHOOD',
@@ -1291,8 +1637,8 @@ amenities: {
     homes: {
       eyebrow: 'THE HOMES',
       title: 'Spacious, by design.',
-      image: '/images/projects/infinium-crimson-crest-homes.webp',
-      sketch: '/images/project/crimson/homes/building-lines.svg',
+      image: '/images/project/crimson/configuration/building.webp',
+      sketch: '/images/project/crimson/configuration/building.webp',
       imageAlt: 'Infinium Crimson Crest apartments',
       homes: [
         { type: '2 BHK · Apartment', area: '1,225 sq.ft.', soldOut: true },
@@ -1313,7 +1659,10 @@ amenities: {
               title: 'Structure',
               rows: [
                 r('Floors', 'Basement + Ground + 5 Floors'),
-                r('Structure system', 'RCC Framed Structure with isolated footing-Earthquake resistant (Seismic compliant-Zone 3)'),
+                r(
+                  'Structure system',
+                  'RCC Framed Structure with isolated footing-Earthquake resistant (Seismic compliant-Zone 3)',
+                ),
                 r('Masonry', '200mm external walls & 100mm internal walls'),
                 r('Floor to Floor Height', '2950 mm (incl. slab)'),
                 r('ATT', 'Anti-termite treatment will be provided'),
@@ -1332,34 +1681,62 @@ amenities: {
             {
               title: 'Wall & Ceiling Finishes',
               rows: [
-                r('Living, Dining, Bedrooms', '2 Coats of Putty, 1 Coat of Primer & 2 Coats of Premium Emulsion Paint'),
+                r(
+                  'Living, Dining, Bedrooms',
+                  '2 Coats of Putty, 1 Coat of Primer & 2 Coats of Premium Emulsion Paint',
+                ),
                 r('Exterior Walls', 'As per Architect’s design intent'),
               ],
             },
             {
               title: 'Kitchen / Utility',
               rows: [
-                r('Counter Top', 'Polished granite slab of 600 mm width at 860 mm height from the finished floor level'),
+                r(
+                  'Counter Top',
+                  'Polished granite slab of 600 mm width at 860 mm height from the finished floor level',
+                ),
                 r('Wall Dado', 'Wall tiles for 600 mm height from counter top'),
-                r('Electrical Provision', 'One point each for Mixer / Grinder, Refrigerator and Oven'),
+                r(
+                  'Electrical Provision',
+                  'One point each for Mixer / Grinder, Refrigerator and Oven',
+                ),
                 r('Plumbing Provision', 'One point each for Sink faucet and Water Purifier'),
-                r('Others', ['Provision for chimney', 'Leading good quality brand SS sink with drain board and sink faucet']),
+                r('Others', [
+                  'Provision for chimney',
+                  'Leading good quality brand SS sink with drain board and sink faucet',
+                ]),
               ],
             },
             {
               title: 'Bathroom',
               rows: [
-                r('Sanitary Fixtures & CP Fittings', 'Top Brands Jaquar/American Standard equivalent'),
-                r('Inner pipe lines', ['Concealed CPVC pipe lines', 'UPVC for other plumbing lines', 'PVC line for underground drainage']),
+                r(
+                  'Sanitary Fixtures & CP Fittings',
+                  'Top Brands Jaquar/American Standard equivalent',
+                ),
+                r('Inner pipe lines', [
+                  'Concealed CPVC pipe lines',
+                  'UPVC for other plumbing lines',
+                  'PVC line for underground drainage',
+                ]),
                 r('Wall Dado', "Wall tiles up to 7' height from Finished Floor Level"),
-                r('Others', 'Provision for exhaust will be provided in all bathrooms, electrical provision for shaver / hair dryer, geyser and exhaust fan inside the bathrooms will be provided'),
+                r(
+                  'Others',
+                  'Provision for exhaust will be provided in all bathrooms, electrical provision for shaver / hair dryer, geyser and exhaust fan inside the bathrooms will be provided',
+                ),
               ],
             },
             {
               title: 'Doors',
               rows: [
-                r('Main Door', "Seasoned wood frame with designer shutter of 7' height with stylish inlay and Digital door lock with smart access features"),
-                r('Bedroom Doors', "Seasoned wood frame with designer shutter/FRP Door of 7' height with leading good quality locks, handles & door stopper"),
+                r(
+                  'Main Door',
+                  "Seasoned wood frame with designer shutter of 7' height with stylish inlay and Digital door lock with smart access features",
+                ),
+                r(
+                  'Bedroom Doors',
+                  "Seasoned wood frame with designer shutter/FRP Door of 7' height with leading good quality locks, handles & door stopper",
+                ),
                 r('Bathroom Doors', 'Waterproof Doors'),
               ],
             },
@@ -1376,10 +1753,19 @@ amenities: {
               rows: [
                 r('Power Supply', '3 Phase power supply will be provided'),
                 r('Safety Devices', 'MCB, ELCB & DB of leading brands'),
-                r('Cables / Wires', 'Fire Retardant Low Smoke (FRLS) copper wires of leading brands (Finolex/Havells/Equivalent)'),
+                r(
+                  'Cables / Wires',
+                  'Fire Retardant Low Smoke (FRLS) copper wires of leading brands (Finolex/Havells/Equivalent)',
+                ),
                 r('Switches & Sockets', 'Leading brands (Honeywell/Schneider/Equivalent)'),
-                r('Air Conditioner Points', 'Split AC points will be provided for master bedroom and living only (electrical & core-cutting only)'),
-                r('DTH / TV Points', 'DTH point will be given in living/ dining and Master bedroom'),
+                r(
+                  'Air Conditioner Points',
+                  'Split AC points will be provided for master bedroom and living only (electrical & core-cutting only)',
+                ),
+                r(
+                  'DTH / TV Points',
+                  'DTH point will be given in living/ dining and Master bedroom',
+                ),
                 r('Power Backup', 'Power backup for all homes (500 W)'),
               ],
             },
@@ -1392,10 +1778,19 @@ amenities: {
                 r('Sewage Treatment', 'Centralized STP'),
                 r('Rain Water', 'Rain Water Harvesting planned'),
                 r('Safety', '24x7 Surveillance with CCTV across all common areas'),
-                r('Security', 'Security Booth at the entrance / Entry & exit controlled using mobile app'),
-                r('Compound Wall', 'All around site periphery fenced with compound wall with entry / exit gates'),
+                r(
+                  'Security',
+                  'Security Booth at the entrance / Entry & exit controlled using mobile app',
+                ),
+                r(
+                  'Compound Wall',
+                  'All around site periphery fenced with compound wall with entry / exit gates',
+                ),
                 r('Landscape', "External landscape as per Architect's design intent"),
-                r('Common Amenities Power Backup', '100% power back-up for all common areas, services & amenities'),
+                r(
+                  'Common Amenities Power Backup',
+                  '100% power back-up for all common areas, services & amenities',
+                ),
                 r('Lifts', 'Automatic lifts with safety features from top brand'),
               ],
             },
@@ -1403,54 +1798,94 @@ amenities: {
         },
       ],
     },
-amenities: {
-  eyebrow: 'LIFESTYLE & AMENITIES',
-  title: 'A clubhouse, and then some.',
-  headline: '40+ Lifestyle Amenities & 15,000 sq.ft. Grand Club House',
-  slides: [
-    { name: 'Party Dining', image: '/images/projects/crimson/Party-Dining.jpg' },
-    { name: 'Outdoor Gym', image: '/images/projects/crimson/Outdoor-Gym.jpg' },
-    { name: 'Indoor Games', image: '/images/projects/crimson/Indoor-Game.jpg' },
-    { name: 'Badminton Court', image: '/images/projects/crimson/Badminton-Court.jpg' },
-    { name: 'Gym', image: '/images/projects/crimson/Gym.jpg' },
-    { name: 'Turf', image: '/images/projects/crimson/Multipurpose-court.jpg' },
-    { name: 'Party Hall', image: '/images/projects/crimson/amenities/Multipurpose-Hall.jpg' },
-    { name: 'Swimming Pool', image: '/images/projects/crimson/amenities/Swimming-Pool.jpg' },
-    { name: 'Sensory Floor Games', image: '/images/projects/amenities/crimson/Floor-Games.jpg' },
-    { name: 'Children’s Play Area', image: '/images/projects/amenities/crimson/Childrens-Play-Area.jpg' },
-    { name: 'Clubhouse', image: '/images/projects/crimson/amenities/Clubhouse.jpg' },
-    { name: 'Informal Seating', image: '/images/projects/crimson/amenities/Informal-Seating.jpg' },
-    { name: 'Outdoor Chess', image: '/images/projects/crimson/amenities/Chess.jpg' },
-    { name: 'Party Lawn', image: '/images/projects/crimson/amenities/Party-Lawn.jpg' },
-    { name: 'Vehicle Free Podium', image: '/images/projects/crimson/amenities/Vehicle-Free-Podium.jpg' },
-    { name: 'Toddler’s Park', image: '/images/projects/crimson/amenities/Toddler\'s-Park.jpg' },
-    { name: 'Dining Deck', image: '/images/projects/crimson/Dining-Deck.jpg' },
-    { name: 'AV Room', image: '/images/projects/crimson/Theatre-Room.jpg' },
-  ],
-  groups: [
-    { title: 'Indoor', items: ['Gym', 'Game Room', 'Mini Theatre', 'Party Hall', 'Business Center'] },
-    {
-      title: 'Outdoor',
-      items: [
-        'Swimming Pool', "Kid's Pool", 'Badminton Court', 'Turf', 'Outdoor gym',
-        'Children’s play area', 'Dining Deck', 'Pebble Bed', 'Yoga Deck', 'Meditation Lawn',
-        'Deck with Lounge Seating', 'Rooftop Barbeque Lawn', 'Trampoline', 'Rock Climbing Wall',
-        'Reflexology Pathway', 'Party Lawn', 'Croquet Court', 'Outdoor Stage with Feature Wall',
-        'Toddler’s Park', 'Outdoor Chess', 'Sensory Floor Game', 'Elder Plaza with Seater',
-        'Podium with Ample Seater and Greenery',
+    amenities: {
+      eyebrow: 'LIFESTYLE & AMENITIES',
+      title: 'A clubhouse, and then some.',
+      headline: '40+ Lifestyle Amenities & 15,000 sq.ft. Grand Club House',
+      slides: [
+        { name: 'Party Dining', image: '/images/project/crimson/amenities/Party-Dining.jpg' },
+        { name: 'Outdoor Gym', image: '/images/project/crimson/amenities/Outdoor-Gym.jpg' },
+        { name: 'Indoor Games', image: '/images/project/crimson/amenities/Indoor-Game.jpg' },
+        { name: 'Badminton Court', image: '/images/project/crimson/amenities/Badminton-Court.jpg' },
+        { name: 'Gym', image: '/images/project/crimson/amenities/Gym.jpg' },
+        { name: 'Turf', image: '/images/project/crimson/amenities/Multipurpose-court.jpg' },
+        { name: 'Party Hall', image: '/images/project/crimson/amenities/Multipurpose-Hall.jpg' },
+        { name: 'Swimming Pool', image: '/images/project/crimson/amenities/Swimming-Pool.jpg' },
+        {
+          name: 'Sensory Floor Games',
+          image: '/images/project/crimson/amenities/Floor-Games.jpg',
+        },
+        {
+          name: 'Children’s Play Area',
+          image: '/images/project/crimson/amenities/Childrens-Play-Area.jpg',
+        },
+        { name: 'Clubhouse', image: '/images/project/crimson/amenities/Clubhouse.jpg' },
+        {
+          name: 'Informal Seating',
+          image: '/images/project/crimson/amenities/Informal-Seating.jpg',
+        },
+        { name: 'Outdoor Chess', image: '/images/project/crimson/amenities/Chess.jpg' },
+        { name: 'Party Lawn', image: '/images/project/crimson/amenities/Party-Lawn.jpg' },
+        {
+          name: 'Vehicle Free Podium',
+          image: '/images/project/crimson/amenities/Vehicle-Free-Podium.jpg',
+        },
+        { name: 'Toddler’s Park', image: "/images/project/crimson/amenities/Toddler's-Park.jpg" },
+        { name: 'Dining Deck', image: '/images/project/crimson/Dining-Deck.jpg' },
+        { name: 'AV Room', image: '/images/project/crimson/Theatre-Room.jpg' },
+      ],
+      groups: [
+        {
+          title: 'Indoor',
+          items: ['Gym', 'Game Room', 'Mini Theatre', 'Party Hall', 'Business Center'],
+        },
+        {
+          title: 'Outdoor',
+          items: [
+            'Swimming Pool',
+            "Kid's Pool",
+            'Badminton Court',
+            'Turf',
+            'Outdoor gym',
+            'Children’s play area',
+            'Dining Deck',
+            'Pebble Bed',
+            'Yoga Deck',
+            'Meditation Lawn',
+            'Deck with Lounge Seating',
+            'Rooftop Barbeque Lawn',
+            'Trampoline',
+            'Rock Climbing Wall',
+            'Reflexology Pathway',
+            'Party Lawn',
+            'Croquet Court',
+            'Outdoor Stage with Feature Wall',
+            'Toddler’s Park',
+            'Outdoor Chess',
+            'Sensory Floor Game',
+            'Elder Plaza with Seater',
+            'Podium with Ample Seater and Greenery',
+          ],
+        },
+        {
+          title: 'Services & Security',
+          items: [
+            'Rest Room for maids and drivers',
+            'Rain water harvesting',
+            'Water softening plant',
+            'Sewage treatment plant',
+            'CCTV surveillance',
+            '24*7 Security',
+            'Intercom',
+            'Outdoor Landscape',
+            'Well defined driveway',
+            'App based entry/exit controls',
+            'Featured Lighting for Elevation',
+            'Power Backup for all homes',
+          ],
+        },
       ],
     },
-    {
-      title: 'Services & Security',
-      items: [
-        'Rest Room for maids and drivers', 'Rain water harvesting', 'Water softening plant',
-        'Sewage treatment plant', 'CCTV surveillance', '24*7 Security', 'Intercom',
-        'Outdoor Landscape', 'Well defined driveway', 'App based entry/exit controls',
-        'Featured Lighting for Elevation', 'Power Backup for all homes',
-      ],
-    },
-  ],
-},
 
     neighbourhood: {
       eyebrow: 'THE NEIGHBOURHOOD',
@@ -1553,8 +1988,8 @@ amenities: {
     homes: {
       eyebrow: 'THE HOMES',
       title: 'Efficiently planned.',
-      image: '/images/projects/infinium-sky-9-homes.webp',
-      sketch: '/images/project/sky9/homes/building-lines.svg',
+      image: '/images/project/sky9/configuration/building.webp',
+      sketch: '/images/project/sky9/configuration/building.webp',
       imageAlt: 'Infinium Sky 9 apartments',
       homes: [
         { type: '2 BHK · Apartment', area: '827 to 1,105 sq.ft.', soldOut: true },
@@ -1575,7 +2010,10 @@ amenities: {
               title: 'Structure',
               rows: [
                 r('Floors', 'Basement + Stilt + 9 floors'),
-                r('Structure System', 'RCC Framed Structure with isolated footing - Earthquake resistant (Seismic compliant - Zone 3)'),
+                r(
+                  'Structure System',
+                  'RCC Framed Structure with isolated footing - Earthquake resistant (Seismic compliant - Zone 3)',
+                ),
                 r('Masonry', '200mm external walls & 100mm internal walls'),
                 r('Floor to Floor Height', '2950 mm (incl. slab)'),
                 r('ATT', 'Anti-termite treatment will be provided'),
@@ -1594,34 +2032,66 @@ amenities: {
             {
               title: 'Wall & Ceiling Finishes',
               rows: [
-                r('Living, Dining, Bedrooms', '2 coats of putty, 1 coat of primer & 2 coats of premium emulsion paint'),
+                r(
+                  'Living, Dining, Bedrooms',
+                  '2 coats of putty, 1 coat of primer & 2 coats of premium emulsion paint',
+                ),
                 r('Exterior Walls', "As per architect's design intent"),
               ],
             },
             {
               title: 'Kitchen / Utility',
               rows: [
-                r('Counter Top', 'Polished granite slab of 600 mm width at 860 mm height from the finished floor level'),
+                r(
+                  'Counter Top',
+                  'Polished granite slab of 600 mm width at 860 mm height from the finished floor level',
+                ),
                 r('Wall Dado', 'Wall tiles for 600 mm height from counter top'),
-                r('Electrical Provision', 'One point each for mixer / grinder, refrigerator, oven and washing machine'),
-                r('Plumbing Provision', 'One point each for sink faucet, water purifier and washing machine'),
-                r('Others', ['Provision for chimney', 'Provision for water purifier', 'Leading good quality brand SS sink with drain board and sink faucet']),
+                r(
+                  'Electrical Provision',
+                  'One point each for mixer / grinder, refrigerator, oven and washing machine',
+                ),
+                r(
+                  'Plumbing Provision',
+                  'One point each for sink faucet, water purifier and washing machine',
+                ),
+                r('Others', [
+                  'Provision for chimney',
+                  'Provision for water purifier',
+                  'Leading good quality brand SS sink with drain board and sink faucet',
+                ]),
               ],
             },
             {
               title: 'Bathroom',
               rows: [
-                r('Sanitary Fixtures & CP Fittings', 'Top brands Jaquar / American Standard / equivalent'),
-                r('Inner Pipe Lines', ['Concealed CPVC pipe lines', 'UPVC for other plumbing lines', 'PVC line for underground drainage']),
+                r(
+                  'Sanitary Fixtures & CP Fittings',
+                  'Top brands Jaquar / American Standard / equivalent',
+                ),
+                r('Inner Pipe Lines', [
+                  'Concealed CPVC pipe lines',
+                  'UPVC for other plumbing lines',
+                  'PVC line for underground drainage',
+                ]),
                 r('Wall Dado', "Wall tiles up to 7' height from finished floor level"),
-                r('Others', 'Provision for exhaust will be provided in all bathrooms, electrical provision for shaver/ hair dryer, geyser and exhaust fan'),
+                r(
+                  'Others',
+                  'Provision for exhaust will be provided in all bathrooms, electrical provision for shaver/ hair dryer, geyser and exhaust fan',
+                ),
               ],
             },
             {
               title: 'Doors',
               rows: [
-                r('Main Door', "Seasoned wood frame with designer shutter of 7' height with stylish inlay and digital door lock with smart access features"),
-                r('Bedroom Doors', "Seasoned wood frame with designer shutter / FRP door of 7' height with leading good quality locks, handles & door stopper"),
+                r(
+                  'Main Door',
+                  "Seasoned wood frame with designer shutter of 7' height with stylish inlay and digital door lock with smart access features",
+                ),
+                r(
+                  'Bedroom Doors',
+                  "Seasoned wood frame with designer shutter / FRP door of 7' height with leading good quality locks, handles & door stopper",
+                ),
                 r('Bathroom Doors', 'Waterproof Doors'),
               ],
             },
@@ -1638,10 +2108,19 @@ amenities: {
               rows: [
                 r('Power Supply', '3 Phase power supply will be provided'),
                 r('Safety Devices', 'MCB, ELCB & DB of leading brands'),
-                r('Cables / Wires', 'Fire Retardant Low Smoke (FRLS) copper wires of leading brands (Finolex / Havells / equivalent)'),
+                r(
+                  'Cables / Wires',
+                  'Fire Retardant Low Smoke (FRLS) copper wires of leading brands (Finolex / Havells / equivalent)',
+                ),
                 r('Switches & Sockets', 'Leading brands (Honeywell / Schneider / equivalent)'),
-                r('Air Conditioner Points', 'Split AC points will be provided for master bedroom and living only (electrical & core-cutting only)'),
-                r('DTH / TV Points', 'DTH point will be given in living / dining and Master bedroom'),
+                r(
+                  'Air Conditioner Points',
+                  'Split AC points will be provided for master bedroom and living only (electrical & core-cutting only)',
+                ),
+                r(
+                  'DTH / TV Points',
+                  'DTH point will be given in living / dining and Master bedroom',
+                ),
                 r('Power Backup', 'Power backup for all homes (500 W)'),
               ],
             },
@@ -1654,10 +2133,19 @@ amenities: {
                 r('Sewage Treatment', 'Centralized STP'),
                 r('Rainwater', 'Rainwater Harvesting planned'),
                 r('Safety', '24x7 Surveillance with CCTV across all common areas'),
-                r('Security', 'Security Booth at the entrance / entry & exit controlled using mobile app'),
-                r('Compound Wall', 'All around site periphery fenced with compound wall with entry / exit gates'),
+                r(
+                  'Security',
+                  'Security Booth at the entrance / entry & exit controlled using mobile app',
+                ),
+                r(
+                  'Compound Wall',
+                  'All around site periphery fenced with compound wall with entry / exit gates',
+                ),
                 r('Landscape', "External landscape as per Architect's design intent"),
-                r('Common Area Power Backup', '100% power back-up for all common areas, service & amenities'),
+                r(
+                  'Common Area Power Backup',
+                  '100% power back-up for all common areas, service & amenities',
+                ),
                 r('Lifts', 'Automatic lifts with safety features from top brand'),
               ],
             },
@@ -1667,49 +2155,83 @@ amenities: {
     },
 
     amenities: {
-  eyebrow: 'LIFESTYLE & AMENITIES',
-  title: 'Sky-high celebrations.',
-  headline: '35 Amenities',
-  slides: [
-    { name: 'Gym', image: '/images/projects/sky9/Amenities/Gym.jpg' },
-    { name: 'Indoor Games Room', image: '/images/projects/sky9/Amenities/Indoor-Games-Room.jpg' },
-    { name: 'Indoor Kids Play Area', image: '/images/projects/sky9/Amenities/Indoor-Kids-Play-area.jpg' },
-    { name: 'Mini Theatre', image: '/images/projects/sky9/Amenities/Mini-Theatre.jpg' },
-    { name: 'Party Hall', image: '/images/projects/sky9/Amenities/Multipurpose-Hall.jpg' },
-    { name: 'Outdoor Gym', image: '/images/projects/sky9/Amenities/Outdoor-Gym.jpg' },
-    { name: 'Outdoor Kids Play Area', image: '/images/projects/sky9/Amenities/Outdoor Kids Play area.jpg' },
-    { name: 'Swimming Pool', image: '/images/projects/sky9/Amenities/Swimming-Pool.jpg' },
-    { name: 'Turf', image: '/images/projects/sky9/Amenities/Turf.jpg' },
-    { name: 'Yoga Room', image: '/images/projects/sky9/Amenities/Yoga.jpg' },
-  ],
-  groups: [
-    {
-      title: 'Indoor',
-      items: [
-        'Indoor Gym', 'Indoor Games Room', 'Indoor Kids Play Area', 'Mini Theatre', 'Party Hall',
-        'Yoga Room', 'Aerobics Room', 'Business Centre', 'Grocery Store', 'Ironing Space',
+      eyebrow: 'LIFESTYLE & AMENITIES',
+      title: 'Sky-high celebrations.',
+      headline: '35 Amenities',
+      slides: [
+        { name: 'Gym', image: '/images/project/sky9/Amenities/Gym.jpg' },
+        {
+          name: 'Indoor Games Room',
+          image: '/images/project/sky9/Amenities/Indoor-Games-Room.jpg',
+        },
+        {
+          name: 'Indoor Kids Play Area',
+          image: '/images/project/sky9/Amenities/Indoor-Kids-Play-area.jpg',
+        },
+        { name: 'Mini Theatre', image: '/images/project/sky9/Amenities/Mini-Theatre.jpg' },
+        { name: 'Party Hall', image: '/images/project/sky9/Amenities/Multipurpose-Hall.jpg' },
+        { name: 'Outdoor Gym', image: '/images/project/sky9/Amenities/Outdoor-Gym.jpg' },
+        {
+          name: 'Outdoor Kids Play Area',
+          image: '/images/project/sky9/Amenities/Outdoor Kids Play area.jpg',
+        },
+        { name: 'Swimming Pool', image: '/images/project/sky9/Amenities/Swimming-Pool.jpg' },
+        { name: 'Turf', image: '/images/project/sky9/Amenities/Turf.jpg' },
+        { name: 'Yoga Room', image: '/images/project/sky9/Amenities/Yoga.jpg' },
+      ],
+      groups: [
+        {
+          title: 'Indoor',
+          items: [
+            'Indoor Gym',
+            'Indoor Games Room',
+            'Indoor Kids Play Area',
+            'Mini Theatre',
+            'Party Hall',
+            'Yoga Room',
+            'Aerobics Room',
+            'Business Centre',
+            'Grocery Store',
+            'Ironing Space',
+          ],
+        },
+        {
+          title: 'Outdoor',
+          items: [
+            'Swimming Pool',
+            'Kids Pool',
+            'School Bus Bay',
+            'Walking & Jogging Track',
+            'Turf (Football / Cricket)',
+            'Badminton Court',
+            'Elders Plaza',
+            'Rock Climbing Wall',
+            "Outdoor Children's Play Area",
+            'Trampoline',
+            'Entry Plaza with Seater',
+            'Water Feature Wall',
+            'Outdoor Gym',
+          ],
+        },
+        {
+          title: 'Services & Security',
+          items: [
+            'Restroom for Househelp and Drivers',
+            'Rainwater Harvesting',
+            'Sewage Treatment Plant',
+            'Water Softening Plant',
+            'CCTV Surveillance',
+            '24x7 Security',
+            'Intercom',
+            'Outdoor Landscape',
+            'Well-defined Driveway',
+            'App-based Entry/Exit Controls',
+            'Featured Lighting for Elevation',
+            'Power Backup for all Homes',
+          ],
+        },
       ],
     },
-    {
-      title: 'Outdoor',
-      items: [
-        'Swimming Pool', 'Kids Pool', 'School Bus Bay', 'Walking & Jogging Track',
-        'Turf (Football / Cricket)', 'Badminton Court', 'Elders Plaza', 'Rock Climbing Wall',
-        "Outdoor Children's Play Area", 'Trampoline', 'Entry Plaza with Seater',
-        'Water Feature Wall', 'Outdoor Gym',
-      ],
-    },
-    {
-      title: 'Services & Security',
-      items: [
-        'Restroom for Househelp and Drivers', 'Rainwater Harvesting', 'Sewage Treatment Plant',
-        'Water Softening Plant', 'CCTV Surveillance', '24x7 Security', 'Intercom',
-        'Outdoor Landscape', 'Well-defined Driveway', 'App-based Entry/Exit Controls',
-        'Featured Lighting for Elevation', 'Power Backup for all Homes',
-      ],
-    },
-  ],
-},
 
     neighbourhood: {
       eyebrow: 'THE NEIGHBOURHOOD',
