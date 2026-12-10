@@ -29,10 +29,10 @@ export default function Navbar() {
    * These are the only pages where the navbar can start
    * in its transparent/light-on-hero state.
    */
-  const isLight =
-    pathname === '/' ||
-    pathname === '/privacy-policy' ||
-    pathname === '/terms-and-conditions';
+  // const isLight =
+  //   pathname === '/' ||
+  //   pathname === '/privacy-policy' ||
+  //   pathname === '/terms-and-conditions';
 
   /*
    * On the allowed light pages:
@@ -42,7 +42,7 @@ export default function Navbar() {
    * On every other page:
    *   - Always behave as scrolled
    */
-  const navbarIsScrolled = isLight ? isScrolled : true;
+  const navbarIsScrolled = isScrolled;
 
   const closeMenus = useCallback(() => {
     setMenuOpen(false);

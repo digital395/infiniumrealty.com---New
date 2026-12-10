@@ -6,7 +6,7 @@ import CareersBar from '@/components/section/leadership/CareersBar';
 import VisionSection from '@/components/section/leadership/VisionSection';
 import { leadershipContent as c } from '@/data/leadership';
 // import PageHero from '@/components/common/inner-hero/main';
-import Hero from '@/components/common/hero';
+import Hero from '@/components/common/hero3';
 import { InfiniHomeData } from '@/data/infinihome';
 import ContactSection from '@/components/common/cta';
 

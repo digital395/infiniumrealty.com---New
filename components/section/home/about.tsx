@@ -497,9 +497,11 @@ export default function AboutInfinium() {
               xl:text-[70px]
             "
           >
-            <GlassText duration={5.5}>
-              The INFINIUM Story
-            </GlassText>
+        <GlassText duration={5.5}>
+  The 
+  <br className="hidden lg:block" />
+  INFINIUM Story
+</GlassText>
           </motion.h2>
 
           {/* ===================================================
@@ -513,7 +515,6 @@ export default function AboutInfinium() {
               flex
               items-center
               gap-3
-
               sm:mt-8
             "
           >

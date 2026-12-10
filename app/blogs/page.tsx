@@ -4,7 +4,7 @@ import LeadForm from '@/components/common/LeadForm';
 import BlogsSection from '@/components/section/blogs/BlogsSection';
 import { blogCategories, blogsPageContent as c, getBlogCards } from '@/data/blogs';
 // import PageHero from '@/components/common/inner-hero/main';
-import Hero from '@/components/common/hero';
+import Hero from '@/components/common/hero3';
 import ContactSection from '@/components/common/cta';
 import { InfiniHomeData } from '@/data/infinihome';
 

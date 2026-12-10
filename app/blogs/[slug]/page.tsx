@@ -13,7 +13,7 @@ import {
   getRelatedPosts,
 } from '@/data/blogs';
 // import PageHero from '@/components/common/inner-hero/main';
-import Hero from '@/components/common/hero';
+import Hero from '@/components/common/hero3';
 import ContactSection from '@/components/common/cta';
 import { InfiniHomeData } from '@/data/infinihome';
 

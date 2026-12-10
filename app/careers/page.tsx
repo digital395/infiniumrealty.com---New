@@ -9,7 +9,7 @@ import GrowWithUs from '@/components/section/careers/GrowWithUs';
 import { careersContent as c } from '@/data/careers';
 import { getJobs } from '@/lib/jobs';
 // import PageHero from '@/components/common/inner-hero/main';
-import Hero from '@/components/common/hero';
+import Hero from '@/components/common/hero3';
 
 // Re-fetch jobs at most every 30 minutes, so visitors never trigger a lookup
 // export const revalidate = 1800;

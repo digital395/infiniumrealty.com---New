@@ -6,7 +6,7 @@ import LeadForm from '@/components/common/LeadForm';
 import AwardsList from '@/components/section/awards/AwardsList';
 import { awardsContent as c } from '@/data/awards';
 // import PageHero from '@/components/common/inner-hero/main';
-import Hero from '@/components/common/hero';
+import Hero from '@/components/common/hero3';
 import ContactSection from '@/components/common/cta';
 import { InfiniHomeData } from '@/data/infinihome';
 
