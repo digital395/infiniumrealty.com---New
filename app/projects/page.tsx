@@ -2,7 +2,7 @@ import ContactSection from '@/components/common/cta';
 // import PageHero from '@/components/common/inner-hero/main';
 import ProjectCollection from '@/components/section/project/main/overview/projectcollection';
 import { projectOverviewData } from '@/data/project-overview';
-import Hero from '@/components/common/hero';
+import Hero from '@/components/common/hero3';
 
 export default function ProjectsPage() {
   const { hero, projects, contact } = projectOverviewData;

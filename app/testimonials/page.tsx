@@ -6,7 +6,7 @@ import TestimonialsSection from '@/components/section/testimonials/TestimonialsS
 import EnquirySection from '@/components/common/EnquirySection';
 import { pageContent as c } from '@/data/testimonials';
 // import PageHero from '@/components/common/inner-hero/main';
-import Hero from '@/components/common/hero';
+import Hero from '@/components/common/hero3';
 import ContactSection from '@/components/common/cta';
 import { InfiniHomeData } from '@/data/infinihome';
 // export const metadata: Metadata = {
