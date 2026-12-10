@@ -373,10 +373,6 @@ export default function VideoSection() {
                   {/* glass chips */}
                  {/* Desktop-only labels */}
 <div className="hidden sm:block">
-  <div className="absolute bottom-7 left-7 flex items-center gap-2">
-    <Chip>Brand Film</Chip>
-    <Chip>Infinium Realty</Chip>
-  </div>
 
   <div className="absolute right-7 bottom-7">
     <Chip className="flex items-center gap-2">

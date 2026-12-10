@@ -477,32 +477,20 @@ export default function AboutInfinium() {
           =================================================== */}
 
           <motion.h2
-            variants={fadeUpVariants}
-            className="
-              mt-5
-              text-[42px]
-              leading-[1.02]
-              font-normal
-              tracking-[-1.8px]
-
-              sm:mt-6
-              sm:text-[50px]
-              sm:tracking-[-2px]
-
-              md:text-[58px]
-              md:tracking-[-2.4px]
-
-              lg:text-[62px]
-
-              xl:text-[70px]
-            "
-          >
-        <GlassText duration={5.5}>
-  The 
-  <br className="hidden lg:block" />
-  INFINIUM Story
-</GlassText>
-          </motion.h2>
+  variants={fadeUpVariants}
+  className="
+    mt-5
+    max-w-[760px]
+    overflow-visible
+    text-[clamp(1rem,4vw,5rem)]
+=    font-normal
+  "
+>
+  <GlassText duration={5.5}>
+    The
+      INFINIUM Story
+  </GlassText>
+</motion.h2>
 
           {/* ===================================================
               DIVIDER

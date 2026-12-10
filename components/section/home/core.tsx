@@ -79,6 +79,9 @@ const BUILDINGS: { src: string; h: number }[] = [
   { src: '/images/home/core/central16.webp', h: 100 },
   { src: '/images/home/core/harmony.webp', h: 84 },
   { src: '/images/home/core/lotusmeadows.webp', h: 96 },
+  { src: '/images/home/core/onelife.webp', h: 96 },
+  { src: '/images/home/core/crimson.webp', h: 96 },
+  { src: '/images/home/core/sky9.webp', h: 96 },
   // { src: '/images/home/core/buildings/building-5.png', h: 88 },
 ];
 

@@ -10,6 +10,7 @@ const projects = [
     id: 1,
     category: 'ONGOING PROJECTS',
     name: 'INFINIUM ALTITUDE',
+    price: '₹1.07 Cr onwards',
     tagline: 'Rise Above.Live Elevated.',
     description: 'Premium 2, 3, 3.5 & 4 BHK Apartments',
     location: 'Ganapathy – On Sathy Road',
@@ -23,6 +24,7 @@ const projects = [
     id: 2,
     category: 'ONGOING PROJECTS',
     name: 'INFINIUM LOTUS MEADOWS',
+    price: '₹99 Lacs onwards',
     tagline: 'Life & Serenity in Full Bloom.',
     description: '2 & 3 BHK Apartments',
     location: 'Saravanampatti',
@@ -36,6 +38,7 @@ const projects = [
     id: 3,
     category: 'ONGOING PROJECTS',
     name: 'INFINIUM CENTRAL 16',
+    price: '₹5.5 Cr onwards',
     tagline: 'A Privilege Called Home.',
     description: '4 BHK Luxury Villas',
     location: 'Ramanathapuram',
@@ -49,6 +52,7 @@ const projects = [
     id: 4,
     category: 'ONGOING PROJECTS',
     name: 'INFINIUM LOTUS MEADOWS VILLAS',
+    price: '₹2.59 Cr onwards',
     tagline: 'Life & Serenity in Full Bloom.',
     description: '3 & 4 BHK Villas',
     location: 'Saravanampatti',
@@ -62,6 +66,7 @@ const projects = [
     id: 5,
     category: 'ONGOING PROJECTS',
     name: 'INFINIUM HARMONY VILLAS',
+    price: '₹2.40 Cr onwards',
     tagline: 'Where Life Finds Its Own Rhythm.',
     description: '3 & 4 BHK Villas',
     location: 'Off Avinashi Road, opp. Reeds World School',
@@ -75,6 +80,7 @@ const projects = [
     id: 6,
     category: 'ONGOING PROJECTS',
     name: 'INFINIUM HARMONY APARTMENTS',
+    price: '₹1.10 Cr onwards',
     tagline: 'Where Life Finds Its Own Rhythm.',
     description: '3 BHK Apartments',
     location: 'Off Avinashi Road, opp. Reeds World School',
@@ -90,6 +96,7 @@ const projects = [
     id: 7,
     category: 'COMPLETED PROJECTS',
     name: 'INFINIUM CRIMSON CREST',
+    // price: '₹1.25 Cr onwards',
     tagline: 'A Legacy of Elevated Living.',
     description: '2 & 3 BHK Apartments',
     location: 'Peelamedu, Coimbatore',
@@ -103,6 +110,7 @@ const projects = [
     id: 8,
     category: 'COMPLETED PROJECTS',
     name: 'INFINIUM SKY 9',
+    // price: '₹1.25 Cr onwards',
     tagline: 'A Higher Way of Living. A Lasting Legacy.',
     description: '2 & 3 BHK Apartments',
     location: 'Goldwins, Coimbatore',
@@ -116,9 +124,8 @@ const projects = [
 
 const categories = [
   'ALL PROJECTS',
-  ...Array.from(new Set(projects.map((project) => project.category))).filter(
-    (category) => category !== 'COMPLETED PROJECTS',
-  ),
+  'ONGOING PROJECTS',
+  'COMPLETED PROJECTS',
 ];
 
 export default function ProjectsSection() {
@@ -298,7 +305,7 @@ useEffect(() => {
     ================================================== */}
     <div className="absolute top-4 left-4 z-20 sm:top-6 sm:left-6">
       <span
-        className={`inline-flex items-center gap-2 border px-3 py-2 text-[8px] font-bold tracking-[0.16em] uppercase shadow-[0_8px_25px_-10px_rgba(0,0,0,0.4)] backdrop-blur-md sm:px-3.5 sm:py-2.5 sm:text-[9px] ${
+        className={`inline-flex items-center gap-2 border px-3 py-2 text-[8px] tracking-[0.16em] uppercase shadow-[0_8px_25px_-10px_rgba(0,0,0,0.4)] backdrop-blur-md sm:px-3.5 sm:py-2.5 sm:text-[9px] ${
           currentProject.status === 'SOLD OUT'
             ? 'border-white/50 bg-white text-[#27344b]'
             : currentProject.status === 'UPCOMING'
@@ -329,7 +336,7 @@ useEffect(() => {
     <span className="absolute top-0 right-0 h-6 w-px bg-[#bb8753]/50" />
 
     {/* Project Name */}
-    <h3 className="text-[15px] font-bold leading-tight tracking-[-0.2px] text-white sm:text-[17px] md:text-[19px] lg:text-[21px]">
+    <h3 className="text-[14px] leading-tight tracking-[-0.2px] text-white sm:text-[17px] md:text-[19px] lg:text-[21px]">
       {currentProject.name}
     </h3>
 
@@ -340,26 +347,28 @@ useEffect(() => {
     </div>
 
     {/* Tagline */}
-    <p className="mt-1.5 text-[10px] font-bold leading-snug text-white/90 sm:text-[11px] md:text-xs">
+    <p className="mt-1.5 text-[12px] leading-snug text-white/90 sm:text-[11px] md:text-xs">
       {currentProject.tagline}
     </p>
 
     {/* Description */}
-    <p className="mt-1 text-[8px] font-bold leading-snug tracking-wide text-white/70 sm:text-[9px] md:text-[10px]">
+    <p className="mt-1 text-[12px] leading-snug tracking-wide text-white/70 sm:text-[9px] md:text-[10px]">
       {currentProject.description}
     </p>
-
+<p className="mt-2 text-[16px] font-semibold tracking-wide text-[#e2c98e] sm:text-[18px] lg:text-[20px]">
+  {currentProject.price}
+</p>
     {/* Features */}
-    <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1.5 border-t border-b border-white/10 py-2 text-[8px] font-bold text-white/80 sm:text-[9px] md:text-[10px]">
-      <span className="flex items-center gap-1 font-bold">
-        <MapPin size={10} className="shrink-0 text-[#bb8753]" />
+    <div className="mt-2 flex flex-wrap items-center gap-x-2 gap-y-1.5 border-t border-b border-white/10 py-2 text-[12px] text-white/80 sm:text-[9px] md:text-[10px]">
+      <span className="flex items-center gap-1 ">
+        <MapPin size={12} className="shrink-0 text-[#bb8753]" />
         {currentProject.location}
       </span>
 
       {currentProject.amenities && (
         <>
-          <span className="h-2.5 w-px bg-white/20" />
-          <span className="font-bold text-white/70">
+          <span className="h-5 w-px bg-white/20" />
+          <span className="text-white/70">
             {currentProject.amenities}
           </span>
         </>
@@ -372,22 +381,22 @@ useEffect(() => {
         href={currentProject.brochure}
         target="_blank"
         rel="noopener noreferrer"
-        className="group/button flex min-h-[32px] items-center justify-center gap-1 border border-[#bb8753] bg-transparent px-1 text-center text-[7px] font-bold tracking-wide text-white uppercase transition-all duration-300 hover:bg-[#bb8753] sm:text-[8px]"
+        className="group/button flex min-h-[32px] items-center justify-center gap-1 border border-[#bb8753] bg-transparent px-1 text-center text-[12px] tracking-wide text-white uppercase transition-all duration-300 hover:bg-[#bb8753] sm:text-[8px]"
       >
         View Brochure
         <ArrowUpRight
-          size={10}
+          size={12}
           className="transition-transform duration-300 group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5"
         />
       </a>
 
       <a
         href={currentProject.link}
-        className="group/button flex min-h-[32px] items-center justify-center gap-1 border border-[#bb8753] bg-[#bb8753] px-1 text-center text-[7px] font-bold tracking-wide text-white uppercase transition-all duration-300 hover:border-white hover:bg-white hover:text-[#27344b] hover:shadow-[0_8px_20px_-12px_rgba(255,255,255,0.5)] sm:text-[8px]"
+        className="group/button flex min-h-[32px] items-center justify-center gap-1 border border-[#bb8753] bg-[#bb8753] px-1 text-center text-[12px] tracking-wide text-white uppercase transition-all duration-300 hover:border-white hover:bg-white hover:text-[#27344b] hover:shadow-[0_8px_20px_-12px_rgba(255,255,255,0.5)] sm:text-[8px]"
       >
         Explore Project
         <ArrowUpRight
-          size={10}
+          size={12}
           className="transition-transform duration-300 group-hover/button:translate-x-0.5 group-hover/button:-translate-y-0.5"
         />
       </a>
