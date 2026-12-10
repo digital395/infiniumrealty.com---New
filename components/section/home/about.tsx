@@ -476,22 +476,24 @@ export default function AboutInfinium() {
               HEADING
           =================================================== */}
 
-          <motion.h2
+         <motion.h2
   variants={fadeUpVariants}
   className="
     mt-5
     max-w-[760px]
     overflow-visible
     text-[clamp(1rem,4vw,5rem)]
-=    font-normal
+    font-normal
   "
 >
   <GlassText duration={5.5}>
-    The
-      INFINIUM Story
+    The{' '}
+    <span className="italic">
+      INFINIUM
+    </span>{' '}
+    Story
   </GlassText>
 </motion.h2>
-
           {/* ===================================================
               DIVIDER
           =================================================== */}
