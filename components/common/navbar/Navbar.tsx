@@ -285,7 +285,7 @@ export default function Navbar() {
                   ${menuButtonClass}
                   hidden h-[40px] gap-3
                   bg-white/10 px-4
-                  text-[14px] font-bold tracking-wide
+                  text-[14px] tracking-wide
                   lg:flex
                 `}
               >

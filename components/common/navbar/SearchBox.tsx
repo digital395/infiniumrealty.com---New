@@ -41,7 +41,7 @@ export default function SearchBox({
       />
       <button
         type="submit"
-        className="bg-brand-gold absolute top-1/2 right-1.5 h-9 -translate-y-1/2 px-4 text-[13px] font-semibold text-white transition-colors duration-300 hover:bg-white hover:text-[#173c70]"
+        className="bg-brand-gold absolute top-1/2 right-1.5 h-9 -translate-y-1/2 px-4 text-[13px] text-white transition-colors duration-300 hover:bg-white hover:text-[#173c70]"
       >
         Search
       </button>

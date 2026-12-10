@@ -99,7 +99,7 @@ export default function DesktopMegaMenu({
                   <div className="mb-4 flex items-center gap-3">
                     <span className="bg-brand-gold h-0.5 w-5" />
 
-                    <h3 className="text-brand-gold text-[16px] font-semibold">
+                    <h3 className="text-brand-gold text-[16px]">
                       {category.label}
                     </h3>
                   </div>

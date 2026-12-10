@@ -90,7 +90,7 @@ export default function MenuOverlay({
       border border-brand-navy/30
       bg-transparent
       px-5
-      text-[14px] font-bold
+      text-[14px]
       tracking-wide
       text-brand-navy
       transition-all duration-300
@@ -159,7 +159,7 @@ export default function MenuOverlay({
                 <div>
                   <div className="mb-2 flex items-center gap-2">
                     <span className="bg-brand-gold h-[2px] w-4" />
-                    <span className="text-brand-gold text-[11px] font-semibold tracking-[0.12em] uppercase">
+                    <span className="text-brand-gold text-[11px] tracking-[0.12em] uppercase">
                       Pages
                     </span>
                   </div>
@@ -194,7 +194,7 @@ export default function MenuOverlay({
                   <div className="mb-2 flex items-center gap-2">
                     <span className="bg-brand-gold h-[2px] w-4" />
 
-                    <span className="text-brand-gold text-[11px] font-semibold tracking-[0.12em] uppercase">
+                    <span className="text-brand-gold text-[11px] tracking-[0.12em] uppercase">
                       Projects
                     </span>
                   </div>
@@ -226,7 +226,7 @@ export default function MenuOverlay({
           <div className="mb-4 flex items-center gap-3">
             <span className="bg-brand-gold h-[2px] w-5" />
 
-            <h2 className="text-brand-gold text-[14px] font-semibold tracking-[0.12em] uppercase">
+            <h2 className="text-brand-gold text-[14px] tracking-[0.12em] uppercase">
               Quick Links
             </h2>
           </div>
@@ -241,7 +241,7 @@ export default function MenuOverlay({
                     group flex items-center justify-between
                     border-b border-white/10
                     py-3
-                    text-[17px] font-semibold text-white
+                    text-[17px] text-white
                     transition-all duration-300
                     hover:pl-2
                     hover:text-[#e8bd88]
@@ -264,7 +264,7 @@ export default function MenuOverlay({
             <div className="flex items-center gap-3">
               <span className="bg-brand-gold h-[2px] w-5" />
 
-              <h2 className="text-brand-gold text-[16px] font-semibold">
+              <h2 className="text-brand-gold text-[16px]">
                 Featured Projects
               </h2>
             </div>
@@ -272,7 +272,7 @@ export default function MenuOverlay({
             <SmartLink
               href="/projects"
               onClick={onClose}
-              className="text-[14px] font-semibold text-white transition-colors hover:text-[#e8bd88]"
+              className="text-[14px] text-white transition-colors hover:text-[#e8bd88]"
             >
               View all
             </SmartLink>
@@ -376,12 +376,12 @@ export default function MenuOverlay({
                 <div className="mb-3 flex items-center justify-between">
                   <div className="flex items-center gap-3">
                     <span className="bg-brand-gold h-0.5 w-5" />
-                    <h2 className="text-brand-gold text-[16px] font-semibold">Featured projects</h2>
+                    <h2 className="text-brand-gold text-[16px]">Featured projects</h2>
                   </div>
                   <SmartLink
                     href="/projects"
                     onClick={onClose}
-                    className="text-[14px] font-semibold text-white"
+                    className="text-[14px] text-white"
                   >
                     View all
                   </SmartLink>

@@ -21,7 +21,7 @@ export default function DesktopLink({
       className={`
         group relative inline-flex items-center
         px-2 py-2
-        text-[16px] font-bold
+        text-[16px]
         transition-colors duration-300
         ${
           light

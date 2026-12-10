@@ -7,7 +7,7 @@ export const HomeData = {
     },
     {
       type: 'animation',
-      backgroundDesktop: '/images/home/hero/bg.webp',
+      backgroundDesktop: '/images/home/hero/bg.webp', 
       backgroundMobile: '/images/home/hero/phone-bg.webp',
       building: '/images/home/hero/altitude.webp',
       eyebrow: "THE SKY ISN'T THE LIMIT",

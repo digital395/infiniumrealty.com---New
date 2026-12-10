@@ -28,6 +28,12 @@ export default function HeroCarousel({
   const containerRef = useRef<HTMLDivElement>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
 
+  // Swipe / drag tracking
+  const touchStartX = useRef<number | null>(null);
+  const touchStartY = useRef<number | null>(null);
+  const mouseStartX = useRef<number | null>(null);
+  const isDragging = useRef(false);
+
   const [isDesktop, setIsDesktop] = useState(false);
   const [shouldLoad, setShouldLoad] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
@@ -57,8 +63,6 @@ export default function HeroCarousel({
   /*
    * ============================================================
    * FILTER VIDEO ON MOBILE
-   *
-   * Videos are completely removed from the carousel on mobile.
    * ============================================================
    */
 
@@ -81,8 +85,6 @@ export default function HeroCarousel({
   /*
    * ============================================================
    * LOAD HERO WHEN NEAR VIEWPORT
-   *
-   * Only desktop video needs lazy loading.
    * ============================================================
    */
 
@@ -126,8 +128,6 @@ export default function HeroCarousel({
   /*
    * ============================================================
    * VIDEO
-   *
-   * Video can ONLY exist on desktop.
    * ============================================================
    */
 
@@ -166,6 +166,7 @@ export default function HeroCarousel({
   const nextSlide = useCallback(() => {
     setActiveIndex((current) => {
       if (visibleSlides.length === 0) return 0;
+
       return (current + 1) % visibleSlides.length;
     });
   }, [visibleSlides.length]);
@@ -179,9 +180,119 @@ export default function HeroCarousel({
   const previousSlide = useCallback(() => {
     setActiveIndex((current) => {
       if (visibleSlides.length === 0) return 0;
-      return (current - 1 + visibleSlides.length) % visibleSlides.length;
+
+      return (
+        (current - 1 + visibleSlides.length) %
+        visibleSlides.length
+      );
     });
   }, [visibleSlides.length]);
+
+  /*
+   * ============================================================
+   * TOUCH SWIPE
+   *
+   * Works on phone/tablet.
+   * Vertical scrolling is preserved.
+   * Only a horizontal swipe changes slides.
+   * ============================================================
+   */
+
+  const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
+    if (visibleSlides.length <= 1) return;
+
+    const touch = event.touches[0];
+
+    touchStartX.current = touch.clientX;
+    touchStartY.current = touch.clientY;
+  };
+
+  const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
+    if (
+      visibleSlides.length <= 1 ||
+      touchStartX.current === null ||
+      touchStartY.current === null
+    ) {
+      return;
+    }
+
+    const touch = event.changedTouches[0];
+
+    const deltaX = touch.clientX - touchStartX.current;
+    const deltaY = touch.clientY - touchStartY.current;
+
+    touchStartX.current = null;
+    touchStartY.current = null;
+
+    // Ignore mostly-vertical gestures so page scrolling still works.
+    if (Math.abs(deltaX) <= Math.abs(deltaY)) {
+      return;
+    }
+
+    // Minimum swipe distance.
+    const swipeThreshold = 50;
+
+    if (Math.abs(deltaX) < swipeThreshold) {
+      return;
+    }
+
+    if (deltaX < 0) {
+      nextSlide();
+    } else {
+      previousSlide();
+    }
+  };
+
+  /*
+   * ============================================================
+   * MOUSE DRAG
+   *
+   * Allows manual dragging on desktop.
+   * ============================================================
+   */
+
+  const handleMouseDown = (
+    event: React.MouseEvent<HTMLDivElement>,
+  ) => {
+    if (visibleSlides.length <= 1) return;
+
+    mouseStartX.current = event.clientX;
+    isDragging.current = true;
+  };
+
+  const handleMouseUp = (
+    event: React.MouseEvent<HTMLDivElement>,
+  ) => {
+    if (
+      visibleSlides.length <= 1 ||
+      mouseStartX.current === null ||
+      !isDragging.current
+    ) {
+      return;
+    }
+
+    const deltaX = event.clientX - mouseStartX.current;
+
+    mouseStartX.current = null;
+    isDragging.current = false;
+
+    const dragThreshold = 50;
+
+    if (Math.abs(deltaX) < dragThreshold) {
+      return;
+    }
+
+    if (deltaX < 0) {
+      nextSlide();
+    } else {
+      previousSlide();
+    }
+  };
+
+  const handleMouseLeave = () => {
+    mouseStartX.current = null;
+    isDragging.current = false;
+  };
 
   /*
    * ============================================================
@@ -236,6 +347,11 @@ export default function HeroCarousel({
   return (
     <section
       ref={containerRef}
+      onTouchStart={handleTouchStart}
+      onTouchEnd={handleTouchEnd}
+      onMouseDown={handleMouseDown}
+      onMouseUp={handleMouseUp}
+      onMouseLeave={handleMouseLeave}
       className="relative isolate mx-auto aspect-[400/767] w-full overflow-hidden bg-black lg:aspect-[1520/750]"
     >
       {/* ========================================================
@@ -314,58 +430,44 @@ export default function HeroCarousel({
       <div className="pointer-events-none absolute inset-0 bg-black/20" />
 
       {/* ========================================================
-          CONTROLS
+          BOTTOM INDICATORS
+          Clickable on desktop + phone
           ======================================================== */}
 
       {visibleSlides.length > 1 && (
-        <>
-          <button
-            type="button"
-            onClick={previousSlide}
-            aria-label="Previous slide"
-            className="absolute top-1/2 left-3 z-50 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-2xl text-white backdrop-blur-sm transition hover:bg-black/60 sm:left-5 sm:h-12 sm:w-12"
-          >
-            ←
-          </button>
+        <div className="absolute bottom-8 left-1/2 z-30 flex -translate-x-1/2 gap-2">
+          {visibleSlides.map((slide, index) => {
+            let key: string;
 
-          <button
-            type="button"
-            onClick={nextSlide}
-            aria-label="Next slide"
-            className="absolute top-1/2 right-3 z-50 flex h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full bg-black/40 text-2xl text-white backdrop-blur-sm transition hover:bg-black/60 sm:right-5 sm:h-12 sm:w-12"
-          >
-            →
-          </button>
+            if (slide.type === 'video') {
+              key = `video-${slide.src}`;
+            } else if (slide.type === 'banner') {
+              key = `banner-${slide.desktopSrc || ''}-${slide.mobileSrc || ''}`;
+            } else {
+              key = `property-${slide.buildingImage}`;
+            }
 
-          <div className="absolute bottom-8 left-1/2 z-30 flex -translate-x-1/2 gap-2">
-            {visibleSlides.map((slide, index) => {
-              let key: string;
-
-              if (slide.type === 'video') {
-                key = `video-${slide.src}`;
-              } else if (slide.type === 'banner') {
-                key = `banner-${slide.desktopSrc || ''}-${slide.mobileSrc || ''}`;
-              } else {
-                key = `property-${slide.buildingImage}`;
-              }
-
-              return (
-                <button
-                  key={key}
-                  type="button"
-                  onClick={() => setActiveIndex(index)}
-                  aria-label={`Go to slide ${index + 1}`}
-                  aria-current={index === activeIndex}
-                  className={`h-2 rounded-full transition-all ${
-                    index === activeIndex
-                      ? 'w-8 bg-white'
-                      : 'w-2 bg-white/50'
-                  }`}
-                />
-              );
-            })}
-          </div>
-        </>
+            return (
+              <button
+                key={key}
+                type="button"
+                onClick={(event) => {
+                  // Prevent the click from being interpreted as
+                  // part of a drag gesture.
+                  event.stopPropagation();
+                  setActiveIndex(index);
+                }}
+                aria-label={`Go to slide ${index + 1}`}
+                aria-current={index === activeIndex}
+                className={`h-2 rounded-full transition-all ${
+                  index === activeIndex
+                    ? 'w-8 bg-white'
+                    : 'w-2 bg-white/50'
+                }`}
+              />
+            );
+          })}
+        </div>
       )}
     </section>
   );
