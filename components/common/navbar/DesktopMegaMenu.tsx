@@ -94,7 +94,7 @@ export default function DesktopMegaMenu({
         w-[min(1050px,calc(100vw-48px))]
         -translate-x-1/2
         border-t border-white/10
-        bg-[#142f59]/98
+        bg-brand-navy
         shadow-2xl shadow-black/20
         backdrop-blur-2xl
         lg:block
@@ -138,7 +138,7 @@ export default function DesktopMegaMenu({
                       transition-all
                       duration-200
                       hover:translate-x-1
-                      hover:text-[#e8bd88]
+                      hover:text-brand-gold
                     "
                   >
                     <span className="whitespace-nowrap">

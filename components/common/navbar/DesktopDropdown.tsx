@@ -61,7 +61,7 @@ export default function DesktopDropdown({
             animate="visible"
             exit="exit"
             transition={duration === 0 ? { duration: 0 } : undefined}
-            className="absolute top-full z-120 mt-2 w-57.5 -translate-x-1/2 overflow-hidden border-t border-white/10 bg-[#142f59]/98 p-2 shadow-xl backdrop-blur-xl"
+            className="absolute top-full z-120 mt-2 w-57.5 -translate-x-1/2 overflow-hidden border-t border-white/10 bg-brand-navy p-2 shadow-xl backdrop-blur-xl"
           >
             {item.children?.map((child) => (
               <SmartLink

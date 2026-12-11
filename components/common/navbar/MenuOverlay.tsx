@@ -72,7 +72,7 @@ export default function MenuOverlay({
     hidden h-dvh
     w-[560px] max-w-[90vw]
     flex-col
-    bg-[#142f59]
+    bg-brand-navy
     shadow-[-20px_0_60px_rgba(11,28,58,0.45)]
     lg:flex
   "
@@ -117,7 +117,7 @@ export default function MenuOverlay({
       <motion.div
         initial={{ opacity: 0, y: -5 }}
         animate={{ opacity: 1, y: 0 }}
-        className="w-full border border-white/10 bg-[#10294d] p-4"
+        className="w-full border border-white/10 bg-brand-navy p-4"
       >
         {(() => {
           const query = searchQuery.toLowerCase().trim();

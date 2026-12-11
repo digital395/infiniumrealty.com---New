@@ -13,7 +13,7 @@ export default function EnquiryButton({
       type="button"
       onClick={onEnquiry}
       aria-label={navbarData.enquiry.ariaLabel}
-      className={`group bg-brand-gold inline-flex items-center justify-center gap-3 text-white transition-colors duration-300 hover:bg-white hover:text-[#173c70] ${className}`}
+      className={`group bg-brand-gold inline-flex items-center justify-center gap-3 text-white transition-colors duration-300 hover:bg-white hover:text-brand-navy ${className}`}
     >
       <span>Enquire with us</span>
       <ArrowIcon className="transition-transform duration-300 group-hover:translate-x-1" />
