@@ -59,7 +59,28 @@ export type FloorPlansData = {
 
 const seq = (base: string, count: number, ext = 'webp') =>
   Array.from({ length: count }, (_, i) => `${base}/${i + 1}.${ext}`);
+export type GalleryImage = string | { src: string; title?: string };
 
+export type GalleryCategory = {
+  id: string;
+  label: string; // "Exterior" | "Elevation" | "Amenities" | "Interior"
+  images: GalleryImage[];
+};
+
+export type GalleryMonth = {
+  id: string; // "sep-2026"
+  label: string; // "September 2026"  (last word must be the year)
+  images: GalleryImage[];
+};
+
+export type GalleryData = {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  categories: GalleryCategory[];
+  /** "Actual Site Images", shown as a month timeline */
+  progress?: GalleryMonth[];
+};
 /** normal row */
 const r = (label: string, value: string | string[]): SpecRow => ({ label, value });
 /** comparison row (one value per column) */
@@ -177,6 +198,7 @@ export type Project = {
     advantages?: NeighbourhoodGroup[];
   };
     floorPlans?: FloorPlansData;
+    gallery?: GalleryData;
 };
 
 export type ContactData = {
@@ -851,6 +873,80 @@ floorPlans: {
     },
   ],
 },
+gallery: {
+  eyebrow: 'GALLERY',
+  title: 'A closer look.',
+  description: 'Exteriors, elevations and amenities of Infinium Harmony.',
+  categories: [
+    {
+      id: 'exterior',
+      label: 'Exterior',
+      images: [
+        '/images/project/harmony/gallery/exterior/1.webp',
+        '/images/project/harmony/gallery/exterior/2.webp',
+        '/images/project/harmony/gallery/exterior/3.webp',
+        '/images/project/harmony/gallery/exterior/4.webp',
+        '/images/project/harmony/gallery/exterior/5.webp',
+        '/images/project/harmony/gallery/exterior/6.webp',
+        '/images/project/harmony/gallery/exterior/7.webp',
+        '/images/project/harmony/gallery/exterior/8.webp',
+        '/images/project/harmony/gallery/exterior/9.webp',
+        '/images/project/harmony/gallery/exterior/10.webp',
+        '/images/project/harmony/gallery/exterior/13.webp',
+        '/images/project/harmony/gallery/exterior/16.webp',
+        '/images/project/harmony/gallery/exterior/17.webp',
+        '/images/project/harmony/gallery/exterior/18.webp',
+        '/images/project/harmony/gallery/exterior/19.webp',
+        '/images/project/harmony/gallery/exterior/20.webp',
+        '/images/project/harmony/gallery/exterior/21.webp',
+        '/images/project/harmony/gallery/exterior/22.webp',
+        '/images/project/harmony/gallery/exterior/23.webp',
+        '/images/project/harmony/gallery/exterior/24.webp',
+      ],
+    },
+    {
+      id: 'elevation',
+      label: 'Elevation',
+      images: [
+        '/images/project/harmony/gallery/elevation/1.webp',
+        '/images/project/harmony/gallery/elevation/2.webp',
+        '/images/project/harmony/gallery/elevation/3.webp',
+        '/images/project/harmony/gallery/elevation/4.webp',
+        '/images/project/harmony/gallery/elevation/5.webp',
+      ],
+    },
+    {
+      id: 'amenities',
+      label: 'Amenities',
+      images: [
+        '/images/project/harmony/gallery/amenities/1.webp', '/images/project/harmony/gallery/amenities/2.webp',
+        '/images/project/harmony/gallery/amenities/3.webp', '/images/project/harmony/gallery/amenities/4.webp',
+        '/images/project/harmony/gallery/amenities/5.webp', '/images/project/harmony/gallery/amenities/6.webp',
+        '/images/project/harmony/gallery/amenities/7.webp', '/images/project/harmony/gallery/amenities/8.webp',
+        '/images/project/harmony/gallery/amenities/9.webp', '/images/project/harmony/gallery/amenities/10.webp',
+        '/images/project/harmony/gallery/amenities/11.webp', '/images/project/harmony/gallery/amenities/12.webp',
+        '/images/project/harmony/gallery/amenities/13.webp', '/images/project/harmony/gallery/amenities/14.webp',
+        '/images/project/harmony/gallery/amenities/15.webp', '/images/project/harmony/gallery/amenities/16.webp',
+        '/images/project/harmony/gallery/amenities/17.webp', '/images/project/harmony/gallery/amenities/18.webp',
+        '/images/project/harmony/gallery/amenities/19.webp', '/images/project/harmony/gallery/amenities/20.webp',
+        '/images/project/harmony/gallery/amenities/21.webp', '/images/project/harmony/gallery/amenities/22.webp',
+        '/images/project/harmony/gallery/amenities/23.webp', '/images/project/harmony/gallery/amenities/24.webp',
+        '/images/project/harmony/gallery/amenities/25.webp', '/images/project/harmony/gallery/amenities/26.webp',
+        '/images/project/harmony/gallery/amenities/27.webp', '/images/project/harmony/gallery/amenities/28.webp',
+        '/images/project/harmony/gallery/amenities/29.webp', '/images/project/harmony/gallery/amenities/30.webp',
+        '/images/project/harmony/gallery/amenities/31.webp', '/images/project/harmony/gallery/amenities/32.webp',
+        '/images/project/harmony/gallery/amenities/33.webp', '/images/project/harmony/gallery/amenities/34.webp',
+        '/images/project/harmony/gallery/amenities/35.webp', '/images/project/harmony/gallery/amenities/36.webp',
+        '/images/project/harmony/gallery/amenities/37.webp', '/images/project/harmony/gallery/amenities/38.webp',
+        '/images/project/harmony/gallery/amenities/39.webp', '/images/project/harmony/gallery/amenities/40.webp',
+        '/images/project/harmony/gallery/amenities/41.webp', '/images/project/harmony/gallery/amenities/42.webp',
+        '/images/project/harmony/gallery/amenities/43.webp', '/images/project/harmony/gallery/amenities/44.webp',
+        '/images/project/harmony/gallery/amenities/45.webp', '/images/project/harmony/gallery/amenities/46.webp',
+        '/images/project/harmony/gallery/amenities/47.webp', '/images/project/harmony/gallery/amenities/48.webp',
+      ],
+    },
+  ],
+},
   },
 
   /* ------------------------------ ONGOING ------------------------------- */
@@ -1182,6 +1278,49 @@ floorPlans: {
         },
       ],
     },
+  ],
+},
+
+gallery: {
+  eyebrow: 'GALLERY',
+  title: 'A closer look.',
+  description: 'Exteriors, elevations, amenities and month-by-month site progress at Infinium Altitude.',
+  categories: [
+    {
+      id: 'exterior',
+      label: 'Exterior',
+      images: [
+        { src: '/images/project/altitude/gallery/exterior/amphitheatre-viewpoint.jpg', title: 'Amphitheatre Viewpoint' },
+        { src: '/images/project/altitude/gallery/exterior/drive-way.jpg', title: 'Drive Way' },
+        { src: '/images/project/altitude/gallery/exterior/entrance-view.jpeg', title: 'Entrance View' },
+      ],
+    },
+    {
+      id: 'elevation',
+      label: 'Elevation',
+      images: [
+        { src: '/images/project/altitude/gallery/elevation/aerial-view.jpg', title: 'Aerial View' },
+        { src: '/images/project/altitude/gallery/elevation/apartment-day-view.jpeg', title: 'Apartment Day View' },
+        { src: '/images/project/altitude/gallery/elevation/apartment1-day-view.jpg', title: 'Apartment Day View 2' },
+        { src: '/images/project/altitude/gallery/elevation/apartment-dusk-view.jpg', title: 'Apartment Dusk View' },
+        { src: '/images/project/altitude/gallery/elevation/swimming-pool-view.jpg', title: 'Swimming Pool View' },
+      ],
+    },
+    {
+      id: 'amenities',
+      label: 'Amenities',
+      images: [
+        // { src: '/images/project/altitude/gallery/amenities/amenities.jpg', title: 'Amenities' },
+        { src: '/images/project/altitude/gallery/amenities/lobby-entrance.jpeg', title: 'Lobby Entrance' },
+        { src: '/images/project/altitude/gallery/amenities/mini-theatre.jpeg', title: 'Mini Theatre' },
+      ],
+    },
+  ],
+  progress: [
+    { id: 'sep-2026', label: 'September 2026', images: ['/images/project/altitude/gallery/progress/sep26/1.jpg', '/images/project/altitude/gallery/progress/sep26/2.jpg', '/images/project/altitude/gallery/progress/sep26/3.jpg'] },
+    { id: 'aug-2026', label: 'August 2026', images: ['/images/project/altitude/gallery/progress/aug26/1.jpeg', '/images/project/altitude/gallery/progress/aug26/2.jpeg', '/images/project/altitude/gallery/progress/aug26/3.jpeg'] },
+    { id: 'jul-2026', label: 'July 2026', images: ['/images/project/altitude/gallery/progress/july26/1.jpeg', '/images/project/altitude/gallery/progress/july26/2.jpeg', '/images/project/altitude/gallery/progress/july26/3.jpeg'] },
+    { id: 'jun-2026', label: 'June 2026', images: ['/images/project/altitude/gallery/progress/june26/1.jpg', '/images/project/altitude/gallery/progress/june26/2.jpg', '/images/project/altitude/gallery/progress/june26/3.jpg'] },
   ],
 },
   },
@@ -1906,6 +2045,266 @@ floorPlans: {
     },
   ],
 },
+gallery: {
+  eyebrow: 'GALLERY',
+  title: 'A closer look.',
+  description: 'Exteriors, elevations, amenities and month-by-month site progress at Infinium Lotus Meadows.',
+  categories: [
+    {
+      id: 'exterior',
+      label: 'Exterior',
+      images: [
+        {
+          src: '/images/project/lotusmeadows/gallery/Exterior/1-entrance.jpg',
+          title: 'Entrance',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Exterior/2entry-driveway.jpg',
+          title: 'Entry Driveway',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Exterior/3-entry-driveway-dusk.jpg',
+          title: 'Entry Driveway Dusk',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Exterior/4balcony-street-view.jpg',
+          title: 'Balcony to Street View',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Exterior/5villa-backyard.jpg',
+          title: 'Villa Backyard',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Exterior/6villa-street.jpg',
+          title: 'Villa Street View',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Exterior/7villa-dusk.jpg',
+          title: 'Villa Dusk View',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Exterior/8balcony-view.jpg',
+          title: 'Balcony View',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Exterior/9water-body-dusk.jpg',
+          title: 'Water Body Dusk',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Exterior/10water-body.jpg',
+          title: 'Water Body',
+        },
+      ],
+    },
+    {
+      id: 'elevation',
+      label: 'Elevation',
+      images: [
+        {
+          src: '/images/project/lotusmeadows/gallery/Elevation/1aerial-day.jpg',
+          title: 'Aerial View Day',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Elevation/2aerial_dusk.jpg',
+          title: 'Aerial View Dusk',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Elevation/3villa-day.jpg',
+          title: 'Villa Day View',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Elevation/4villa-dusk.jpg',
+          title: 'Villa Dusk View',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Elevation/5villa-dusk.jpg',
+          title: 'Villa Dusk View',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Elevation/6villa-dusk.jpg',
+          title: 'Villa Dusk View',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Elevation/7apartment-day.jpg',
+          title: 'Apartment Day View',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Elevation/8apartment-day.jpg',
+          title: 'Apartment Day View',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Elevation/9apartment-dusk.jpg',
+          title: 'Apartment Dusk View',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Elevation/10clubhouse.jpg',
+          title: 'Clubhouse',
+        },
+      ],
+    },
+    {
+      id: 'amenities',
+      label: 'Amenities',
+      images: [
+        {
+          src: '/images/project/lotusmeadows/gallery/Amenities/1av-room.jpg',
+          title: 'AV Room',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Amenities/2multipurpose-hall.jpg',
+          title: 'Multipurpose Hall',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Amenities/3osr.jpg',
+          title: 'OSR',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Amenities/4gym.jpg',
+          title: 'Gym',
+        },
+        {
+          src: '/images/project/lotusmeadows/galler/Amenities/5yoga-room.jpg',
+          title: 'Yoga Room',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Amenities/6outer-gym.jpg',
+          title: 'Outer Gym',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Amenities/7indoor-game.jpg',
+          title: 'Indoor Game',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Amenities/8chess-zoom.jpg',
+          title: 'Chess Zoom',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Amenities/9chess.jpg',
+          title: 'Chess',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Amenities/10kids-play-area.jpg',
+          title: 'Kids Play Area',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Amenities/11minisoccer.jpg',
+          title: 'Mini Soccer',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Amenities/12party-lawn.jpg',
+          title: 'Party Lawn',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Amenities/13party-lawn.jpg',
+          title: 'Party Lawn',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Amenities/14multi-play-court.jpg',
+          title: 'Multi Play Court',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Amenities/15sculpture-court.jpg',
+          title: 'Sculpture Court',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Amenities/16herbal-garden.jpg',
+          title: 'Herbal Garden',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Amenities/17seating-area.jpg',
+          title: 'Seating Area',
+        },
+        {
+          src: '/images/project/lotusmeadows/gallery/Amenities/18lotus-plaza.jpg',
+          title: 'Lotus Plaza',
+        },
+      ],
+    },
+  ],
+  progress: [
+    {
+      id: 'sep-2026',
+      label: 'September 2026',
+      images: [
+        '/images/project/lotusmeadows/gallery/construction/sep26/P1.jpg',
+        '/images/project/lotusmeadows/gallery/construction/sep26/P6.jpg',
+        '/images/project/lotusmeadows/gallery/construction/sep26/P9.jpg',
+      ],
+    },
+    {
+      id: 'aug-2026',
+      label: 'August 2026',
+      images: [
+        '/images/project/lotusmeadows/gallery/construction/aug26/P1.jpeg',
+        '/images/project/lotusmeadows/gallery/construction/aug26/P2.jpeg',
+        '/images/project/lotusmeadows/gallery/construction/aug26/P3.jpeg',
+      ],
+    },
+    {
+      id: 'jul-2026',
+      label: 'July 2026',
+      images: [
+        '/images/project/lotusmeadows/gallery/construction/july26/P2.jpeg',
+        '/images/project/lotusmeadows/gallery/construction/july26/P4.jpeg',
+        '/images/project/lotusmeadows/gallery/construction/july26/p5.jpeg',
+      ],
+    },
+    {
+      id: 'jun-2026',
+      label: 'June 2026',
+      images: [
+        '/images/project/lotusmeadows/gallery/construction/may26/p2.jpg',
+        '/images/project/lotusmeadows/gallery/construction/may26/p3.jpg',
+        '/images/project/lotusmeadows/gallery/construction/may26/p5.jpg',
+      ],
+    },
+    {
+      id: 'may-2026',
+      label: 'May 2026',
+      images: [
+        '/images/project/lotusmeadows/gallery/construction/may26/p2.jpg',
+        '/images/project/lotusmeadows/gallery/construction/may26/p3.jpg',
+        '/images/project/lotusmeadows/gallery/construction/may26/p5.jpg',
+      ],
+    },
+    {
+      id: 'apr-2026',
+      label: 'April 2026',
+      images: [
+        '/images/project/lotusmeadows/gallery/construction/apr26/p1.jpg',
+        '/images/project/lotusmeadows/gallery/construction/apr26/p3.jpg',
+        '/images/project/lotusmeadows/gallery/construction/apr26/p8.jpg',
+      ],
+    },
+    {
+      id: 'mar-2026',
+      label: 'March 2026',
+      images: [
+        '/images/project/lotusmeadows/gallery/construction/mar26/p1.jpg',
+        '/images/project/lotusmeadows/gallery/construction/mar26/p6.jpg',
+        '/images/project/lotusmeadows/gallery/construction/mar26/pP8.jpg',
+      ],
+    },
+    {
+      id: 'feb-2026',
+      label: 'February 2026',
+      images: [
+        '/images/project/lotusmeadows/gallery/construction/feb26/p1.jpg',
+        '/images/project/lotusmeadows/gallery/construction/feb26/p2.jpg',
+        '/images/project/lotusmeadows/gallery/construction/feb26/p6.jpg',
+      ],
+    },
+    {
+      id: 'jan-2026',
+      label: 'January 2026',
+      images: [
+        '/images/project/lotusmeadows/gallery/construction/jan26/p2.jpg',
+        '/images/project/lotusmeadows/gallery/construction/jan26/p7.jpg',
+        '/images/project/lotusmeadows/gallery/construction/jan26/p9.jpg',
+      ],
+    },
+  ],
+},
   },
 
   {
@@ -2337,6 +2736,239 @@ floorPlans: {
           title: 'Floor Plan 1',
           image: '/images/project/central16/floor-plans/V9/fp-1.jpg',
         },
+      ],
+    },
+  ],
+},
+gallery: {
+  eyebrow: 'GALLERY',
+  title: 'A closer look.',
+  description: 'Exteriors, elevations, amenities and the full month-by-month construction record of Infinium Crimson Crest.',
+  categories: [
+    {
+      id: 'exterior',
+      label: 'Exterior',
+      images: [
+        {
+          src: '/images/project/central16/gallery/Exterior/1. Aerial View (Day).jpg',
+          title: 'Aerial View - Day',
+        },
+        {
+          src: '/images/project/central16/gallery/Exterior/2. Aerial view (Night).jpg',
+          title: 'Aerial View - Night',
+        },
+        {
+          src: '/images/project/central16/gallery/Exterior/3. Main Entrance.jpg',
+          title: 'Main Entrance',
+        },
+        {
+          src: '/images/project/central16/gallery/Exterior/4. Drive Way.jpg',
+          title: 'Drive Way',
+        },
+        {
+          src: '/images/project/central16/gallery/Exterior/5. Villa Roof view.jpg',
+          title: 'Villa Roof view',
+        },
+        {
+          src: '/images/project/central16/gallery/Exterior/6. Villa View (Day).jpg',
+          title: 'Villa View - Day',
+        },
+        {
+          src: '/images/project/central16/gallery/Exterior/7. Villa View (Dusk).jpg',
+          title: 'Villa View - Dusk',
+        },
+        {
+          src: '/images/project/central16/gallery/Exterior/8. Villa View (Dusk).jpg',
+          title: 'Villa View - Dusk',
+        },
+        {
+          src: '/images/project/central16/gallery/Exterior/9. Villa Entrance.jpg',
+          title: 'Villa Entrance',
+        },
+        {
+          src: '/images/project/central16/gallery/Exterior/10. Private Landscaped Deck.jpg',
+          title: 'Private Landscaped Deck',
+        },
+        {
+          src: '/images/project/central16/gallery/Exterior/11. Private Landscaped Deck.jpg',
+          title: 'Private Landscaped Deck',
+        },
+        {
+          src: '/images/project/central16/gallery/Exterior/12. Balcony View (Day).jpg',
+          title: 'Balcony View - Day',
+        },
+        {
+          src: '/images/project/central16/gallery/Exterior/13. Balcony View (Dusk).jpg',
+          title: 'Balcony View - Dusk',
+        },
+      ],
+    },
+
+    {
+      id: 'interior',
+      label: 'Interior',
+      images: [
+        {
+          src: '/images/project/central16/gallery/Interior/1. Living.jpg',
+          title: 'Living',
+        },
+        {
+          src: '/images/project/central16/gallery/Interior/2. Living.jpg',
+          title: 'Living',
+        },
+        {
+          src: '/images/project/central16/gallery/Interior/3. Dining.jpg',
+          title: 'Dining',
+        },
+        {
+          src: '/images/project/central16/gallery/Interior/4. Kitchen.jpg',
+          title: 'Kitchen',
+        },
+        {
+          src: '/images/project/central16/gallery/Interior/5. Master Bedroom.jpg',
+          title: 'Master Bedroom',
+        },
+        {
+          src: '/images/project/central16/gallery/Interior/6. Bedroom 2.jpg',
+          title: 'Bedroom 2',
+        },
+        {
+          src: '/images/project/central16/gallery/Interior/7. Bedroom 3.jpg',
+          title: 'Bedroom 3',
+        },
+        {
+          src: '/images/project/central16/gallery/Interior/8. Bedroom 4.jpg',
+          title: 'Bedroom 4',
+        },
+        {
+          src: '/images/project/central16/gallery/Interior/9. Family Living.jpg',
+          title: 'Family Living',
+        },
+        {
+          src: '/images/project/central16/gallery/Interior/10. Home Theatre.jpg',
+          title: 'Home Theatre',
+        },
+      ],
+    },
+
+    {
+      id: 'elevation',
+      label: 'Elevation',
+      images: [
+        {
+          src: '/images/project/central16/gallery/Elevation/1. Villa Elevation (Day).jpg',
+          title: 'Villa Elevation - Day',
+        },
+        {
+          src: '/images/project/central16/gallery/Elevation/2. Villa Elevation (Dusk).jpg',
+          title: 'Villa Elevation - Dusk',
+        },
+        {
+          src: '/images/project/central16/gallery/Elevation/3. Villa Elevation (Day).jpg',
+          title: 'Villa Elevation - Day',
+        },
+      ],
+    },
+
+    {
+      id: 'amenities',
+      label: 'Amenities',
+      images: [
+        {
+          src: '/images/project/central16/gallery/Amenities/1. Clubhouse.jpg',
+          title: 'Clubhouse',
+        },
+        {
+          src: '/images/project/central16/gallery/Amenities/2. Party Hall.jpg',
+          title: 'Party Hall',
+        },
+        {
+          src: '/images/project/central16/gallery/Amenities/3. Games room.jpg',
+          title: 'Games room',
+        },
+        {
+          src: '/images/project/central16/gallery/Amenities/4. Gym.jpg',
+          title: 'Gym',
+        },
+      ],
+    },
+  ],
+
+  progress: [
+    {
+      id: 'site',
+      label: 'Site Progress',
+      images: [
+        '/images/project/central16/gallery/Construction/1.jpg',
+        '/images/project/central16/gallery/Construction/2.jpg',
+        '/images/project/central16/gallery/Construction/3.jpg',
+        '/images/project/central16/gallery/Construction/4.jpg',
+        '/images/project/central16/gallery/Construction/5.jpg',
+        '/images/project/central16/gallery/Construction/6.jpg',
+      ],
+    },
+
+    {
+      id: 'jan-2025',
+      label: 'January 2025',
+      images: [
+        '/images/projects/central-16/Construction/1.jpg',
+        '/images/projects/central-16/Construction/2.jpg',
+        '/images/projects/central-16/Construction/3.jpg',
+        '/images/projects/central-16/Construction/4.jpg',
+        '/images/projects/central-16/Construction/5.jpg',
+        '/images/projects/central-16/Construction/6.jpg',
+      ],
+    },
+
+    {
+      id: 'feb-2025',
+      label: 'February 2025',
+      images: [
+        '/images/projects/central-16/Construction/mar_25/1.jpg',
+        '/images/projects/central-16/Construction/mar_25/2.jpg',
+        '/images/projects/central-16/Construction/mar_25/3.jpg',
+        '/images/projects/central-16/Construction/mar_25/4.jpg',
+        '/images/projects/central-16/Construction/mar_25/5.jpg',
+        '/images/projects/central-16/Construction/mar_25/6.jpg',
+        '/images/projects/central-16/Construction/mar_25/7.jpg',
+        '/images/projects/central-16/Construction/mar_25/8.jpg',
+        '/images/projects/central-16/Construction/mar_25/9.jpg',
+        '/images/projects/central-16/Construction/mar_25/10.jpg',
+      ],
+    },
+
+    {
+      id: 'mar-2025',
+      label: 'March 2025',
+      images: [
+        '/images/projects/central-16/Construction/mar_25/1.jpg',
+        '/images/projects/central-16/Construction/mar_25/2.jpg',
+        '/images/projects/central-16/Construction/mar_25/3.jpg',
+        '/images/projects/central-16/Construction/mar_25/4.jpg',
+        '/images/projects/central-16/Construction/mar_25/5.jpg',
+        '/images/projects/central-16/Construction/mar_25/6.jpg',
+        '/images/projects/central-16/Construction/mar_25/7.jpg',
+        '/images/projects/central-16/Construction/mar_25/8.jpg',
+        '/images/projects/central-16/Construction/mar_25/9.jpg',
+        '/images/projects/central-16/Construction/mar_25/10.jpg',
+      ],
+    },
+
+    {
+      id: 'apr-2025',
+      label: 'April 2025',
+      images: [
+        '/images/projects/central-16/Construction/apr_25/1.jpg',
+        '/images/projects/central-16/Construction/apr_25/2.jpg',
+        '/images/projects/central-16/Construction/apr_25/3.jpg',
+        '/images/projects/central-16/Construction/apr_25/4.jpg',
+        '/images/projects/central-16/Construction/apr_25/5.jpg',
+        '/images/projects/central-16/Construction/apr_25/6.jpg',
+        '/images/projects/central-16/Construction/apr_25/7.jpg',
+        // Slide 8 has no image in the JSX
+        '/images/projects/central-16/Construction/apr_25/9.jpg',
+        '/images/projects/central-16/Construction/apr_25/10.jpg',
       ],
     },
   ],
@@ -2839,6 +3471,398 @@ floorPlans: {
     },
   ],
 },
+gallery: {
+  eyebrow: 'GALLERY',
+  title: 'A closer look.',
+  description:
+    'Exteriors, interiors, elevations, amenities and site progress at Infinium Central 16.',
+
+  categories: [
+    {
+      id: 'exterior',
+      label: 'Exterior',
+      images: [
+        {
+          src: '/images/project/crimson/gallery/Exterior/Balcony-View.jpg',
+          title: 'Balcony View',
+        },
+        {
+          src: '/images/project/crimson/gallery/Exterior/Balcony-View2.jpg',
+          title: 'Balcony View 2',
+        },
+        {
+          src: '/images/project/crimson/gallery/Exterior/Block-Lobby1.jpg',
+          title: 'Block Lobby 1',
+        },
+        {
+          src: '/images/project/crimson/gallery/Exterior/Block-Lobby2.jpg',
+          title: 'Block Lobby 2',
+        },
+        {
+          src: '/images/project/crimson/gallery/Exterior/Clubhouse-Terrace.jpg',
+          title: 'Clubhouse Terrace',
+        },
+        {
+          src: '/images/project/crimson/gallery/Exterior/Vehicle-Free-Podium.jpg',
+          title: 'Vehicle Free Podium',
+        },
+        {
+          src: '/images/project/crimson/gallery/Exterior/Vehicle-Free-Podium2.jpg',
+          title: 'Vehicle Free Podium 2',
+        },
+      ],
+    },
+
+    {
+      id: 'elevation',
+      label: 'Elevation',
+      images: [
+        {
+          src: '/images/project/crimson/gallery/Elevation/Aerial-View-Day.jpg',
+          title: 'Aerial View Day',
+        },
+        {
+          src: '/images/project/crimson/gallery/Elevation/Aerial-View-Dusk.jpg',
+          title: 'Aerial View Dusk',
+        },
+        {
+          src: '/images/project/crimson/gallery/Elevation/Elevation.jpg',
+          title: 'Elevation',
+        },
+        {
+          src: '/images/project/crimson/gallery/Elevation/Clubhouse.jpg',
+          title: 'Clubhouse',
+        },
+        {
+          src: '/images/project/crimson/gallery/Elevation/Elevation-2.jpg',
+          title: 'Elevation 2',
+        },
+        {
+          src: '/images/project/crimson/gallery/Elevation/Entrance.jpg',
+          title: 'Entrance',
+        },
+        {
+          src: '/images/project/crimson/gallery/Elevation/Podium-View.jpg',
+          title: 'Podium View',
+        },
+      ],
+    },
+
+    {
+      id: 'amenities',
+      label: 'Amenities',
+      images: [
+        {
+          src: '/images/project/crimson/gallery/Clubhouse.jpg',
+          title: 'Clubhouse',
+        },
+        {
+          src: '/images/project/crimson/gallery/Multipurpose-Hall.jpg',
+          title: 'Party Hall',
+        },
+        {
+          src: '/images/project/crimson/gallery/Indoor-Games.jpg',
+          title: 'Games room',
+        },
+        {
+          src: '/images/project/crimson/gallery/Gym.jpg',
+          title: 'Gym',
+        },
+        {
+          src: '/images/project/crimson/gallery/Party-Dining.jpg',
+          title: 'Party Dining',
+        },
+        {
+          src: '/images/project/crimson/gallery/Childrens-Play-Area.jpg',
+          title: "Children's Play Area",
+        },
+        {
+          src: '/images/project/crimson/gallery/Multipurpose-court.jpg',
+          title: 'Turf',
+        },
+        {
+          src: '/images/project/crimson/gallery/Vehicle-Free-Podium.jpg',
+          title: 'Vehicle Free Podium',
+        },
+        {
+          src: '/images/project/crimson/gallery/Informal-Seating.jpg',
+          title: 'Informal Seating',
+        },
+        {
+          src: '/images/project/crimson/gallery/Party-Lawn.jpg',
+          title: 'Party Lawn',
+        },
+        {
+          src: '/images/project/crimson/gallery/Amenities-Top-View.jpg',
+          title: 'Amenities Top View',
+        },
+        {
+          src: '/images/project/crimson/gallery/Theatre-Room.jpg',
+          title: 'AV Room',
+        },
+        {
+          src: '/images/project/crimson/gallery/Swimming-Pool.jpg',
+          title: 'Swimming Pool',
+        },
+        {
+          src: '/images/project/crimson/gallery/Badminton-Court.jpg',
+          title: 'Badminton-Court',
+        },
+        {
+          src: '/images/project/crimson/gallery/Dining-Deck.jpg',
+          title: 'Dining Deck',
+        },
+      ],
+    },
+  ],
+
+  progress: [
+    {
+      id: 'site',
+      label: 'Site Progress',
+      images: [
+        '/images/project/crimson/gallery/Construction/1.jpg',
+        '/images/project/crimson/gallery/Construction/2.jpg',
+        '/images/project/crimson/gallery/Construction/3.jpg',
+      ],
+    },
+
+    {
+      id: 'feb-2025',
+      label: 'February 2025',
+      images: [
+        '/images/project/crimson/gallery/Construction/mar_25/1.jpg',
+        '/images/project/crimson/gallery/Construction/mar_25/2.jpg',
+        '/images/project/crimson/gallery/Construction/mar_25/3.jpg',
+        '/images/project/crimson/gallery/Construction/mar_25/4.jpg',
+        '/images/project/crimson/gallery/Construction/mar_25/5.jpg',
+        '/images/project/crimson/gallery/Construction/mar_25/6.jpg',
+        '/images/project/crimson/gallery/Construction/mar_25/7.jpg',
+        '/images/project/crimson/gallery/Construction/mar_25/8.jpg',
+        '/images/project/crimson/gallery/Construction/mar_25/9.jpg',
+      ],
+    },
+
+    {
+      id: 'mar-2025',
+      label: 'March 2025',
+      images: [
+        '/images/project/crimson/gallery/Construction/mar_25/1.jpg',
+        '/images/project/crimson/gallery/Construction/mar_25/2.jpg',
+        '/images/project/crimson/gallery/Construction/mar_25/3.jpg',
+        '/images/project/crimson/gallery/Construction/mar_25/4.jpg',
+        '/images/project/crimson/gallery/Construction/mar_25/5.jpg',
+        '/images/project/crimson/gallery/Construction/mar_25/6.jpg',
+        '/images/project/crimson/gallery/Construction/mar_25/7.jpg',
+        // The original JSX has no image for slide 8.
+        '/images/project/crimson/gallery/Construction/mar_25/9.jpg',
+      ],
+    },
+
+    {
+      id: 'apr-2025',
+      label: 'April 2025',
+      images: [
+        '/images/project/crimson/gallery/Construction/apr_25/1.jpg',
+        '/images/project/crimson/gallery/Construction/apr_25/2.jpg',
+        '/images/project/crimson/gallery/Construction/apr_25/3.jpg',
+        '/images/project/crimson/gallery/Construction/apr_25/4.jpg',
+        '/images/project/crimson/gallery/Construction/apr_25/5.jpg',
+        '/images/project/crimson/gallery/Construction/apr_25/6.jpg',
+        '/images/project/crimson/gallery/Construction/apr_25/7.jpg',
+        '/images/project/crimson/gallery/Construction/apr_25/8.jpg',
+        '/images/project/crimson/gallery/Construction/apr_25/9.jpg',
+        '/images/project/crimson/gallery/Construction/apr_25/10.jpg',
+      ],
+    },
+
+    {
+      id: 'may-2025',
+      label: 'May 2025',
+      images: [
+        '/images/project/crimson/gallery/Construction/may/CC_1.jpg',
+        '/images/project/crimson/gallery/Construction/may/CC_2.jpg',
+        '/images/project/crimson/gallery/Construction/may/CC_3.jpg',
+        '/images/project/crimson/gallery/Construction/may/CC_4.jpg',
+        '/images/project/crimson/gallery/Construction/may/CC_5.jpg',
+        '/images/project/crimson/gallery/Construction/may/CC_6.jpg',
+      ],
+    },
+
+    {
+      id: 'june-2025',
+      label: 'June 2025',
+      images: [
+        '/images/project/crimson/gallery/Construction/june/CC_1.jpg',
+        '/images/project/crimson/gallery/Construction/june/CC_2.jpg',
+        '/images/project/crimson/gallery/Construction/june/CC_3.jpg',
+        '/images/project/crimson/gallery/Construction/june/CC_4.jpg',
+        '/images/project/crimson/gallery/Construction/june/CC_5.jpg',
+        '/images/project/crimson/gallery/Construction/june/CC_6.jpg',
+      ],
+    },
+
+    {
+      id: 'july-2025',
+      label: 'July 2025',
+      images: [
+        '/images/project/crimson/gallery/Construction/july/CC_1.jpg',
+        '/images/project/crimson/gallery/Construction/july/CC_2.jpg',
+        '/images/project/crimson/gallery/Construction/july/CC_3.jpg',
+        '/images/project/crimson/gallery/Construction/july/CC_4.jpg',
+        '/images/project/crimson/gallery/Construction/july/CC_5.jpg',
+        '/images/project/crimson/gallery/Construction/july/CC_6.jpg',
+      ],
+    },
+
+    {
+      id: 'august-2025',
+      label: 'August 2025',
+      images: [
+        '/images/project/crimson/gallery/Construction/augest/CC_1.jpg',
+        '/images/project/crimson/gallery/Construction/augest/CC_2.jpg',
+        '/images/project/crimson/gallery/Construction/augest/CC_3.jpg',
+        '/images/project/crimson/gallery/Construction/augest/CC_4.jpg',
+      ],
+    },
+
+    {
+      id: 'september-2025',
+      label: 'September 2025',
+      images: [
+        '/images/project/crimson/gallery/Construction/september/CC_1.jpg',
+        '/images/project/crimson/gallery/Construction/september/CC_2.jpg',
+        '/images/project/crimson/gallery/Construction/september/CC_3.jpg',
+        '/images/project/crimson/gallery/Construction/september/CC_4.jpg',
+        '/images/project/crimson/gallery/Construction/september/CC_5.jpg',
+        '/images/project/crimson/gallery/Construction/september/CC_6.jpg',
+      ],
+    },
+
+    {
+      id: 'october-2025',
+      label: 'October 2025',
+      images: [
+        '/images/project/crimson/gallery/Construction/oct/CC_1.jpg',
+        '/images/project/crimson/gallery/Construction/oct/CC_2.jpg',
+        '/images/project/crimson/gallery/Construction/oct/CC_3.jpg',
+        '/images/project/crimson/gallery/Construction/oct/CC_4.jpg',
+        '/images/project/crimson/gallery/Construction/oct/CC_5.jpg',
+        '/images/project/crimson/gallery/Construction/oct/CC_6.jpg',
+      ],
+    },
+
+    {
+      id: 'november-2025',
+      label: 'November 2025',
+      images: [
+        '/images/project/crimson/gallery/Construction/nov25/p1.jpg',
+        '/images/project/crimson/gallery/Construction/nov25/p4.jpg',
+        '/images/project/crimson/gallery/Construction/nov25/p8.jpg',
+      ],
+    },
+
+    {
+      id: 'december-2025',
+      label: 'December 2025',
+      images: [
+        '/images/project/crimson/gallery/Construction/dec25/p2.jpg',
+        '/images/project/crimson/gallery/Construction/dec25/p6.jpg',
+        '/images/project/crimson/gallery/Construction/dec25/p8.jpg',
+      ],
+    },
+
+    {
+      id: 'january-2026',
+      label: 'January 2026',
+      images: [
+        '/images/project/crimson/gallery/Construction/jan26/p3.jpg',
+        '/images/project/crimson/gallery/Construction/jan26/p5.jpg',
+        '/images/project/crimson/gallery/Construction/jan26/p6.jpg',
+      ],
+    },
+
+    {
+      id: 'february-2026',
+      label: 'February 2026',
+      images: [
+        '/images/project/crimson/gallery/Construction/feb26/p2.jpeg',
+        '/images/project/crimson/gallery/Construction/feb26/p4.jpeg',
+        '/images/project/crimson/gallery/Construction/feb26/p6.jpeg',
+      ],
+    },
+
+    {
+      id: 'march-2026',
+      label: 'March 2026',
+      images: [
+        '/images/project/crimson/gallery/Construction/mar26/p1.jpg',
+        '/images/project/crimson/gallery/Construction/mar26/p2.jpg',
+        '/images/project/crimson/gallery/Construction/mar26/p3.jpg',
+      ],
+    },
+
+    {
+      id: 'april-2026',
+      label: 'April 2026',
+      images: [
+        '/images/project/crimson/gallery/Construction/apr26/p1.jpg',
+        '/images/project/crimson/gallery/Construction/apr26/p4.jpg',
+        '/images/project/crimson/gallery/Construction/apr26/p6.jpg',
+      ],
+    },
+
+    {
+      id: 'may-2026',
+      label: 'May 2026',
+      images: [
+        '/images/project/crimson/gallery/Construction/may26/p2.jpg',
+        '/images/project/crimson/gallery/Construction/may26/p3.jpg',
+        '/images/project/crimson/gallery/Construction/may26/p4.jpg',
+      ],
+    },
+
+    {
+      id: 'june-2026',
+      label: 'June 2026',
+      images: [
+        '/images/project/crimson/gallery/Construction/jun26/p1.jpg',
+        '/images/project/crimson/gallery/Construction/jun26/p3.jpg',
+        '/images/project/crimson/gallery/Construction/jun26/p5.jpg',
+      ],
+    },
+
+    {
+      id: 'july-2026',
+      label: 'July 2026',
+      images: [
+        '/images/project/crimson/gallery/Construction/jul26/P1.jpeg',
+        '/images/project/crimson/gallery/Construction/jul26/P3.jpeg',
+        '/images/project/crimson/gallery/Construction/jul26/P4.jpeg',
+      ],
+    },
+
+    {
+      id: 'august-2026',
+      label: 'August 2026',
+      images: [
+        '/images/project/crimson/gallery/Construction/aug26/P1.jpeg',
+        '/images/project/crimson/gallery/Construction/aug26/P2.jpeg',
+        '/images/project/crimson/gallery/Construction/aug26/P3.jpeg',
+      ],
+    },
+
+    {
+      id: 'september-2026',
+      label: 'September 2026',
+      images: [
+        '/images/project/crimson/gallery/Construction/sep26/P1.jpeg',
+        '/images/project/crimson/gallery/Construction/sep26/P3.jpg',
+        '/images/project/crimson/gallery/Construction/sep26/P5.jpg',
+      ],
+    },
+  ],
+},
   },
 
   {
@@ -3265,6 +4289,370 @@ floorPlans: {
           image:
             '/images/project/sky9/floor-plan/Type 1 - 3 BHK East Facing.jpg',
         },
+      ],
+    },
+  ],
+},
+
+gallery: {
+  eyebrow: 'GALLERY',
+  title: 'A closer look.',
+  description:
+    'Exteriors, elevations, amenities and the full month-by-month construction record of Infinium Sky 9.',
+
+categories: [
+    {
+      id: 'exterior',
+      label: 'Exterior',
+      images: [
+        {
+          src: '/images/project/sky9/gallery/Exterior/Drive-way.jpg',
+          title: 'Drive way',
+        },
+        {
+          src: '/images/project/sky9/gallery/Exterior/Drop-off-Zone.jpg',
+          title: 'Drop off Zone',
+        },
+        {
+          src: '/images/project/sky9/gallery/Exterior/Elder-Plaza.jpg',
+          title: 'Elder Plaza',
+        },
+        {
+          src: '/images/project/sky9/gallery/Exterior/Water feature wall.jpg',
+          title: 'Water feature wall',
+        },
+      ],
+    },
+
+    {
+      id: 'elevation',
+      label: 'Elevation',
+      images: [
+        {
+          src: '/images/project/sky9/gallery/Elevation/Aerial-View-Day.jpg',
+          title: 'Aerial View Day',
+        },
+        {
+          src: '/images/project/sky9/gallery/Elevation/Dusk-View.jpg',
+          title: 'Dusk View',
+        },
+        {
+          src: '/images/project/sky9/gallery/Elevation/Elevation-View.jpg',
+          title: 'Elevation View',
+        },
+        {
+          src: '/images/project/sky9/gallery/Elevation/Aerial-View-Night.jpg',
+          title: 'Aerial View Night',
+        },
+        {
+          src: '/images/project/sky9/gallery/Elevation/Elevation-Side-View.jpg',
+          title: 'Elevation Side View',
+        },
+        {
+          src: '/images/project/sky9/gallery/Elevation/Main-Entrance.jpg',
+          title: 'Entrance',
+        },
+        {
+          src: '/images/project/sky9/gallery/Elevation/Street-View.jpg',
+          title: 'Street View',
+        },
+        {
+          src: '/images/project/sky9/gallery/Elevation/Water-Feature-Entry.jpg',
+          title: 'Water Feature Entry',
+        },
+      ],
+    },
+
+    {
+      id: 'amenities',
+      label: 'Amenities',
+      images: [
+        {
+          src: '/images/project/sky9/gallery/Amenities/Gym.jpg',
+          title: 'Gym',
+        },
+        {
+          src: '/images/project/sky9/gallery/Amenities/Indoor-Games-Room.jpg',
+          title: 'Indoor Games Room',
+        },
+        {
+          src: '/images/project/sky9/gallery/Amenities/Indoor-Kids-Play-area.jpg',
+          title: 'Indoor Kids Play Area',
+        },
+        {
+          src: '/images/project/sky9/gallery/Amenities/Mini-Theatre.jpg',
+          title: 'Mini Theatre',
+        },
+        {
+          src: '/images/project/sky9/gallery/Amenities/Multipurpose-Hall.jpg',
+          title: 'Party Hall',
+        },
+        {
+          src: '/images/project/sky9/gallery/Amenities/Outdoor-Gym.jpg',
+          title: 'Outdoor Gym',
+        },
+        {
+          src: '/images/project/sky9/gallery/Amenities/Outdoor Kids Play area.jpg ',
+          title: 'Outdoor Kids Play Area',
+        },
+        {
+          src: '/images/project/sky9/gallery/Amenities/Swimming-Pool.jpg',
+          title: 'Swimming pool',
+        },
+        {
+          src: '/images/project/sky9/gallery/Amenities/Turf.jpg',
+          title: 'Turf',
+        },
+        {
+          src: '/images/project/sky9/gallery/Amenities/Yoga.jpg',
+          title: 'Yoga Room',
+        },
+      ],
+    },
+  ],
+
+  progress: [
+    {
+      id: 'jan-2025',
+      label: 'January 2025',
+      images: [
+        '/images/project/sky9/gallery/Construction/1.jpg',
+        '/images/project/sky9/gallery/Construction/2.jpg',
+        '/images/project/sky9/gallery/Construction/3.jpg',
+      ],
+    },
+
+    {
+      id: 'feb-2025',
+      label: 'February 2025',
+      images: [
+        '/images/project/sky9/gallery/Construction/feb_25/3.jpg',
+        '/images/project/sky9/gallery/Construction/feb_25/4.jpg',
+        '/images/project/sky9/gallery/Construction/feb_25/5.jpg',
+        '/images/project/sky9/gallery/Construction/feb_25/6.jpg',
+        '/images/project/sky9/gallery/Construction/feb_25/10.jpg',
+      ],
+    },
+
+    {
+      id: 'mar-2025',
+      label: 'March 2025',
+      images: [
+        '/images/project/sky9/gallery/Construction/mar_25/1.jpg',
+        '/images/project/sky9/gallery/Construction/mar_25/2.jpg',
+        '/images/project/sky9/gallery/Construction/mar_25/3.jpg',
+        '/images/project/sky9/gallery/Construction/mar_25/4.jpg',
+        '/images/project/sky9/gallery/Construction/mar_25/6.jpg',
+        '/images/project/sky9/gallery/Construction/mar_25/8.jpg',
+        '/images/project/sky9/gallery/Construction/mar_25/9.jpg',
+        '/images/project/sky9/gallery/Construction/mar_25/10.jpg',
+      ],
+    },
+
+    {
+      id: 'apr-2025',
+      label: 'April 2025',
+      images: [
+        '/images/project/sky9/gallery/Construction/apr_25/1.jpg',
+        '/images/project/sky9/gallery/Construction/apr_25/2.jpg',
+        '/images/project/sky9/gallery/Construction/apr_25/3.jpg',
+        '/images/project/sky9/gallery/Construction/apr_25/4.jpg',
+        '/images/project/sky9/gallery/Construction/apr_25/5.jpg',
+        '/images/project/sky9/gallery/Construction/apr_25/6.jpg',
+        '/images/project/sky9/gallery/Construction/apr_25/7.jpg',
+        '/images/project/sky9/gallery/Construction/apr_25/8.jpg',
+        '/images/project/sky9/gallery/Construction/apr_25/9.jpg',
+        '/images/project/sky9/gallery/Construction/apr_25/10.jpg',
+      ],
+    },
+
+    {
+      id: 'may-2025',
+      label: 'May 2025',
+      images: [
+        '/images/project/sky9/gallery/Construction/may/Sky 9_1.jpg',
+        '/images/project/sky9/gallery/Construction/may/Sky 9_2.jpg',
+        '/images/project/sky9/gallery/Construction/may/Sky 9_3.jpg',
+        '/images/project/sky9/gallery/Construction/may/Sky 9_4.jpg',
+        '/images/project/sky9/gallery/Construction/may/Sky 9_5.jpg',
+        '/images/project/sky9/gallery/Construction/may/Sky 9_6.jpg',
+      ],
+    },
+
+    {
+      id: 'jun-2025',
+      label: 'June 2025',
+      images: [
+        '/images/project/sky9/gallery/Construction/june/S9_1.jpg',
+        '/images/project/sky9/gallery/Construction/june/S9_2.jpg',
+        '/images/project/sky9/gallery/Construction/june/S9_3.jpg',
+        '/images/project/sky9/gallery/Construction/june/S9_4.jpg',
+        '/images/project/sky9/gallery/Construction/june/S9_5.jpg',
+        '/images/project/sky9/gallery/Construction/june/S9_6.jpg',
+      ],
+    },
+
+    {
+      id: 'jul-2025',
+      label: 'July 2025',
+      images: [
+        '/images/project/sky9/gallery/Construction/july/S9_1.jpg',
+        '/images/project/sky9/gallery/Construction/july/S9_2.jpg',
+        '/images/project/sky9/gallery/Construction/july/S9_3.jpg',
+        '/images/project/sky9/gallery/Construction/july/S9_4.jpg',
+        '/images/project/sky9/gallery/Construction/july/S9_5.jpg',
+        '/images/project/sky9/gallery/Construction/july/S9_6.jpg',
+      ],
+    },
+
+    {
+      id: 'aug-2025',
+      label: 'August 2025',
+      images: [
+        '/images/project/sky9/gallery/Construction/augest/S9_1.jpg',
+        '/images/project/sky9/gallery/Construction/augest/S9_2.jpg',
+        '/images/project/sky9/gallery/Construction/augest/S9_3.jpg',
+        '/images/project/sky9/gallery/Construction/augest/S9_4.jpg',
+        '/images/project/sky9/gallery/Construction/augest/S9_5.jpg',
+        '/images/project/sky9/gallery/Construction/augest/S9_6.jpg',
+      ],
+    },
+
+    {
+      id: 'sep-2025',
+      label: 'September 2025',
+      images: [
+        '/images/project/sky9/gallery/Construction/sep/S9_1.jpg',
+        '/images/project/sky9/gallery/Construction/sep/S9_2.jpg',
+        '/images/project/sky9/gallery/Construction/sep/S9_3.jpg',
+        '/images/project/sky9/gallery/Construction/sep/S9_4.jpg',
+        '/images/project/sky9/gallery/Construction/sep/S9_5.jpg',
+        '/images/project/sky9/gallery/Construction/sep/S9_6.jpg',
+        '/images/project/sky9/gallery/Construction/sep/S9_7.jpg',
+      ],
+    },
+
+    {
+      id: 'oct-2025',
+      label: 'October 2025',
+      images: [
+        '/images/project/sky9/gallery/Construction/oct/S9_1.jpg',
+        '/images/project/sky9/gallery/Construction/oct/S9_2.jpg',
+        '/images/project/sky9/gallery/Construction/oct/S9_3.jpg',
+        '/images/project/sky9/gallery/Construction/oct/S9_4.jpg',
+        '/images/project/sky9/gallery/Construction/oct/S9_5.jpg',
+        '/images/project/sky9/gallery/Construction/oct/S9_6.jpg',
+        '/images/project/sky9/gallery/Construction/sep/S9_7.jpg',
+      ],
+    },
+
+    {
+      id: 'nov-2025',
+      label: 'November 2025',
+      images: [
+        '/images/project/sky9/gallery/Construction/nov25/p2.jpg',
+        '/images/project/sky9/gallery/Construction/nov25/p4.jpg',
+        '/images/project/sky9/gallery/Construction/nov25/p6.jpg',
+      ],
+    },
+
+    {
+      id: 'dec-2025',
+      label: 'December 2025',
+      images: [
+        '/images/project/sky9/gallery/Construction/dec25/p2.jpg',
+        '/images/project/sky9/gallery/Construction/dec25/p3.jpg',
+        '/images/project/sky9/gallery/Construction/dec25/p5.jpg',
+      ],
+    },
+
+    {
+      id: 'jan-2026',
+      label: 'January 2026',
+      images: [
+        '/images/project/sky9/gallery/Construction/jan26/p4.jpg',
+        '/images/project/sky9/gallery/Construction/jan26/p8.jpg',
+        '/images/project/sky9/gallery/Construction/jan26/p10.jpg',
+      ],
+    },
+
+    {
+      id: 'feb-2026',
+      label: 'February 2026',
+      images: [
+        '/images/project/sky9/gallery/Construction/feb26/p1.jpeg',
+        '/images/project/sky9/gallery/Construction/feb26/p2.jpeg',
+        '/images/project/sky9/gallery/Construction/feb26/p4.jpeg',
+      ],
+    },
+
+    {
+      id: 'mar-2026',
+      label: 'March 2026',
+      images: [
+        '/images/project/sky9/gallery/Construction/march26/p2.jpg',
+        '/images/project/sky9/gallery/Construction/march26/p3.jpg',
+        '/images/project/sky9/gallery/Construction/march26/p6.jpg',
+      ],
+    },
+
+    {
+      id: 'apr-2026',
+      label: 'April 2026',
+      images: [
+        '/images/project/sky9/gallery/Construction/april26/p2.jpg',
+        '/images/project/sky9/gallery/Construction/april26/p3.jpg',
+        '/images/project/sky9/gallery/Construction/april26/p6.jpg',
+      ],
+    },
+
+    {
+      id: 'may-2026',
+      label: 'May 2026',
+      images: [
+        '/images/project/sky9/gallery/Construction/may26/p1.jpg',
+        '/images/project/sky9/gallery/Construction/may26/p2.jpg',
+        '/images/project/sky9/gallery/Construction/may26/p3.jpg',
+      ],
+    },
+
+    {
+      id: 'jun-2026',
+      label: 'June 2026',
+      images: [
+        '/images/project/sky9/gallery/Construction/june26/p2.jpg',
+        '/images/project/sky9/gallery/Construction/june26/p3.jpg',
+        '/images/project/sky9/gallery/Construction/june26/p6.jpg',
+      ],
+    },
+
+    {
+      id: 'jul-2026',
+      label: 'July 2026',
+      images: [
+        '/images/project/sky9/gallery/Construction/jul26/p1.jpeg',
+        '/images/project/sky9/gallery/Construction/jul26/p4.jpeg',
+        '/images/project/sky9/gallery/Construction/jul26/p5.jpeg',
+      ],
+    },
+
+    {
+      id: 'aug-2026',
+      label: 'August 2026',
+      images: [
+        '/images/project/sky9/gallery/Construction/aug26/P2.jpeg',
+        '/images/project/sky9/gallery/Construction/aug26/P4.jpeg',
+        '/images/project/sky9/gallery/Construction/aug26/P6.jpeg',
+      ],
+    },
+
+    {
+      id: 'sep-2026',
+      label: 'September 2026',
+      images: [
+        '/images/project/sky9/gallery/Construction/sep26/P1.jpg',
+        '/images/project/sky9/gallery/Construction/sep26/P5.jpg',
+        '/images/project/sky9/gallery/Construction/sep26/P8.jpg',
       ],
     },
   ],

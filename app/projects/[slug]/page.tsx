@@ -10,6 +10,7 @@ import ContactSection from '@/components/common/cta';
 import { getProjectBySlug, projects, contact } from '@/data/project';
 import ProjectSpecifications from '@/components/section/project/details/specification';
 import ProjectFloorPlans from '@/components/section/project/details/foorplan';
+import ProjectGallery from '@/components/section/project/details/gallery';
 
 type Props = {
   params: Promise<{
@@ -46,7 +47,7 @@ export default async function ProjectPage({ params }: Props) {
       {project.amenities && <ProjectAmenities {...project.amenities} />}
       {project.floorPlans && <ProjectFloorPlans {...project.floorPlans} />}
 
-      {project.specifications && <ProjectSpecifications {...project.specifications} />}
+      {project.gallery && <ProjectGallery {...project.gallery} />}
 
       {/* Neighbourhood */}
       {project.neighbourhood && <ProjectNeighbourhood {...project.neighbourhood} />}
