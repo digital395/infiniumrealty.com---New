@@ -14,6 +14,8 @@
 
   /* Typography */
   --font-einer: 'Einer Grotesk', sans-serif;
+    --font-top-luxury: 'Top Luxury', sans-serif;
+
 }
 
 @theme inline {
@@ -27,6 +29,8 @@
 
   /* Tailwind font-primary */
   --font-primary: var(--font-einer);
+    --font-top-luxury: 'Top Luxury', sans-serif;
+
 
   --animate-marquee: marquee var(--duration) infinite linear;
   --animate-marquee-vertical: marquee-vertical var(--duration) linear infinite;

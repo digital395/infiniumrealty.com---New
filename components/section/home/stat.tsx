@@ -74,6 +74,257 @@ const labelVariants: Variants = {
 /* -------------------------------------------
    Animated Number (with a one-time gold shimmer)
 -------------------------------------------- */
+function BackgroundParticles({ reduceMotion }: { reduceMotion: boolean }) {
+  const particles = [
+    { x: '6%', y: '20%', size: 3, delay: 0, duration: 8 },
+    { x: '14%', y: '70%', size: 2, delay: 1.5, duration: 10 },
+    { x: '23%', y: '35%', size: 3, delay: 2.5, duration: 9 },
+    { x: '34%', y: '82%', size: 2, delay: 0.8, duration: 11 },
+    { x: '45%', y: '18%', size: 3, delay: 2, duration: 8 },
+    { x: '55%', y: '65%', size: 2, delay: 3, duration: 12 },
+    { x: '65%', y: '30%', size: 3, delay: 1, duration: 9 },
+    { x: '76%', y: '78%', size: 2, delay: 2.5, duration: 11 },
+    { x: '86%', y: '22%', size: 3, delay: 0.5, duration: 10 },
+    { x: '94%', y: '55%', size: 2, delay: 3, duration: 9 },
+    { x: '11%', y: '48%', size: 2, delay: 4, duration: 12 },
+    { x: '42%', y: '55%', size: 2, delay: 1, duration: 10 },
+    { x: '71%', y: '50%', size: 2, delay: 2, duration: 11 },
+    { x: '89%', y: '88%', size: 2, delay: 4.5, duration: 13 },
+  ];
+
+  return (
+    <div
+      aria-hidden
+      className="pointer-events-none absolute inset-0 z-[1] overflow-hidden"
+    >
+      {/* --------------------------------
+          Animated blobs
+      -------------------------------- */}
+     {/* --------------------------------
+    Premium Gold Organic Blob
+-------------------------------- */}
+
+{/* Main gold blob */}
+<motion.div
+  className="
+    absolute
+    -right-[18%]
+    -top-[45%]
+    h-[115%]
+    w-[70%]
+    bg-[#d9b783]/35
+    blur-[90px]
+    mix-blend-screen
+    will-change-transform
+  "
+  style={{
+    borderRadius: '58% 42% 65% 35%',
+  }}
+  animate={
+    reduceMotion
+      ? undefined
+      : {
+          x: ['0%', '-7%', '5%', '0%'],
+          y: ['0%', '8%', '-6%', '0%'],
+          scale: [1, 1.12, 0.94, 1],
+          borderRadius: [
+            '58% 42% 65% 35%',
+            '42% 58% 38% 62%',
+            '68% 32% 52% 48%',
+            '58% 42% 65% 35%',
+          ],
+        }
+  }
+  transition={{
+    duration: 22,
+    repeat: Infinity,
+    ease: 'easeInOut',
+  }}
+/>
+
+{/* Soft champagne inner glow */}
+<motion.div
+  className="
+    absolute
+    right-[2%]
+    top-[5%]
+    h-[65%]
+    w-[42%]
+    bg-[#f1d4a7]/20
+    blur-[75px]
+    mix-blend-screen
+    will-change-transform
+  "
+  style={{
+    borderRadius: '45% 55% 60% 40%',
+  }}
+  animate={
+    reduceMotion
+      ? undefined
+      : {
+          x: ['0%', '-8%', '6%', '0%'],
+          y: ['0%', '6%', '-5%', '0%'],
+          scale: [1, 1.08, 0.95, 1],
+          borderRadius: [
+            '45% 55% 60% 40%',
+            '60% 40% 45% 55%',
+            '38% 62% 55% 45%',
+            '45% 55% 60% 40%',
+          ],
+        }
+  }
+  transition={{
+    duration: 17,
+    repeat: Infinity,
+    ease: 'easeInOut',
+  }}
+/>
+
+{/* Small bright gold core */}
+<motion.div
+  className="
+    absolute
+    right-[15%]
+    top-[18%]
+    h-[32%]
+    w-[24%]
+    bg-[#f1d4a7]/[0.16]
+    blur-[55px]
+    mix-blend-screen
+    will-change-transform
+  "
+  animate={
+    reduceMotion
+      ? undefined
+      : {
+          x: ['0%', '8%', '-5%', '0%'],
+          y: ['0%', '-5%', '7%', '0%'],
+          scale: [1, 1.15, 0.9, 1],
+        }
+  }
+  transition={{
+    duration: 13,
+    repeat: Infinity,
+    ease: 'easeInOut',
+  }}
+/>
+
+{/* Bottom gold reflection */}
+<motion.div
+  className="
+    absolute
+    -bottom-[55%]
+    left-[35%]
+    h-[85%]
+    w-[55%]
+    bg-[#b89458]/20
+    blur-[110px]
+    mix-blend-screen
+    will-change-transform
+  "
+  style={{
+    borderRadius: '65% 35% 45% 55%',
+  }}
+  animate={
+    reduceMotion
+      ? undefined
+      : {
+          x: ['0%', '-8%', '8%', '0%'],
+          y: ['0%', '-5%', '5%', '0%'],
+          scale: [1, 0.94, 1.08, 1],
+          borderRadius: [
+            '65% 35% 45% 55%',
+            '45% 55% 65% 35%',
+            '55% 45% 35% 65%',
+            '65% 35% 45% 55%',
+          ],
+        }
+  }
+  transition={{
+    duration: 25,
+    repeat: Infinity,
+    ease: 'easeInOut',
+  }}
+/>
+
+      {/* --------------------------------
+          Floating particles
+      -------------------------------- */}
+      {particles.map((particle, index) => (
+        <motion.span
+          key={index}
+          className="
+            absolute
+            rounded-full
+            bg-[#f1d4a7]
+            will-change-transform
+          "
+          style={{
+            left: particle.x,
+            top: particle.y,
+            width: particle.size,
+            height: particle.size,
+            boxShadow:
+              '0 0 6px 1px rgba(241,212,167,0.8), 0 0 16px rgba(241,212,167,0.35)',
+          }}
+          initial={{
+            opacity: 0.15,
+          }}
+          animate={
+            reduceMotion
+              ? {
+                  opacity: 0.5,
+                }
+              : {
+                  opacity: [0.1, 0.8, 0.35, 0.9, 0.1],
+                  x: [0, 15, -10, 12, 0],
+                  y: [0, -20, -40, -15, 0],
+                  scale: [0.7, 1.15, 0.8, 1.2, 0.7],
+                }
+          }
+          transition={{
+            duration: particle.duration,
+            delay: particle.delay,
+            repeat: Infinity,
+            ease: 'easeInOut',
+          }}
+        />
+      ))}
+      {/* --------------------------------
+    Fourth animated blob
+-------------------------------- */}
+<motion.div
+  className="
+    absolute
+    left-[35%]
+    -top-[35%]
+    h-[75%]
+    w-[45%]
+    rounded-full
+    bg-[#0f4c81]/45
+    blur-[130px]
+    mix-blend-screen
+    will-change-transform
+  "
+  animate={
+    reduceMotion
+      ? undefined
+      : {
+          x: ['0%', '12%', '-10%', '0%'],
+          y: ['0%', '-8%', '10%', '0%'],
+          scale: [1, 1.15, 0.9, 1],
+          rotate: [0, 8, -6, 0],
+        }
+  }
+  transition={{
+    duration: 24,
+    repeat: Infinity,
+    ease: 'easeInOut',
+  }}
+/>
+    </div>
+  );
+}
 
 function AnimatedNumber({
   value,
@@ -200,7 +451,7 @@ function StatItem({
           visible: { scaleY: 1, opacity: 1, transition: { duration: 1.2, ease } },
         }}
         style={{ originY: 0 }}
-        className={`absolute right-0 top-[15%] h-[70%] w-px bg-linear-to-b from-transparent via-white/30 to-transparent ${
+        className={`absolute top-[15%] right-0 h-[70%] w-px bg-linear-to-b from-transparent via-white/30 to-transparent ${
           index % 2 === 0 ? 'block' : 'hidden'
         } ${index < 3 ? 'lg:block' : 'lg:hidden'}`}
       />
@@ -222,7 +473,7 @@ function StatItem({
       <div className="overflow-hidden pb-1">
         <motion.div
           variants={numberVariants}
-          className="font-primary relative text-[34px] leading-none tracking-[-1px] text-white transition-[color,text-shadow] duration-500 group-hover:text-[#f1d4a7] group-hover:[text-shadow:0_0_28px_rgba(241,212,167,0.45)] sm:text-[42px] md:text-[46px] lg:text-[48px] xl:text-[54px]"
+          className="font-top-luxury relative text-[38px] leading-[0.95] font-normal tracking-[-0.02em] text-white transition-[color,text-shadow] duration-500 group-hover:text-[#f1d4a7] group-hover:[text-shadow:0_0_28px_rgba(241,212,167,0.45)] sm:text-[44px] md:text-[48px] lg:text-[52px] xl:text-[58px]"
         >
           <AnimatedNumber
             value={stat.value}
@@ -281,6 +532,7 @@ export default function StatsSection() {
           y: shouldReduceMotion ? 0 : bgY,
         }}
       />
+      <BackgroundParticles reduceMotion={shouldReduceMotion} />
 
       {/* Colour wash */}
       <motion.div

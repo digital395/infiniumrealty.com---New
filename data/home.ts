@@ -99,11 +99,22 @@ export const HomeData = {
     eyebrow: 'Stories Behind Infinium',
     title: 'The Origin Collective of Infinium',
     items: [
-      { id: '1', youtubeId: '_prSuuaMaa4', project: 'Sky 9 – Goldwins' },
-      { id: '2', youtubeId: 'oh1Wf3oLaIE', project: 'Crimson Crest – Peelamedu' },
-      { id: '3', youtubeId: 'XIFTprCYft0', project: 'Sky 9 – Goldwins' },
-      { id: '4', youtubeId: '0KSZ3cJO3hE', project: 'Crimson Crest – Peelamedu' },
-      { id: '5', youtubeId: 'zSz1MpK4xtU', project: 'Infinium Realty' },
+      { id: '1', youtubeId: '_prSuuaMaa4', project: 'Sky 9 – Goldwins',
+        // poster:'/logo/sky9.png'
+       },
+      { id: '2', youtubeId: 'oh1Wf3oLaIE', project: 'Crimson Crest – Peelamedu',
+        // poster:'/logo/crimson.png'
+
+       },
+      { id: '3', youtubeId: 'XIFTprCYft0', project: 'Sky 9 – Goldwins',
+        // poster:'/logo/sky9.png'  
+      },
+      { id: '4', youtubeId: '0KSZ3cJO3hE', project: 'Crimson Crest – Peelamedu', 
+        // poster:'/logo/crimson.png'
+      },
+      { id: '5', youtubeId: 'zSz1MpK4xtU', project: 'Infinium Realty',
+        // poster:'/logo/logo-color.png' 
+       },
     ],
   },
   contact: {

@@ -439,22 +439,6 @@ export default function OriginCollective({
       {/* ============================================================ */}
 
       <header className="relative z-10 mx-auto max-w-[1400px] px-5 sm:px-8 lg:px-12">
-        <div className="flex items-end justify-between gap-8">
-          {/* Editorial heading */}
-          <motion.div
-            variants={contentVariants}
-            initial="hidden"
-            whileInView="show"
-            viewport={{
-              once: true,
-              amount: 0.4,
-            }}
-            className="flex flex-1 flex-col"
-          >
-            {/* ------------------------------------------------------ */}
-            {/* Eyebrow                                                 */}
-            {/* ------------------------------------------------------ */}
-          {/* Editorial heading */}
 <motion.div
   variants={contentVariants}
   initial="hidden"
@@ -463,31 +447,31 @@ export default function OriginCollective({
     once: true,
     amount: 0.4,
   }}
-  className="flex flex-1 flex-col items-center text-center"
+  className="mx-auto flex w-full flex-col items-center justify-center text-center"
 >
   {/* Eyebrow */}
   <motion.div
     variants={contentVariants}
-    className="mb-4 flex items-center justify-center gap-3 sm:mb-6 sm:gap-4"
+    className="mb-4 flex w-full items-center justify-center gap-3 sm:mb-6 sm:gap-4"
   >
-    <span className="h-px w-7 bg-[#bd8b55] shadow-[0_0_10px_rgba(189,139,85,0.5)] sm:w-12" />
+    <span className="h-px w-7 shrink-0 bg-[#bd8b55] shadow-[0_0_10px_rgba(189,139,85,0.5)] sm:w-12" />
 
-    <span className="text-[10px] font-semibold tracking-[0.25em] text-[#bd8b55] uppercase sm:text-[12px] sm:tracking-[0.28em]">
+    <span className="text-center text-[10px] font-semibold tracking-[0.25em] text-[#bd8b55] uppercase sm:text-[12px] sm:tracking-[0.28em]">
       {eyebrow}
     </span>
 
-    <span className="h-px w-7 bg-[#bd8b55] shadow-[0_0_10px_rgba(189,139,85,0.5)] sm:w-12" />
+    <span className="h-px w-7 shrink-0 bg-[#bd8b55] shadow-[0_0_10px_rgba(189,139,85,0.5)] sm:w-12" />
   </motion.div>
 
   {/* Heading */}
   <h2
     id="origin-collective-title"
-    className="font-primary text-center text-[22px] leading-none font-normal tracking-[-0.03em] sm:text-[28px] md:text-[36px] lg:text-[46px] xl:text-[56px]"
+    className="mx-auto w-full text-center font-primary text-[22px] font-normal sm:text-[28px] md:text-[36px] lg:text-[46px] xl:text-[56px]"
   >
     <span className="block overflow-hidden pb-[0.08em]">
       <motion.span
         variants={contentVariants}
-        className="block"
+        className="block text-center"
       >
         <GlassText duration={6.5}>
           {title}
@@ -513,9 +497,23 @@ export default function OriginCollective({
         },
       },
     }}
-    className="mt-4 h-px w-12 origin-center bg-gradient-to-r from-[#bb8753] via-[#bb8753] to-transparent shadow-[0_0_8px_rgba(187,135,83,0.25)] sm:mt-6 sm:w-24"
+    className="mx-auto mt-4 block h-px w-12 origin-center bg-gradient-to-r from-[#bb8753] via-[#bb8753] to-transparent shadow-[0_0_8px_rgba(187,135,83,0.25)] sm:mt-6 sm:w-24"
   />
 </motion.div>
+
+        <div className="flex items-end justify-between gap-8">
+          {/* Editorial heading */}
+          <motion.div
+            variants={contentVariants}
+            initial="hidden"
+            whileInView="show"
+            viewport={{
+              once: true,
+              amount: 0.4,
+            }}
+            className="flex flex-1 flex-col"
+          >
+
 
         
             {/* ------------------------------------------------------ */}

@@ -132,7 +132,7 @@ export default function OurStory() {
           >
             <div className="relative aspect-[1.65/1] w-full overflow-hidden sm:aspect-[1.75/1] lg:aspect-[1.6/1]">
               <Image
-                src="/story.png"
+                src="/images/about/about.webp"
                 alt="Infinium aspirational and sustainable living space"
                 fill
                 priority
