@@ -8,11 +8,11 @@ export default function AboutUs() {
   const { hero, contact, about } = InfiniHomeData;
 
   return (
-    <>
+    <main className="pt-15">
       <Hero {...hero} />
       {/* <PageHero data={InfiniHomeData.hero} /> */}
       <About data={about} />
       <ContactSection data={contact} />
-    </>
+    </main>
   );
 }

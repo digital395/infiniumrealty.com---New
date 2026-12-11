@@ -8,11 +8,11 @@ export default function ProjectsPage() {
   const { hero, projects, contact } = projectOverviewData;
 
   return (
-    <>
+    <main className="pt-15">
       <Hero {...hero} />
       {/* <PageHero data={projectOverviewData.hero} /> */}
       <ProjectCollection data={projects} />
       <ContactSection data={contact} />
-    </>
+    </main>
   );
 }

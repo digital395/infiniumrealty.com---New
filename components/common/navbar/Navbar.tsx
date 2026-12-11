@@ -17,7 +17,7 @@ export default function Navbar() {
   const router = useRouter();
   const pathname = usePathname();
 
-  const [isScrolled, setIsScrolled] = useState(false);
+  // const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [openItem, setOpenItem] = useState<string | null>(null);
   const [isEnquiryOpen, setIsEnquiryOpen] = useState(false);
@@ -42,7 +42,7 @@ export default function Navbar() {
    * On every other page:
    *   - Always behave as scrolled
    */
-  const navbarIsScrolled = isScrolled;
+  // const navbarIsScrolled = isScrolled;
 
   const closeMenus = useCallback(() => {
     setMenuOpen(false);
@@ -92,21 +92,21 @@ export default function Navbar() {
    * Only the three light pages actually use this value
    * to change the navbar appearance.
    */
-  useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
+  // useEffect(() => {
+  //   const handleScroll = () => {
+  //     setIsScrolled(window.scrollY > 20);
+  //   };
 
-    handleScroll();
+  //   handleScroll();
 
-    window.addEventListener('scroll', handleScroll, {
-      passive: true,
-    });
+  //   window.addEventListener('scroll', handleScroll, {
+  //     passive: true,
+  //   });
 
-    return () => {
-      window.removeEventListener('scroll', handleScroll);
-    };
-  }, []);
+  //   return () => {
+  //     window.removeEventListener('scroll', handleScroll);
+  //   };
+  // }, []);
 
   /*
    * Escape key closes menus.
@@ -153,9 +153,9 @@ export default function Navbar() {
     items-center justify-center
     border transition-all duration-300
     ${
-      !navbarIsScrolled && !menuOpen
-        ? 'border-white/30 text-white'
-        : 'border-brand-navy/30 text-brand-navy'
+      // !navbarIsScrolled && !menuOpen
+        // ? 'border-white/30 text-white:'
+         'border-brand-navy/30 text-brand-navy'
     }
     hover:border-brand-gold
     hover:bg-brand-gold
@@ -168,6 +168,14 @@ export default function Navbar() {
           NAVBAR
       ========================================================= */}
       <header
+  onMouseLeave={() => {
+    if (!menuOpen) {
+      setOpenItem(null);
+    }
+  }}
+  className="font-secondary fixed inset-x-0 top-0 z-[100] border-b border-brand-navy/10 bg-white shadow-[0_8px_30px_rgba(23,60,112,0.08)]"
+>
+      {/* <header
         onMouseLeave={() => {
           if (!menuOpen) {
             setOpenItem(null);
@@ -180,7 +188,7 @@ export default function Navbar() {
               ? 'border-white/50 bg-white/30 shadow-[0_8px_30px_rgba(23,60,112,0.10)] backdrop-blur-2xl'
               : 'border-transparent bg-transparent shadow-none'
         }`}
-      >
+      > */}
         <div className="mx-auto flex h-[76px] w-full max-w-[1640px] items-center px-4 sm:px-7 lg:h-[70px] lg:px-[3.2%]">
 
           {/* =====================================================
@@ -248,7 +256,8 @@ export default function Navbar() {
                        * true  = white/light navigation
                        * false = navy/scrolled navigation
                        */
-                      light={!navbarIsScrolled && !menuOpen}
+                      // light={!navbarIsScrolled && !menuOpen}
+                      light={false}
                     />
                   </div>
                 ))}

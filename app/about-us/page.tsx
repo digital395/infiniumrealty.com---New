@@ -9,7 +9,7 @@ export default function AboutUs() {
   const { hero, contact } = AboutData;
 
   return (
-    <>
+    <main className="pt-15">
       <Hero {...hero} />
 
       <OurStory />
@@ -17,6 +17,6 @@ export default function AboutUs() {
       <OurVision />
 
       <ContactSection data={contact} />
-    </>
+    </main>
   );
 }

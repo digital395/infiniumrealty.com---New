@@ -12,7 +12,7 @@ export default function ProjectsPage() {
   const { hero, contact } = nriData;
 
   return (
-    <>
+    <main className="pt-15">
       <Hero {...hero} />
       {/* <PageHero data={nriData.hero} /> */}
       <NriIntro />
@@ -21,6 +21,6 @@ export default function ProjectsPage() {
       {/* <Nridocuments /> */}
       <NriFaq />
       <ContactSection data={contact} />
-    </>
+    </main>
   );
 }
