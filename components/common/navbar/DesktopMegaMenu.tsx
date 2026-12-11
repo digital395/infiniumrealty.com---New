@@ -79,54 +79,95 @@ export default function DesktopMegaMenu({
         <ChevronIcon open={open} />
       </button>
 
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            key="desktop-projects"
-            variants={dropdownVariants}
-            initial="hidden"
-            animate="visible"
-            exit="exit"
-            transition={duration === 0 ? { duration: 0 } : undefined}
-            className="absolute top-full left-1/2 z-[110] hidden w-[min(850px,calc(100vw-48px))] -translate-x-1/2 border-t border-white/10 bg-[#142f59]/98 shadow-2xl shadow-black/20 backdrop-blur-2xl lg:block"
+     <AnimatePresence>
+  {open && (
+    <motion.div
+      key="desktop-projects"
+      variants={dropdownVariants}
+      initial="hidden"
+      animate="visible"
+      exit="exit"
+      transition={duration === 0 ? { duration: 0 } : undefined}
+      className="
+        absolute top-full left-1/2 z-[110]
+        hidden
+        w-[min(1050px,calc(100vw-48px))]
+        -translate-x-1/2
+        border-t border-white/10
+        bg-[#142f59]/98
+        shadow-2xl shadow-black/20
+        backdrop-blur-2xl
+        lg:block
+      "
+    >
+      <div className="grid grid-cols-3 gap-0 px-8 py-7">
+        {item.children?.map((category, index) => (
+          <div
+            key={category.label}
+            className={`
+              min-w-0
+              ${index > 0 ? 'border-l border-white/10 pl-8' : ''}
+              ${index < (item.children?.length ?? 0) - 1 ? 'pr-8' : ''}
+            `}
           >
-            <div className="grid grid-cols-3 gap-6 px-7 py-6">
-              {item.children?.map((category, index) => (
-                <div
-                  key={category.label}
-                  className={index > 0 ? 'border-l border-white/10 pl-6' : ''}
-                >
-                  <div className="mb-4 flex items-center gap-3">
-                    <span className="bg-brand-gold h-0.5 w-5" />
+            {/* Category title */}
+            <div className="mb-5 flex items-center gap-3">
+              <span className="h-0.5 w-6 shrink-0 bg-brand-gold" />
 
-                    <h3 className="text-brand-gold text-[16px]">
-                      {category.label}
-                    </h3>
-                  </div>
-
-                  <ul className="space-y-3">
-                    {category.children?.map((project) => (
-                      <li key={project.label}>
-                        <SmartLink
-                          href={project.href}
-                          onClick={onClose}
-                          className="group flex items-center justify-between gap-2 text-[15px] leading-snug text-white/95 transition-colors hover:text-[#e8bd88]"
-                        >
-                          <span>{project.label}</span>
-
-                          {project.href && (
-                            <ArrowIcon className="text-brand-gold shrink-0 opacity-0 transition-all group-hover:translate-x-1 group-hover:opacity-100" />
-                          )}
-                        </SmartLink>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+              <h3 className="whitespace-nowrap text-[16px] font-medium text-brand-gold">
+                {category.label}
+              </h3>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+
+            {/* Projects */}
+            <ul className="space-y-3.5">
+              {category.children?.map((project) => (
+                <li key={project.label}>
+                  <SmartLink
+                    href={project.href}
+                    onClick={onClose}
+                    className="
+                      group flex
+                      items-center
+                      gap-3
+                      whitespace-nowrap
+                      text-[15px]
+                      font-normal
+                      leading-none
+                      text-white/95
+                      transition-all
+                      duration-200
+                      hover:translate-x-1
+                      hover:text-[#e8bd88]
+                    "
+                  >
+                    <span className="whitespace-nowrap">
+                      {project.label}
+                    </span>
+
+                    {project.href && (
+                      <ArrowIcon
+                        className="
+                          shrink-0
+                          text-brand-gold
+                          opacity-0
+                          transition-all
+                          duration-200
+                          group-hover:translate-x-1
+                          group-hover:opacity-100
+                        "
+                      />
+                    )}
+                  </SmartLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </motion.div>
+  )}
+</AnimatePresence>
     </div>
   );
 }

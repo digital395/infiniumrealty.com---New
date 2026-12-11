@@ -37,7 +37,7 @@ export default function FeaturedCard({
         >
           <div className="min-w-0">
             <h3
-              className={`truncate font-semibold text-white ${large ? 'text-[26px] xl:text-[30px]' : 'text-[16px]'}`}
+              className={`truncate text-white ${large ? 'text-[26px] xl:text-[30px]' : 'text-[16px]'}`}
             >
               {project.label}
             </h3>

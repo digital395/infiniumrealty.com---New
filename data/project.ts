@@ -31,6 +31,34 @@ export type AmenityGroup = {
   title: string; // "Indoor" | "Outdoor" | "Services & Security"
   items: string[];
 };
+export type FloorPlan = {
+  /** Shown in the rail + sheet title, e.g. "Type 4" or "Ground Floor" */
+  title: string;
+  image: string;
+  /** Optional heading the rail groups plans under, e.g. "Villa 12 – 19" */
+  set?: string;
+  /** Small chips on the sheet */
+  facing?: string;
+  bhk?: string;
+  area?: string;
+};
+
+export type FloorPlanGroup = {
+  id: string;
+  label: string;
+  caption?: string;
+  plans: FloorPlan[];
+};
+
+export type FloorPlansData = {
+  eyebrow?: string;
+  title?: string;
+  description?: string;
+  groups: FloorPlanGroup[];
+};
+
+const seq = (base: string, count: number, ext = 'webp') =>
+  Array.from({ length: count }, (_, i) => `${base}/${i + 1}.${ext}`);
 
 /** normal row */
 const r = (label: string, value: string | string[]): SpecRow => ({ label, value });
@@ -148,6 +176,7 @@ export type Project = {
     /** Location advantages, grouped (schools, hospitals, connectivity...) */
     advantages?: NeighbourhoodGroup[];
   };
+    floorPlans?: FloorPlansData;
 };
 
 export type ContactData = {
@@ -665,6 +694,163 @@ export const projects: Project[] = [
         },
       ],
     },
+
+floorPlans: {
+  eyebrow: 'FLOOR PLANS',
+  title: 'Every plan,\ndrawn to scale.',
+  description:
+    'Browse villa and apartment layouts. Tap a sheet to open it full screen and zoom in.',
+
+  groups: [
+    {
+      id: 'villa',
+      label: 'Villas',
+      caption: '3 & 4 BHK villas',
+      plans: [
+        {
+          title: 'Villa Plan 01',
+          image: '/images/project/harmony/floorplan/villa/1.webp',
+        },
+        {
+          title: 'Villa Plan 02',
+          image: '/images/project/harmony/floorplan/villa/2.webp',
+        },
+        {
+          title: 'Villa Plan 03',
+          image: '/images/project/harmony/floorplan/villa/3.webp',
+        },
+        {
+          title: 'Villa Plan 04',
+          image: '/images/project/harmony/floorplan/villa/4.webp',
+        },
+        {
+          title: 'Villa Plan 05',
+          image: '/images/project/harmony/floorplan/villa/5.webp',
+        },
+        {
+          title: 'Villa Plan 06',
+          image: '/images/project/harmony/floorplan/villa/6.webp',
+        },
+        {
+          title: 'Villa Plan 07',
+          image: '/images/project/harmony/floorplan/villa/7.webp',
+        },
+        {
+          title: 'Villa Plan 08',
+          image: '/images/project/harmony/floorplan/villa/8.webp',
+        },
+        {
+          title: 'Villa Plan 09',
+          image: '/images/project/harmony/floorplan/villa/9.webp',
+        },
+        {
+          title: 'Villa Plan 10',
+          image: '/images/project/harmony/floorplan/villa/10.webp',
+        },
+        {
+          title: 'Villa Plan 11',
+          image: '/images/project/harmony/floorplan/villa/11.webp',
+        },
+        {
+          title: 'Villa Plan 12',
+          image: '/images/project/harmony/floorplan/villa/12.webp',
+        },
+        {
+          title: 'Villa Plan 13',
+          image: '/images/project/harmony/floorplan/villa/13.webp',
+        },
+        {
+          title: 'Villa Plan 14',
+          image: '/images/project/harmony/floorplan/villa/14.webp',
+        },
+        {
+          title: 'Villa Plan 15',
+          image: '/images/project/harmony/floorplan/villa/15.webp',
+        },
+        {
+          title: 'Villa Plan 16',
+          image: '/images/project/harmony/floorplan/villa/16.webp',
+        },
+        {
+          title: 'Villa Plan 17',
+          image: '/images/project/harmony/floorplan/villa/17.webp',
+        },
+        {
+          title: 'Villa Plan 18',
+          image: '/images/project/harmony/floorplan/villa/18.webp',
+        },
+        {
+          title: 'Villa Plan 19',
+          image: '/images/project/harmony/floorplan/villa/19.webp',
+        },
+        {
+          title: 'Villa Plan 20',
+          image: '/images/project/harmony/floorplan/villa/20.webp',
+        },
+        {
+          title: 'Villa Plan 21',
+          image: '/images/project/harmony/floorplan/villa/21.webp',
+        },
+        {
+          title: 'Villa Plan 22',
+          image: '/images/project/harmony/floorplan/villa/22.webp',
+        },
+        {
+          title: 'Villa Plan 23',
+          image: '/images/project/harmony/floorplan/villa/23.webp',
+        },
+        {
+          title: 'Villa Plan 24',
+          image: '/images/project/harmony/floorplan/villa/24.webp',
+        },
+        {
+          title: 'Villa Plan 25',
+          image: '/images/project/harmony/floorplan/villa/25.webp',
+        },
+        {
+          title: 'Villa Plan 26',
+          image: '/images/project/harmony/floorplan/villa/26.webp',
+        },
+        {
+          title: 'Villa Plan 27',
+          image: '/images/project/harmony/floorplan/villa/27.webp',
+        },
+        {
+          title: 'Villa Plan 28',
+          image: '/images/project/harmony/floorplan/villa/28.webp',
+        },
+      ],
+    },
+
+    {
+      id: 'apartment',
+      label: 'Apartments',
+      caption: '3 BHK apartments',
+      plans: [
+        {
+          title: 'Apartment Type 1',
+          image: '/images/project/harmony/floorplan/apartment/1.webp',
+        },
+        {
+          title: 'Apartment Type 2',
+          image: '/images/project/harmony/floorplan/apartment/2.webp',
+        },
+        {
+          title: 'Apartment Type 3',
+          image: '/images/project/harmony/floorplan/apartment/3.webp',
+        },
+        {
+          title: 'Apartment Type 4',
+          image: '/images/project/harmony/floorplan/apartment/4.webp',
+        },
+        {
+          title: 'Apartment Type 5',
+          image: '/images/project/harmony/floorplan/apartment/5.webp',
+        },
+      ],
+    },
+  ],
+},
   },
 
   /* ------------------------------ ONGOING ------------------------------- */
@@ -850,6 +1036,154 @@ export const projects: Project[] = [
         },
       ],
     },
+
+floorPlans: {
+  eyebrow: 'FLOOR PLANS',
+  title: 'Every floor,\nwell considered.',
+  description:
+    'Typical floors, tower-wise unit plans and the podium and stilt level master plans.',
+
+  groups: [
+    {
+      id: 'master',
+      label: 'Master Plan',
+      plans: [
+        {
+          title: 'Stilt Floor',
+          image:
+            '/images/project/altitude/floor-plan/master/stilt-floor-plan1.webp',
+        },
+        {
+          title: 'Podium Floor',
+          image:
+            '/images/project/altitude/floor-plan/master/podium-floor-plan1.webp',
+        },
+      ],
+    },
+
+    {
+      id: 'typical',
+      label: 'Typical Plan',
+      plans: [
+        {
+          title: 'Typical Floor',
+          image:
+            '/images/project/altitude/floor-plan/typical/typical-floor-plan-1.webp',
+        },
+        {
+          title: '12th & 13th Floor',
+          image:
+            '/images/project/altitude/floor-plan/typical/typical-12th-13thfloor.webp',
+        },
+      ],
+    },
+
+    {
+      id: 'signature',
+      label: 'Signature Tower',
+      caption: '3.5 & 4 BHK',
+      plans: [
+        {
+          set: 'Signature Tower',
+          title: 'Unit A',
+          image:
+            '/images/project/altitude/floor-plan/signature/a.jpg',
+        },
+        {
+          set: 'Signature Tower',
+          title: 'Unit B',
+          image:
+            '/images/project/altitude/floor-plan/signature/b.jpg',
+        },
+        {
+          set: 'Signature Tower',
+          title: 'Unit C',
+          image:
+            '/images/project/altitude/floor-plan/signature/c.jpg',
+        },
+        {
+          set: 'Signature Tower',
+          title: 'Unit D',
+          image:
+            '/images/project/altitude/floor-plan/signature/d.jpg',
+        },
+        {
+          set: 'Signature Tower',
+          title: 'Unit E',
+          image:
+            '/images/project/altitude/floor-plan/signature/e.jpg',
+        },
+        {
+          set: 'Signature Tower',
+          title: 'Unit F',
+          image:
+            '/images/project/altitude/floor-plan/signature/f.jpg',
+        },
+      ],
+    },
+    {
+      id: 'executive',
+      label: 'Executive Tower',
+      caption: '2 & 3 BHK',
+      plans: [
+        {
+          set: 'Executive Tower',
+          title: 'Unit G',
+          image:
+            '/images/project/altitude/floor-plan/executive/g.jpg',
+        },
+        {
+          set: 'Executive Tower',
+          title: 'Unit H',
+          image:
+            '/images/project/altitude/floor-plan/executive/h.jpg',
+        },
+        {
+          set: 'Executive Tower',
+          title: 'Unit J',
+          image:
+            '/images/project/altitude/floor-plan/executive/J.jpg',
+        },
+        {
+          set: 'Executive Tower',
+          title: 'Units K · L · M · N',
+          image:
+            '/images/project/altitude/floor-plan/executive/klmn.jpg',
+        },
+        {
+          set: 'Executive Tower',
+          title: 'Unit P',
+          image:
+            '/images/project/altitude/floor-plan/executive/p.jpg',
+        },
+        {
+          set: 'Executive Tower',
+          title: 'Unit Q1',
+          image:
+            '/images/project/altitude/floor-plan/executive/q1.jpg',
+        },
+        {
+          set: 'Executive Tower',
+          title: 'Unit Q2',
+          image:
+            '/images/project/altitude/floor-plan/executive/q2.jpg',
+        },
+        {
+          set: 'Executive Tower',
+          title: 'Unit R',
+          image:
+            '/images/project/altitude/floor-plan/executive/r.jpg',
+        },
+        {
+          set: 'Executive Tower',
+          title: 'Unit S',
+          image:
+            '/images/project/altitude/floor-plan/executive/s.jpg',
+        },
+      ],
+    },
+  ],
+},
   },
 
   {
@@ -1315,6 +1649,263 @@ export const projects: Project[] = [
         },
       ],
     },
+floorPlans: {
+  eyebrow: 'FLOOR PLANS',
+  title: 'Villas, apartments\nand the clubhouse.',
+  description:
+    'Plans for every villa type, every apartment type, the clubhouse and the master plan.',
+
+  groups: [
+    {
+      id: 'master',
+      label: 'Master Plan',
+      plans: [
+        {
+          title: 'Site Master Plan',
+          image:
+            '/images/project/lotusmeadows/floorplan/Master-Plan/master-plan.jpg',
+        },
+      ],
+    },
+
+    {
+      id: 'villa',
+      label: 'Villas',
+      caption: '39 villas · 3 & 4 BHK',
+      plans: [
+        {
+          set: 'Villa 01',
+          title: 'First Floor & Terrace',
+          image:
+            '/images/project/lotusmeadows/floorplan/Villa/01-FIRST-TERRACE-copy.jpg',
+        },
+        {
+          set: 'Villa 01',
+          title: 'Ground Floor',
+          image:
+            '/images/project/lotusmeadows/floorplan/Villa/01-GROUND-FLOOR-copy.jpg',
+        },
+
+        {
+          set: 'Villa 02 – 09',
+          title: 'Ground Floor',
+          image:
+            '/images/project/lotusmeadows/floorplan/Villa/02-09-GROUND-FLOOR-copy.jpg',
+        },
+        {
+          set: 'Villa 02 – 09',
+          title: 'First Floor & Terrace',
+          image:
+            '/images/project/lotusmeadows/floorplan/Villa/02-09-FIRST-TERRACE-copy.jpg',
+        },
+
+        {
+          set: 'Villa 11',
+          title: 'First Floor & Terrace',
+          image:
+            '/images/project/lotusmeadows/floorplan/Villa/11-FIRST-TERRACE-copy.jpg',
+        },
+        {
+          set: 'Villa 11',
+          title: 'Ground Floor',
+          image:
+            '/images/project/lotusmeadows/floorplan/Villa/11-GROUND-FLOOR-copy.jpg',
+        },
+
+        {
+          set: 'Villa 12 – 19',
+          title: 'First Floor & Terrace',
+          image:
+            '/images/project/lotusmeadows/floorplan/Villa/12-19-FIRST-TERRACE-copy.jpg',
+        },
+        {
+          set: 'Villa 12 – 19',
+          title: 'Ground Floor',
+          image:
+            '/images/project/lotusmeadows/floorplan/Villa/12-19-GROUND-FLOOR-copy-(1).jpg',
+        },
+
+        {
+          set: 'Villa 20',
+          title: 'First Floor & Terrace',
+          image:
+            '/images/project/lotusmeadows/floorplan/Villa/20-FIRST-TERRACE-copy.jpg',
+        },
+        {
+          set: 'Villa 20',
+          title: 'Ground Floor',
+          image:
+            '/images/project/lotusmeadows/floorplan/Villa/20-GROUND-FLOOR-copy.jpg',
+        },
+
+        {
+          set: 'Villa 21',
+          title: 'First Floor & Terrace',
+          image:
+            '/images/project/lotusmeadows/floorplan/Villa/21-FIRST-TERRACE-copy.jpg',
+        },
+        {
+          set: 'Villa 21',
+          title: 'Ground Floor',
+          image:
+            '/images/project/lotusmeadows/floorplan/Villa/21-GROUND-FLOOR-copy-(1).jpg',
+        },
+
+        {
+          set: 'Villa 22 – 29',
+          title: 'Ground Floor',
+          image:
+            '/images/project/lotusmeadows/floorplan/Villa/22-29-GROUND-FLOOR-copy.jpg',
+        },
+        {
+          set: 'Villa 22 – 29',
+          title: 'First Floor & Terrace',
+          image:
+            '/images/project/lotusmeadows/floorplan/Villa/22-29-FIRST-TERRACE-copy.jpg',
+        },
+
+        {
+          set: 'Villa 30',
+          title: 'First Floor & Terrace',
+          image:
+            '/images/project/lotusmeadows/floorplan/Villa/30-FIRST-TERRACE-copy.jpg',
+        },
+        {
+          set: 'Villa 30',
+          title: 'Ground Floor',
+          image:
+            '/images/project/lotusmeadows/floorplan/Villa/30-GROUND-FLOOR-copy.jpg',
+        },
+
+        {
+          set: 'Villa 31',
+          title: 'First Floor & Terrace',
+          image:
+            '/images/project/lotusmeadows/floorplan/Villa/31-FIRST-TERRACE-copy.jpg',
+        },
+        {
+          set: 'Villa 31',
+          title: 'Ground Floor',
+          image:
+            '/images/project/lotusmeadows/floorplan/Villa/31-GROUND-FLOOR-copy.jpg',
+        },
+
+        {
+          set: 'Villa 32 – 38',
+          title: 'Ground Floor',
+          image:
+            '/images/project/lotusmeadows/floorplan/Villa/32-38-GROUND-FLOOR-copy.jpg',
+        },
+        {
+          set: 'Villa 32 – 38',
+          title: 'First Floor & Terrace',
+          image:
+            '/images/project/lotusmeadows/floorplan/Villa/32-38-FIRST-TERRACE-copy.jpg',
+        },
+
+        {
+          set: 'Villa 39',
+          title: 'First Floor & Terrace',
+          image:
+            '/images/project/lotusmeadows/floorplan/Villa/39-FIRST-TERRACE-copy.jpg',
+        },
+        {
+          set: 'Villa 39',
+          title: 'Ground Floor',
+          image:
+            '/images/project/lotusmeadows/floorplan/Villa/39-GROUND-FLOOR-copy.jpg',
+        },
+
+        {
+          set: 'Villa 40',
+          title: 'First Floor & Terrace',
+          image:
+            '/images/project/lotusmeadows/floorplan/Villa/40-FIRST-TERRACE-copy.jpg',
+        },
+        {
+          set: 'Villa 40',
+          title: 'Ground Floor',
+          image:
+            '/images/project/lotusmeadows/floorplan/Villa/40-GROUND-FLOOR-copy.jpg',
+        },
+
+        {
+          set: 'Villa 41 – 42',
+          title: 'First Floor & Terrace',
+          image:
+            '/images/project/lotusmeadows/floorplan/Villa/41-42-FIRST-TERRACE-copy.jpg',
+        },
+        {
+          set: 'Villa 41 – 42',
+          title: 'Ground Floor',
+          image:
+            '/images/project/lotusmeadows/floorplan/Villa/41-GROUND-FLOOR-copy.jpg',
+        },
+      ],
+    },
+
+    {
+      id: 'apartment',
+      label: 'Apartments',
+      caption: '2 & 3 BHK',
+      plans: [
+        {
+          title: 'Apartment Type 1',
+          image:
+            '/images/project/lotusmeadows/floorplan/Apartment/Type-1.jpg',
+        },
+        {
+          title: 'Apartment Type 2',
+          image:
+            '/images/project/lotusmeadows/floorplan/Apartment/Type-2.jpg',
+        },
+        {
+          title: 'Apartment Type 3',
+          image:
+            '/images/project/lotusmeadows/floorplan/Apartment/Type-3.jpg',
+        },
+        {
+          title: 'Apartment Type 4',
+          image:
+            '/images/project/lotusmeadows/floorplan/Apartment/Type-4.jpg',
+        },
+        {
+          title: 'Apartment Type 5',
+          image:
+            '/images/project/lotusmeadows/floorplan/Apartment/Type-5.jpg',
+        },
+      ],
+    },
+
+    {
+      id: 'clubhouse',
+      label: 'Clubhouse',
+      caption: '10,000 sq.ft.',
+      plans: [
+        {
+          title: 'Ground Floor',
+          image:
+            '/images/project/lotusmeadows/floorplan/Club-House/Ground_Floor1.jpg',
+        },
+        {
+          title: 'First Floor',
+          image:
+            '/images/project/lotusmeadows/floorplan/Club-House/First_Floor2.jpg',
+        },
+        {
+          title: 'Second Floor',
+          image:
+            '/images/project/lotusmeadows/floorplan/Club-House/Second_Floor3.jpg',
+        },
+        {
+          title: 'Terrace',
+          image:
+            '/images/project/lotusmeadows/floorplan/Club-House/Club_House_Terrace_Floor4.jpg',
+        },
+      ],
+    },
+  ],
+},
   },
 
   {
@@ -1605,6 +2196,151 @@ export const projects: Project[] = [
         },
       ],
     },
+floorPlans: {
+  eyebrow: 'FLOOR PLANS',
+  title: 'Sixteen villas,\nplanned in detail.',
+  description:
+    'The community master plan and the floor plans for each villa type.',
+  groups: [
+    {
+      id: 'master',
+      label: 'Master Plan',
+      plans: [
+        {
+          title: 'Site Master Plan',
+          image: '/images/project/central16/floor-plans/master.jpg',
+        },
+      ],
+    },
+    {
+      id: 'villas',
+      label: 'Villas',
+      caption: '4 BHK ultra luxurious villas',
+      plans: [
+        {
+          set: 'Villa 1',
+          title: 'Floor Plan 3',
+          image: '/images/project/central16/floor-plans/V1/fp-3.jpg',
+        },
+        {
+          set: 'Villa 1',
+          title: 'Floor Plan 2',
+          image: '/images/project/central16/floor-plans/V1/fp-2.jpg',
+        },
+        {
+          set: 'Villa 1',
+          title: 'Floor Plan 1',
+          image: '/images/project/central16/floor-plans/V1/fp-1.jpg',
+        },
+        {
+          set: 'Villa 2',
+          title: 'Floor Plan 3',
+          image: '/images/project/central16/floor-plans/V2/fp-3.jpg',
+        },
+        {
+          set: 'Villa 2',
+          title: 'Floor Plan 2',
+          image: '/images/project/central16/floor-plans/V2/fp-2.jpg',
+        },
+        {
+          set: 'Villa 2',
+          title: 'Floor Plan 1',
+          image: '/images/project/central16/floor-plans/V2/fp-1.jpg',
+        },
+        {
+          set: 'Villa 3',
+          title: 'Floor Plan 3',
+          image: '/images/project/central16/floor-plans/V3/fp-3.jpg',
+        },
+        {
+          set: 'Villa 3',
+          title: 'Floor Plan 2',
+          image: '/images/project/central16/floor-plans/V3/fp-2.jpg',
+        },
+        {
+          set: 'Villa 3',
+          title: 'Floor Plan 1',
+          image: '/images/project/central16/floor-plans/V3/fp-1.jpg',
+        },
+        {
+          set: 'Villa 4',
+          title: 'Floor Plan 3',
+          image: '/images/project/central16/floor-plans/V4/fp-3.jpg',
+        },
+        {
+          set: 'Villa 4',
+          title: 'Floor Plan 2',
+          image: '/images/project/central16/floor-plans/V4/fp-2.jpg',
+        },
+        {
+          set: 'Villa 4',
+          title: 'Floor Plan 1',
+          image: '/images/project/central16/floor-plans/V4/fp-1.jpg',
+        },
+        {
+          set: 'Villa 5',
+          title: 'Floor Plan 3',
+          image: '/images/project/central16/floor-plans/V5/fp-3.jpg',
+        },
+        {
+          set: 'Villa 5',
+          title: 'Floor Plan 2',
+          image: '/images/project/central16/floor-plans/V5/fp-2.jpg',
+        },
+        {
+          set: 'Villa 5',
+          title: 'Floor Plan 1',
+          image: '/images/project/central16/floor-plans/V5/fp-1.jpg',
+        },
+        {
+          set: 'Villa 6',
+          title: 'Floor Plan 3',
+          image: '/images/project/central16/floor-plans/V6/fp-3.jpg',
+        },
+        {
+          set: 'Villa 6',
+          title: 'Floor Plan 2',
+          image: '/images/project/central16/floor-plans/V6/fp-2.jpg',
+        },
+        {
+          set: 'Villa 6',
+          title: 'Floor Plan 1',
+          image: '/images/project/central16/floor-plans/V6/fp-1.jpg',
+        },
+        {
+          set: 'Villa 7',
+          title: 'Floor Plan 3',
+          image: '/images/project/central16/floor-plans/V7/fp-3.jpg',
+        },
+        {
+          set: 'Villa 7',
+          title: 'Floor Plan 2',
+          image: '/images/project/central16/floor-plans/V7/fp-2.jpg',
+        },
+        {
+          set: 'Villa 7',
+          title: 'Floor Plan 1',
+          image: '/images/project/central16/floor-plans/V7/fp-1.jpg',
+        },
+        {
+          set: 'Villa 9 – 19',
+          title: 'Floor Plan 3',
+          image: '/images/project/central16/floor-plans/V9/fp-3.jpg',
+        },
+        {
+          set: 'Villa 9 – 19',
+          title: 'Floor Plan 2',
+          image: '/images/project/central16/floor-plans/V9/fp-2.jpg',
+        },
+        {
+          set: 'Villa 9 – 19',
+          title: 'Floor Plan 1',
+          image: '/images/project/central16/floor-plans/V9/fp-1.jpg',
+        },
+      ],
+    },
+  ],
+},
   },
 
   /* ----------------------------- COMPLETED ------------------------------ */
@@ -1957,6 +2693,152 @@ export const projects: Project[] = [
         },
       ],
     },
+floorPlans: {
+  eyebrow: 'FLOOR PLANS',
+  title: 'A higher standard,\nfloor by floor.',
+  description:
+    'Ground and typical floors, with every 2 BHK and 3 BHK layout.',
+  groups: [
+    {
+      id: 'levels',
+      label: 'Floors',
+      plans: [
+        {
+          title: 'Ground Floor',
+          image:
+            '/images/project/crimson/floorplan/floor-plans/Ground-Floor-Plan01.jpg',
+        },
+        {
+          title: 'Typical Floor',
+          image:
+            '/images/project/crimson/floorplan/floor-plans/Typical-Floor-Plan.jpg',
+        },
+      ],
+    },
+    {
+      id: '2bhk',
+      label: '2 BHK',
+      plans: [
+        {
+          title: '2 BHK · Type 1',
+          bhk: '2 BHK',
+          image: '/images/project/crimson/floorplan/2BHK/2BHK1.jpg',
+        },
+        {
+          title: '2 BHK · Type 2',
+          bhk: '2 BHK',
+          image: '/images/project/crimson/floorplan/2BHK/2BHK2.jpg',
+        },
+        {
+          title: '2 BHK · Type 3',
+          bhk: '2 BHK',
+          image: '/images/project/crimson/floorplan/2BHK/2BHK3.jpg',
+        },
+        {
+          title: '2 BHK · Type 4',
+          bhk: '2 BHK',
+          image: '/images/project/crimson/floorplan/2BHK/2BHK4.jpg',
+        },
+        {
+          title: '2 BHK · Type 5',
+          bhk: '2 BHK',
+          image: '/images/project/crimson/floorplan/2BHK/2BHK5.jpg',
+        },
+        {
+          title: '2 BHK · Type 6',
+          bhk: '2 BHK',
+          image: '/images/project/crimson/floorplan/2BHK/2BHK6.jpg',
+        },
+        {
+          title: '2 BHK · Type 7',
+          bhk: '2 BHK',
+          image: '/images/project/crimson/floorplan/2BHK/2BHK7.jpg',
+        },
+        {
+          title: '2 BHK · Type 8',
+          bhk: '2 BHK',
+          image: '/images/project/crimson/floorplan/2BHK/2BHK8.jpg',
+        },
+        {
+          title: '2 BHK · Type 9',
+          bhk: '2 BHK',
+          image: '/images/project/crimson/floorplan/2BHK/2BHK9.jpg',
+        },
+        {
+          title: '2 BHK · Type 10',
+          bhk: '2 BHK',
+          image: '/images/project/crimson/floorplan/2BHK/2BHK10.jpg',
+        },
+        {
+          title: '2 BHK · Type 11',
+          bhk: '2 BHK',
+          image: '/images/project/crimson/floorplan/2BHK/2BHK11.jpg',
+        },
+      ],
+    },
+    {
+      id: '3bhk',
+      label: '3 BHK',
+      plans: [
+        {
+          title: '3 BHK · Type 1',
+          bhk: '3 BHK',
+          image: '/images/project/crimson/floorplan/3BHK/3BHK1.jpg',
+        },
+        {
+          title: '3 BHK · Type 2',
+          bhk: '3 BHK',
+          image: '/images/project/crimson/floorplan/3BHK/3BHK2.jpg',
+        },
+        {
+          title: '3 BHK · Type 3',
+          bhk: '3 BHK',
+          image: '/images/project/crimson/floorplan/3BHK/3BHK3.jpg',
+        },
+        {
+          title: '3 BHK · Type 4',
+          bhk: '3 BHK',
+          image: '/images/project/crimson/floorplan/3BHK/3BHK4.jpg',
+        },
+        {
+          title: '3 BHK · Type 5',
+          bhk: '3 BHK',
+          image: '/images/project/crimson/floorplan/3BHK/3BHK5.jpg',
+        },
+        {
+          title: '3 BHK · Type 6',
+          bhk: '3 BHK',
+          image: '/images/project/crimson/floorplan/3BHK/3BHK6.jpg',
+        },
+        {
+          title: '3 BHK · Type 8',
+          bhk: '3 BHK',
+          image: '/images/project/crimson/floorplan/3BHK/3BHK8.jpg',
+        },
+        {
+          title: '3 BHK · Type 9',
+          bhk: '3 BHK',
+          image: '/images/project/crimson/floorplan/3BHK/3BHK9.jpg',
+        },
+        {
+          title: '3 BHK · Type 10',
+          bhk: '3 BHK',
+          image: '/images/project/crimson/floorplan/3BHK/3BHK10.jpg',
+        },
+        {
+          title: '3 BHK · Type 11',
+          bhk: '3 BHK',
+          image: '/images/project/crimson/floorplan/3BHK/3BHK11.jpg',
+        },
+        {
+          title: '3 BHK · Type 12',
+          bhk: '3 BHK',
+          image: '/images/project/crimson/floorplan/3BHK/3BHK12.jpg',
+        },
+      ],
+    },
+  ],
+},
   },
 
   {
@@ -2292,7 +3174,104 @@ export const projects: Project[] = [
         },
       ],
     },
+    
+floorPlans: {
+  eyebrow: 'FLOOR PLANS',
+  title: 'Efficiently planned,\nevery type.',
+  description:
+    'The typical floor and every 2 BHK and 3 BHK layout, with its facing.',
+  groups: [
+    {
+      id: 'typical',
+      label: 'Typical Floor',
+      plans: [
+        {
+          title: 'Typical Floor Plan',
+          image:
+            '/images/project/sky9/floor-plan/Typical-Floor-Plans.jpg',
+        },
+      ],
+    },
+    {
+      id: '2bhk',
+      label: '2 BHK',
+      plans: [
+        {
+          title: 'Type 8',
+          bhk: '2 BHK',
+          facing: 'North',
+          image:
+            '/images/project/sky9/floor-plan/Type 8 - 2 BHK North Facing.jpg',
+        },
+        {
+          title: 'Type 2',
+          bhk: '2 BHK',
+          facing: 'East',
+          image:
+            '/images/project/sky9/floor-plan/Type 2 - 2 BHK East Facing.jpg',
+        },
+        {
+          title: 'Type 3',
+          bhk: '2 BHK',
+          facing: 'East',
+          image:
+            '/images/project/sky9/floor-plan/Type 3 - 2 BHK East Facing.jpg',
+        },
+        {
+          title: 'Type 4',
+          bhk: '2 BHK',
+          facing: 'South',
+          image:
+            '/images/project/sky9/floor-plan/Type 4 - 2 BHK South Facing.jpg',
+        },
+        {
+          title: 'Type 5',
+          bhk: '2 BHK',
+          facing: 'North',
+          image:
+            '/images/project/sky9/floor-plan/Type 5 - 2 BHK North Facing.jpg',
+        },
+        {
+          title: 'Type 6',
+          bhk: '2 BHK',
+          facing: 'North',
+          image:
+            '/images/project/sky9/floor-plan/Type 6 - 2 BHK North Facing.jpg',
+        },
+        {
+          title: 'Type 7',
+          bhk: '2 BHK',
+          facing: 'East',
+          image:
+            '/images/project/sky9/floor-plan/Type 7 - 2 BHK East Facing.jpg',
+        },
+        {
+          title: 'Type 9',
+          bhk: '2 BHK',
+          facing: 'West',
+          image:
+            '/images/project/sky9/floor-plan/Type 9 - 2 BHK West Facing.jpg',
+        },
+      ],
+    },
+    {
+      id: '3bhk',
+      label: '3 BHK',
+      plans: [
+        {
+          title: 'Type 1',
+          bhk: '3 BHK',
+          facing: 'East',
+          image:
+            '/images/project/sky9/floor-plan/Type 1 - 3 BHK East Facing.jpg',
+        },
+      ],
+    },
+  ],
+},
   },
+
+ 
 ];
 
 export const contact: ContactData = {

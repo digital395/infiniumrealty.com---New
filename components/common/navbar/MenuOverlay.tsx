@@ -142,7 +142,7 @@ export default function MenuOverlay({
             return (
               <div className="flex min-h-[90px] items-center justify-center">
                 <div className="text-center">
-                  <p className="text-[14px] font-medium text-white/80">
+                  <p className="text-[14px] text-white/80">
                     No results found
                   </p>
                   <p className="mt-1 text-[11px] text-white/40">
@@ -174,7 +174,7 @@ export default function MenuOverlay({
                           group flex items-center justify-between
                           border-b border-white/10
                           py-3
-                          text-[15px] font-medium text-white
+                          text-[15px] text-white
                           transition-all
                           hover:pl-2
                           hover:text-[#e8bd88]
