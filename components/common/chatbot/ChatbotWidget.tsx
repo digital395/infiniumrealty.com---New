@@ -94,10 +94,10 @@ export default function ChatbotWidget({
       <AnimatePresence>
         {open && (
           <ChatWindow
-            title={title}
-            subtitle={subtitle}
-            mascot={mascot}
-            placeholder={placeholder}
+             title="Mr. House"
+  subtitle="Online & ready to help"
+  mascot={mascot}
+  placeholder="Ask Mr. House..."
             messages={messages}
             typing={typing}
             quickReplies={quickReplies}
